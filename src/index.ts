@@ -4,6 +4,7 @@ export * from './constants/lootTables';
 export * from './models/Article';
 export * from './models/AuditLog';
 export * from './models/AwardCategory';
+export * from './models/AwardIdea';
 export * from './models/AwardSettings';
 export * from './models/AwardSuggestion';
 export * from './models/AwardVote';

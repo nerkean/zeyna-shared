@@ -62,6 +62,8 @@ declare const Article: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoose
     reactionsHelpful: number;
     tags: string[];
     image?: string;
+    gallery?: string[];
+    previousSlugs?: string[];
 } & mongoose.DefaultTimestampProps, {}, {}, {
     id: string;
 }, mongoose.Document<unknown, {}, {
@@ -88,6 +90,8 @@ declare const Article: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoose
     reactionsHelpful: number;
     tags: string[];
     image?: string;
+    gallery?: string[];
+    previousSlugs?: string[];
 } & mongoose.DefaultTimestampProps, {
     id: string;
 }, {
@@ -116,6 +120,8 @@ declare const Article: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoose
     reactionsHelpful: number;
     tags: string[];
     image?: string;
+    gallery?: string[];
+    previousSlugs?: string[];
 } & mongoose.DefaultTimestampProps & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -148,6 +154,8 @@ declare const Article: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoose
     reactionsHelpful: number;
     tags: string[];
     image?: string;
+    gallery?: string[];
+    previousSlugs?: string[];
 } & mongoose.DefaultTimestampProps, mongoose.Document<unknown, {}, {
     slug: string;
     title: string;
@@ -172,6 +180,8 @@ declare const Article: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoose
     reactionsHelpful: number;
     tags: string[];
     image?: string;
+    gallery?: string[];
+    previousSlugs?: string[];
 } & mongoose.DefaultTimestampProps, {
     id: string;
 }, Omit<mongoose.DefaultSchemaOptions, "timestamps"> & {
@@ -200,6 +210,8 @@ declare const Article: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoose
     reactionsHelpful: number;
     tags: string[];
     image?: string;
+    gallery?: string[];
+    previousSlugs?: string[];
 } & mongoose.DefaultTimestampProps & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -230,6 +242,8 @@ declare const Article: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoose
     reactionsHelpful: number;
     tags: string[];
     image?: string;
+    gallery?: string[];
+    previousSlugs?: string[];
 } & mongoose.DefaultTimestampProps> & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -258,6 +272,8 @@ declare const Article: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoose
     reactionsHelpful: number;
     tags: string[];
     image?: string;
+    gallery?: string[];
+    previousSlugs?: string[];
 } & mongoose.DefaultTimestampProps> & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -377,7 +393,13 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         discordUserId: string;
         imageUrl: string;
     }>;
+    group: "server" | "main" | "community";
+    ideaAuthorUserId: string;
+    ideaAuthorName: string;
+    suggestionsOpen: any;
     winnerNomineeId?: string;
+    year?: number;
+    revealedAt?: NativeDate;
 }, {}, {}, {
     id: string;
 }, mongoose.Document<unknown, {}, {
@@ -407,7 +429,13 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         discordUserId: string;
         imageUrl: string;
     }>;
+    group: "server" | "main" | "community";
+    ideaAuthorUserId: string;
+    ideaAuthorName: string;
+    suggestionsOpen: any;
     winnerNomineeId?: string;
+    year?: number;
+    revealedAt?: NativeDate;
 }, {
     id: string;
 }, mongoose.DefaultSchemaOptions> & Omit<{
@@ -437,7 +465,13 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         discordUserId: string;
         imageUrl: string;
     }>;
+    group: "server" | "main" | "community";
+    ideaAuthorUserId: string;
+    ideaAuthorName: string;
+    suggestionsOpen: any;
     winnerNomineeId?: string;
+    year?: number;
+    revealedAt?: NativeDate;
 } & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -471,7 +505,13 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         discordUserId: string;
         imageUrl: string;
     }>;
+    group: "server" | "main" | "community";
+    ideaAuthorUserId: string;
+    ideaAuthorName: string;
+    suggestionsOpen: any;
     winnerNomineeId?: string;
+    year?: number;
+    revealedAt?: NativeDate;
 }, mongoose.Document<unknown, {}, {
     createdAt: NativeDate;
     title: string;
@@ -499,7 +539,13 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         discordUserId: string;
         imageUrl: string;
     }>;
+    group: "server" | "main" | "community";
+    ideaAuthorUserId: string;
+    ideaAuthorName: string;
+    suggestionsOpen: any;
     winnerNomineeId?: string;
+    year?: number;
+    revealedAt?: NativeDate;
 }, {
     id: string;
 }, mongoose.DefaultSchemaOptions> & Omit<{
@@ -529,7 +575,13 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         discordUserId: string;
         imageUrl: string;
     }>;
+    group: "server" | "main" | "community";
+    ideaAuthorUserId: string;
+    ideaAuthorName: string;
+    suggestionsOpen: any;
     winnerNomineeId?: string;
+    year?: number;
+    revealedAt?: NativeDate;
 } & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -563,7 +615,13 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         discordUserId: string;
         imageUrl: string;
     }>;
+    group: "server" | "main" | "community";
+    ideaAuthorUserId: string;
+    ideaAuthorName: string;
+    suggestionsOpen: any;
     winnerNomineeId?: string;
+    year?: number;
+    revealedAt?: NativeDate;
 }> & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -595,7 +653,139 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         discordUserId: string;
         imageUrl: string;
     }>;
+    group: "server" | "main" | "community";
+    ideaAuthorUserId: string;
+    ideaAuthorName: string;
+    suggestionsOpen: any;
     winnerNomineeId?: string;
+    year?: number;
+    revealedAt?: NativeDate;
+}> & {
+    _id: mongoose.Types.ObjectId;
+} & {
+    __v: number;
+} & Required<{
+    _id: mongoose.Types.ObjectId;
+}>>;
+
+declare const AwardIdea: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoose.Model<{
+    createdAt: NativeDate;
+    title: string;
+    description: string;
+    guildId: string;
+    year: number;
+    userId: string;
+    username: string;
+    supporters: string[];
+    supportCount: number;
+    status: "pending" | "approved" | "rejected";
+    categoryId?: any;
+}, {}, {}, {
+    id: string;
+}, mongoose.Document<unknown, {}, {
+    createdAt: NativeDate;
+    title: string;
+    description: string;
+    guildId: string;
+    year: number;
+    userId: string;
+    username: string;
+    supporters: string[];
+    supportCount: number;
+    status: "pending" | "approved" | "rejected";
+    categoryId?: any;
+}, {
+    id: string;
+}, mongoose.DefaultSchemaOptions> & Omit<{
+    createdAt: NativeDate;
+    title: string;
+    description: string;
+    guildId: string;
+    year: number;
+    userId: string;
+    username: string;
+    supporters: string[];
+    supportCount: number;
+    status: "pending" | "approved" | "rejected";
+    categoryId?: any;
+} & {
+    _id: mongoose.Types.ObjectId;
+} & {
+    __v: number;
+}, "id"> & mongoose.HydratedDocumentOverrides<{
+    id: string;
+}>, mongoose.Schema<any, mongoose.Model<any, any, any, any, any, any, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, {
+    createdAt: NativeDate;
+    title: string;
+    description: string;
+    guildId: string;
+    year: number;
+    userId: string;
+    username: string;
+    supporters: string[];
+    supportCount: number;
+    status: "pending" | "approved" | "rejected";
+    categoryId?: any;
+}, mongoose.Document<unknown, {}, {
+    createdAt: NativeDate;
+    title: string;
+    description: string;
+    guildId: string;
+    year: number;
+    userId: string;
+    username: string;
+    supporters: string[];
+    supportCount: number;
+    status: "pending" | "approved" | "rejected";
+    categoryId?: any;
+}, {
+    id: string;
+}, mongoose.DefaultSchemaOptions> & Omit<{
+    createdAt: NativeDate;
+    title: string;
+    description: string;
+    guildId: string;
+    year: number;
+    userId: string;
+    username: string;
+    supporters: string[];
+    supportCount: number;
+    status: "pending" | "approved" | "rejected";
+    categoryId?: any;
+} & {
+    _id: mongoose.Types.ObjectId;
+} & {
+    __v: number;
+}, "id"> & mongoose.HydratedDocumentOverrides<{
+    id: string;
+}>, unknown, mongoose.FlattenMaps<{
+    createdAt: NativeDate;
+    title: string;
+    description: string;
+    guildId: string;
+    year: number;
+    userId: string;
+    username: string;
+    supporters: string[];
+    supportCount: number;
+    status: "pending" | "approved" | "rejected";
+    categoryId?: any;
+}> & {
+    _id: mongoose.Types.ObjectId;
+} & {
+    __v: number;
+}>, mongoose.FlattenMaps<{
+    createdAt: NativeDate;
+    title: string;
+    description: string;
+    guildId: string;
+    year: number;
+    userId: string;
+    username: string;
+    supporters: string[];
+    supportCount: number;
+    status: "pending" | "approved" | "rejected";
+    categoryId?: any;
 }> & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -613,9 +803,14 @@ declare const AwardSettings: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
     minDaysOnServer: number;
     resultsRevealed: any;
     streamUrl: string;
+    autoStage: any;
+    ideasOpen: any;
+    year?: number;
     startTime?: NativeDate;
     endTime?: NativeDate;
     streamTime?: NativeDate;
+    stage?: "hidden" | "teaser" | "nominations" | "voting" | "counting" | "ceremony";
+    nominationsStart?: NativeDate;
 }, {}, {}, {
     id: string;
 }, mongoose.Document<unknown, {}, {
@@ -627,9 +822,14 @@ declare const AwardSettings: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
     minDaysOnServer: number;
     resultsRevealed: any;
     streamUrl: string;
+    autoStage: any;
+    ideasOpen: any;
+    year?: number;
     startTime?: NativeDate;
     endTime?: NativeDate;
     streamTime?: NativeDate;
+    stage?: "hidden" | "teaser" | "nominations" | "voting" | "counting" | "ceremony";
+    nominationsStart?: NativeDate;
 }, {
     id: string;
 }, mongoose.DefaultSchemaOptions> & Omit<{
@@ -641,9 +841,14 @@ declare const AwardSettings: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
     minDaysOnServer: number;
     resultsRevealed: any;
     streamUrl: string;
+    autoStage: any;
+    ideasOpen: any;
+    year?: number;
     startTime?: NativeDate;
     endTime?: NativeDate;
     streamTime?: NativeDate;
+    stage?: "hidden" | "teaser" | "nominations" | "voting" | "counting" | "ceremony";
+    nominationsStart?: NativeDate;
 } & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -659,9 +864,14 @@ declare const AwardSettings: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
     minDaysOnServer: number;
     resultsRevealed: any;
     streamUrl: string;
+    autoStage: any;
+    ideasOpen: any;
+    year?: number;
     startTime?: NativeDate;
     endTime?: NativeDate;
     streamTime?: NativeDate;
+    stage?: "hidden" | "teaser" | "nominations" | "voting" | "counting" | "ceremony";
+    nominationsStart?: NativeDate;
 }, mongoose.Document<unknown, {}, {
     updatedAt: NativeDate;
     guildId: string;
@@ -671,9 +881,14 @@ declare const AwardSettings: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
     minDaysOnServer: number;
     resultsRevealed: any;
     streamUrl: string;
+    autoStage: any;
+    ideasOpen: any;
+    year?: number;
     startTime?: NativeDate;
     endTime?: NativeDate;
     streamTime?: NativeDate;
+    stage?: "hidden" | "teaser" | "nominations" | "voting" | "counting" | "ceremony";
+    nominationsStart?: NativeDate;
 }, {
     id: string;
 }, mongoose.DefaultSchemaOptions> & Omit<{
@@ -685,9 +900,14 @@ declare const AwardSettings: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
     minDaysOnServer: number;
     resultsRevealed: any;
     streamUrl: string;
+    autoStage: any;
+    ideasOpen: any;
+    year?: number;
     startTime?: NativeDate;
     endTime?: NativeDate;
     streamTime?: NativeDate;
+    stage?: "hidden" | "teaser" | "nominations" | "voting" | "counting" | "ceremony";
+    nominationsStart?: NativeDate;
 } & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -703,9 +923,14 @@ declare const AwardSettings: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
     minDaysOnServer: number;
     resultsRevealed: any;
     streamUrl: string;
+    autoStage: any;
+    ideasOpen: any;
+    year?: number;
     startTime?: NativeDate;
     endTime?: NativeDate;
     streamTime?: NativeDate;
+    stage?: "hidden" | "teaser" | "nominations" | "voting" | "counting" | "ceremony";
+    nominationsStart?: NativeDate;
 }> & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -719,9 +944,14 @@ declare const AwardSettings: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
     minDaysOnServer: number;
     resultsRevealed: any;
     streamUrl: string;
+    autoStage: any;
+    ideasOpen: any;
+    year?: number;
     startTime?: NativeDate;
     endTime?: NativeDate;
     streamTime?: NativeDate;
+    stage?: "hidden" | "teaser" | "nominations" | "voting" | "counting" | "ceremony";
+    nominationsStart?: NativeDate;
 }> & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -843,28 +1073,28 @@ declare const AwardSuggestion: mongoose.Model<any, {}, {}, {}, any, any, any> | 
 declare const AwardVote: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoose.Model<{
     createdAt: NativeDate;
     guildId: string;
-    categoryId: any;
-    nomineeId: string;
     userId: string;
     username: string;
+    categoryId: any;
+    nomineeId: string;
 }, {}, {}, {
     id: string;
 }, mongoose.Document<unknown, {}, {
     createdAt: NativeDate;
     guildId: string;
-    categoryId: any;
-    nomineeId: string;
     userId: string;
     username: string;
+    categoryId: any;
+    nomineeId: string;
 }, {
     id: string;
 }, mongoose.DefaultSchemaOptions> & Omit<{
     createdAt: NativeDate;
     guildId: string;
-    categoryId: any;
-    nomineeId: string;
     userId: string;
     username: string;
+    categoryId: any;
+    nomineeId: string;
 } & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -874,26 +1104,26 @@ declare const AwardVote: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoo
 }>, mongoose.Schema<any, mongoose.Model<any, any, any, any, any, any, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, {
     createdAt: NativeDate;
     guildId: string;
-    categoryId: any;
-    nomineeId: string;
     userId: string;
     username: string;
+    categoryId: any;
+    nomineeId: string;
 }, mongoose.Document<unknown, {}, {
     createdAt: NativeDate;
     guildId: string;
-    categoryId: any;
-    nomineeId: string;
     userId: string;
     username: string;
+    categoryId: any;
+    nomineeId: string;
 }, {
     id: string;
 }, mongoose.DefaultSchemaOptions> & Omit<{
     createdAt: NativeDate;
     guildId: string;
-    categoryId: any;
-    nomineeId: string;
     userId: string;
     username: string;
+    categoryId: any;
+    nomineeId: string;
 } & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -903,10 +1133,10 @@ declare const AwardVote: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoo
 }>, unknown, mongoose.FlattenMaps<{
     createdAt: NativeDate;
     guildId: string;
-    categoryId: any;
-    nomineeId: string;
     userId: string;
     username: string;
+    categoryId: any;
+    nomineeId: string;
 }> & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -914,10 +1144,10 @@ declare const AwardVote: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoo
 }>, mongoose.FlattenMaps<{
     createdAt: NativeDate;
     guildId: string;
-    categoryId: any;
-    nomineeId: string;
     userId: string;
     username: string;
+    categoryId: any;
+    nomineeId: string;
 }> & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -948,9 +1178,9 @@ declare const Ban: mongoose.Model<IBan, {}, {}, {}, mongoose.Document<unknown, {
 declare const BanAppeal: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoose.Model<{
     userId: string;
     username: string;
+    status: "PENDING" | "APPROVED" | "REJECTED";
     banReason: string;
     appealText: string;
-    status: "PENDING" | "APPROVED" | "REJECTED";
     adminComment?: string;
     handledBy?: string;
     handledAt?: NativeDate;
@@ -959,9 +1189,9 @@ declare const BanAppeal: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoo
 }, mongoose.Document<unknown, {}, {
     userId: string;
     username: string;
+    status: "PENDING" | "APPROVED" | "REJECTED";
     banReason: string;
     appealText: string;
-    status: "PENDING" | "APPROVED" | "REJECTED";
     adminComment?: string;
     handledBy?: string;
     handledAt?: NativeDate;
@@ -972,9 +1202,9 @@ declare const BanAppeal: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoo
 }> & Omit<{
     userId: string;
     username: string;
+    status: "PENDING" | "APPROVED" | "REJECTED";
     banReason: string;
     appealText: string;
-    status: "PENDING" | "APPROVED" | "REJECTED";
     adminComment?: string;
     handledBy?: string;
     handledAt?: NativeDate;
@@ -989,18 +1219,18 @@ declare const BanAppeal: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoo
 }, {
     userId: string;
     username: string;
+    status: "PENDING" | "APPROVED" | "REJECTED";
     banReason: string;
     appealText: string;
-    status: "PENDING" | "APPROVED" | "REJECTED";
     adminComment?: string;
     handledBy?: string;
     handledAt?: NativeDate;
 } & mongoose.DefaultTimestampProps, mongoose.Document<unknown, {}, {
     userId: string;
     username: string;
+    status: "PENDING" | "APPROVED" | "REJECTED";
     banReason: string;
     appealText: string;
-    status: "PENDING" | "APPROVED" | "REJECTED";
     adminComment?: string;
     handledBy?: string;
     handledAt?: NativeDate;
@@ -1011,9 +1241,9 @@ declare const BanAppeal: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoo
 }> & Omit<{
     userId: string;
     username: string;
+    status: "PENDING" | "APPROVED" | "REJECTED";
     banReason: string;
     appealText: string;
-    status: "PENDING" | "APPROVED" | "REJECTED";
     adminComment?: string;
     handledBy?: string;
     handledAt?: NativeDate;
@@ -1026,9 +1256,9 @@ declare const BanAppeal: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoo
 }>, unknown, mongoose.FlattenMaps<{
     userId: string;
     username: string;
+    status: "PENDING" | "APPROVED" | "REJECTED";
     banReason: string;
     appealText: string;
-    status: "PENDING" | "APPROVED" | "REJECTED";
     adminComment?: string;
     handledBy?: string;
     handledAt?: NativeDate;
@@ -1039,9 +1269,9 @@ declare const BanAppeal: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoo
 }>, mongoose.FlattenMaps<{
     userId: string;
     username: string;
+    status: "PENDING" | "APPROVED" | "REJECTED";
     banReason: string;
     appealText: string;
-    status: "PENDING" | "APPROVED" | "REJECTED";
     adminComment?: string;
     handledBy?: string;
     handledAt?: NativeDate;
@@ -1064,6 +1294,15 @@ interface IBattlePass extends Document {
     claimedFreeLevels: number[];
     claimedPremiumLevels: number[];
     faction: FactionType;
+    /** Сезонная валюта (снежинки), сгорает вместе с сезоном */
+    seasonCoins: number;
+    /** Сколько раз куплен каждый товар сезонной лавки (ключ - id товара) */
+    seasonShopBought: Map<string, number>;
+    /** Опыт, набранный за неделю weekKey (понедельник UTC), и за прошлую активную неделю - для недельных раундов фракций */
+    weekKey?: string | null;
+    weekXp?: number;
+    prevWeekKey?: string | null;
+    prevWeekXp?: number;
 }
 declare const BattlePass: mongoose.Model<IBattlePass, {}, {}, {}, mongoose.Document<unknown, {}, IBattlePass, {}, mongoose.DefaultSchemaOptions> & IBattlePass & Required<{
     _id: mongoose.Types.ObjectId;
@@ -1326,6 +1565,7 @@ interface ICustomRole extends Document {
     guildId: string;
     roleId: string;
     expiresAt: Date;
+    warnedExpiring?: boolean;
 }
 declare const CustomRole: mongoose.Model<ICustomRole, {}, {}, {}, mongoose.Document<unknown, {}, ICustomRole, {}, mongoose.DefaultSchemaOptions> & ICustomRole & Required<{
     _id: mongoose.Types.ObjectId;
@@ -1347,6 +1587,12 @@ interface IDeposit extends Document {
     planId: string;
     createdAt: Date;
     endTime: Date;
+    /** Отправлено ли напоминание в ЛС, что вклад готов (сбрасывается при продлении) */
+    maturityNotified: boolean;
+    /** Застрахован «Страховым полисом»: досрочное закрытие без штрафа */
+    insured: boolean;
+    /** Продлён после срока: ставка +REINVEST_BONUS_PERCENT */
+    reinvested: boolean;
 }
 declare const Deposit: mongoose.Model<IDeposit, {}, {}, {}, mongoose.Document<unknown, {}, IDeposit, {}, mongoose.DefaultSchemaOptions> & IDeposit & Required<{
     _id: mongoose.Types.ObjectId;
@@ -1364,6 +1610,7 @@ interface IGiveaway extends Document {
     messageId: string;
     channelId: string;
     guildId: string;
+    hostId?: string;
     title: string;
     description: string;
     prize: string;
@@ -1371,10 +1618,13 @@ interface IGiveaway extends Document {
     endTime: Date;
     participants: string[];
     forcedWinners: string[];
+    winners: string[];
+    previousWinners: string[];
     ended: boolean;
     requiredRoleId: string | null;
     rewardItemId: string | null;
     rewardStars: number;
+    /** Сайт: сколько сообщений нужно для участия (бот поле не читает) */
     minMessages: number;
 }
 declare const Giveaway: mongoose.Model<IGiveaway, {}, {}, {}, mongoose.Document<unknown, {}, IGiveaway, {}, mongoose.DefaultSchemaOptions> & IGiveaway & Required<{
@@ -1389,6 +1639,21 @@ declare const Giveaway: mongoose.Model<IGiveaway, {}, {}, {}, mongoose.Document<
     __v: number;
 }>;
 
+interface IActiveServerEvent {
+    type: 'xp_boost' | 'work_boost' | null;
+    multiplier: number;
+    expiresAt: Date | null;
+}
+interface IAiModerationSettings {
+    enabled: boolean;
+    mode: 'assist' | 'hybrid' | 'strict';
+    sensitivity: 'low' | 'balanced' | 'high';
+    antiRaidEnabled: boolean;
+    flagReportEnabled: boolean;
+    autoMuteDurationMinutes: number;
+    ignoredChannelIds: string[];
+    ignoredRoleIds: string[];
+}
 interface IGuildSettings extends Document {
     guildId: string;
     prefix: string;
@@ -1399,11 +1664,18 @@ interface IGuildSettings extends Document {
     finalbossRoleId: string | null;
     vipRoleId: string | null;
     verifyRoleId: string | null;
+    /** Защита от рейдов: столько входов за минуту включает режим рейда (0 - выключено) */
+    raidThreshold: number;
+    /** В режиме рейда кикать аккаунты моложе стольких дней */
+    raidMinAccountDays: number;
+    raidModeUntil: Date | null;
     auditChannelId?: string | null;
     globalShopLimits: Map<string, {
         amountBought: number;
         resetAt: Date;
     }>;
+    activeServerEvent?: IActiveServerEvent;
+    aiModeration: IAiModerationSettings;
 }
 declare const GuildSettings: mongoose.Model<IGuildSettings, {}, {}, {}, mongoose.Document<unknown, {}, IGuildSettings, {}, mongoose.DefaultSchemaOptions> & IGuildSettings & Required<{
     _id: mongoose.Types.ObjectId;
@@ -1417,6 +1689,10 @@ declare const GuildSettings: mongoose.Model<IGuildSettings, {}, {}, {}, mongoose
     __v: number;
 }>;
 
+interface IAdoptedChild {
+    userId: string;
+    adoptedAt: Date;
+}
 interface IMarriage extends Document {
     guildId: string;
     partner1Id: string;
@@ -1426,6 +1702,11 @@ interface IMarriage extends Document {
     lovePoints: number;
     level: number;
     lastDateAt?: Date | null;
+    homeTier: number;
+    children: IAdoptedChild[];
+    lastAllowanceAt?: Date | null;
+    /** Неделя (понедельник UTC, YYYY-MM-DD), за которую уже забрана награда семейной цели */
+    goalClaimedWeek?: string | null;
 }
 declare const Marriage: mongoose.Model<IMarriage, {}, {}, {}, mongoose.Document<unknown, {}, IMarriage, {}, mongoose.DefaultSchemaOptions> & IMarriage & Required<{
     _id: mongoose.Types.ObjectId;
@@ -2277,9 +2558,30 @@ interface IFactionConfig {
 }
 interface ISeasonReward {
     level: number;
-    type: 'item' | 'stars';
+    type: 'item' | 'stars' | 'title';
     amount: number;
     itemId?: string | null;
+    /** Для type: 'title' - текст титула, его больше нигде не получить */
+    title?: string | null;
+}
+/** Товар сезонной лавки */
+interface ISeasonShopOffer {
+    /** Короткий ID товара, по нему считаются покупки игрока */
+    id: string;
+    kind: 'item' | 'stars' | 'title';
+    itemId?: string | null;
+    title?: string | null;
+    amount: number;
+    price: number;
+    limit: number;
+}
+/** Сезонная валюта и лавка (/season-shop), настраивается кнопкой «Лавка» в /season-setup */
+interface ISeasonShop {
+    enabled: boolean;
+    title: string;
+    emoji: string;
+    forms: string[];
+    offers: ISeasonShopOffer[];
 }
 interface ISeason extends Document {
     seasonId: number;
@@ -2293,15 +2595,60 @@ interface ISeason extends Document {
     premiumRewards: ISeasonReward[];
     announcementChannelId: string | null;
     rewardPreset?: string;
+    shop?: ISeasonShop;
     factions: {
         neon: IFactionConfig;
         quantum: IFactionConfig;
         iron: IFactionConfig;
     };
 }
+/**
+ * Описания бонусов фракций. Шаблоны строками, чтобы сайт (через game_catalog) подставлял число так же:
+ * {pct} - значение в процентах (0.05 -> 5), {val} - значение как есть
+ */
+declare const PERK_TEMPLATES: Record<FactionPerkType, string>;
+declare function perkLabel(type: FactionPerkType, val: number): string;
 declare const PERK_LABELS: Record<FactionPerkType, (val: number) => string>;
 declare const DEFAULT_FACTIONS: Record<FactionKey, IFactionConfig>;
 declare function getSeasonFactions(season?: any): Record<FactionKey, IFactionConfig>;
+/**
+ * Ускорение для тех, кто пришёл поздно: со второй половины сезона, пока игрок ниже belowLevel,
+ * весь опыт пропуска больше на bonus. Тексты в /battlepass и /help берут числа отсюда
+ */
+declare const BP_CATCHUP: {
+    fromProgress: number;
+    belowLevel: number;
+    bonus: number;
+};
+/** Момент, с которого работает ускорение */
+declare function catchUpStartsAt(season: {
+    startDate: Date;
+    endDate: Date;
+}): Date;
+/** Прибавка к множителю опыта (0, если ускорение не действует) */
+declare function catchUpBonus(season: {
+    startDate: Date;
+    endDate: Date;
+}, level: number, now?: Date): number;
+/**
+ * Недельный раунд фракций: каждую неделю (понедельник-воскресенье, UTC) фракции соревнуются
+ * опытом, набранным за неделю (купленные уровни не считаются). Игроки победившей фракции, набравшие
+ * за неделю от minXp, получают награду в понедельник. Счёт сезона при этом не меняется
+ */
+declare const FACTION_WEEK: {
+    minXp: number;
+    stars: number;
+    items: {
+        itemId: string;
+        amount: number;
+    }[];
+};
+/** Ключ недели: дата понедельника по UTC (YYYY-MM-DD) */
+declare function weekKeyUtc(d?: Date): string;
+/** Фракция на последнем месте получает прибавку к опыту, чтобы догнать остальных */
+declare const FACTION_UNDERDOG_BONUS = 0.1;
+/** Отстающая фракция: третья по очкам, если она правда отстаёт от второй (при равенстве бонуса нет) */
+declare function pickUnderdog(scores: Record<FactionKey, number>): FactionKey | null;
 declare function getTotalSeasonXP(level: number, currentXp: number): number;
 declare const Season: mongoose.Model<ISeason, {}, {}, {}, mongoose.Document<unknown, {}, ISeason, {}, mongoose.DefaultSchemaOptions> & ISeason & Required<{
     _id: mongoose.Types.ObjectId;
@@ -2314,13 +2661,21 @@ declare const Season: mongoose.Model<ISeason, {}, {}, {}, mongoose.Document<unkn
 }> & {
     __v: number;
 }>;
+/** Активный сезон (lean-объект) с кэшем на минуту. Не изменять: это общий объект */
+declare function getActiveSeasonCached(): Promise<ISeason | null>;
+/**
+ * Где предмет стоит в наградах пропуска, одна строка на сезон и ветку:
+ * «Сезон «Зима», Golden Pass, уровни 3, 8, 50 (идёт сейчас)». Обычные предметы стоят на десятках
+ * уровней, поэтому длинный список уровней сокращается, иначе поле embed не влезет в 1024 символа
+ */
+declare function getSeasonRewardSources(itemId: string): Promise<string[]>;
 
 declare const StaffBlacklist: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoose.Model<{
     createdAt: NativeDate;
     guildId: string;
-    reason: string;
     userId: string;
     username: string;
+    reason: string;
     expiresAt?: NativeDate;
     avatar?: string;
     addedBy?: any;
@@ -2329,9 +2684,9 @@ declare const StaffBlacklist: mongoose.Model<any, {}, {}, {}, any, any, any> | m
 }, mongoose.Document<unknown, {}, {
     createdAt: NativeDate;
     guildId: string;
-    reason: string;
     userId: string;
     username: string;
+    reason: string;
     expiresAt?: NativeDate;
     avatar?: string;
     addedBy?: any;
@@ -2340,9 +2695,9 @@ declare const StaffBlacklist: mongoose.Model<any, {}, {}, {}, any, any, any> | m
 }, mongoose.DefaultSchemaOptions> & Omit<{
     createdAt: NativeDate;
     guildId: string;
-    reason: string;
     userId: string;
     username: string;
+    reason: string;
     expiresAt?: NativeDate;
     avatar?: string;
     addedBy?: any;
@@ -2355,18 +2710,18 @@ declare const StaffBlacklist: mongoose.Model<any, {}, {}, {}, any, any, any> | m
 }>, mongoose.Schema<any, mongoose.Model<any, any, any, any, any, any, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, {
     createdAt: NativeDate;
     guildId: string;
-    reason: string;
     userId: string;
     username: string;
+    reason: string;
     expiresAt?: NativeDate;
     avatar?: string;
     addedBy?: any;
 }, mongoose.Document<unknown, {}, {
     createdAt: NativeDate;
     guildId: string;
-    reason: string;
     userId: string;
     username: string;
+    reason: string;
     expiresAt?: NativeDate;
     avatar?: string;
     addedBy?: any;
@@ -2375,9 +2730,9 @@ declare const StaffBlacklist: mongoose.Model<any, {}, {}, {}, any, any, any> | m
 }, mongoose.DefaultSchemaOptions> & Omit<{
     createdAt: NativeDate;
     guildId: string;
-    reason: string;
     userId: string;
     username: string;
+    reason: string;
     expiresAt?: NativeDate;
     avatar?: string;
     addedBy?: any;
@@ -2390,9 +2745,9 @@ declare const StaffBlacklist: mongoose.Model<any, {}, {}, {}, any, any, any> | m
 }>, unknown, mongoose.FlattenMaps<{
     createdAt: NativeDate;
     guildId: string;
-    reason: string;
     userId: string;
     username: string;
+    reason: string;
     expiresAt?: NativeDate;
     avatar?: string;
     addedBy?: any;
@@ -2403,9 +2758,9 @@ declare const StaffBlacklist: mongoose.Model<any, {}, {}, {}, any, any, any> | m
 }>, mongoose.FlattenMaps<{
     createdAt: NativeDate;
     guildId: string;
-    reason: string;
     userId: string;
     username: string;
+    reason: string;
     expiresAt?: NativeDate;
     avatar?: string;
     addedBy?: any;
@@ -2914,10 +3269,31 @@ interface IInventoryItem {
     amount: number;
     acquiredAt: Date;
 }
+interface IWalletTransaction {
+    type: 'in' | 'out';
+    amount: number;
+    reason: string;
+    date: Date;
+}
+interface IExchangeHolding {
+    ticker: string;
+    amount: number;
+    avgBuyPrice: number;
+}
+interface IDroneState {
+    unlocked: boolean;
+    name: string;
+    activeModule: 'cargo' | 'expedition' | 'streak' | 'magnet' | 'trade';
+    chargeExpiresAt: Date | null;
+    /** Уже сообщили в ЛС, что заряд кончился */
+    dischargeNotified?: boolean;
+}
 interface IActiveExpedition {
     zoneId: string | null;
     startedAt: Date | null;
     endsAt: Date | null;
+    /** Уже сообщили в ЛС, что вылазка вернулась */
+    notified?: boolean;
 }
 interface ISupplyContract {
     id: string;
@@ -2925,14 +3301,10 @@ interface ISupplyContract {
     requiredAmount: number;
     rewardStars: number;
     rewardXP: number;
+    rewardItemId?: string;
     completed: boolean;
 }
-interface IWalletTransaction {
-    type: 'in' | 'out';
-    amount: number;
-    reason: string;
-    date: Date;
-}
+/** Награда премии Dacha Awards (пишет сайт) */
 interface IAwardBadge {
     categoryTitle: string;
     year: number;
@@ -2944,19 +3316,28 @@ interface IUserProfile extends Document {
     guildId: string;
     username: string;
     avatar?: string | null;
-    staffRole: string;
+    /** Сайт: роль в команде сервера («Игрок», «Модератор», «Админ», ...), обновляется при входе по ролям Discord */
+    staffRole?: string | null;
     joinedAt: Date;
     mutesIssued: number;
     isBanned: boolean;
     banReason?: string | null;
-    deviceTokens: string[];
     ips: string[];
+    deviceTokens: string[];
+    /** Сайт: хеши отпечатков браузера (только подсказка модераторам, никого не блокируют) */
+    fingerprints: string[];
     isVerified: boolean;
+    verifyBonusAt?: Date | null;
+    /** Сайт: когда игрок прошёл проверку */
+    verifiedAt?: Date | null;
+    /** Модератор нажал «Пустить» на запросе о твинке: сайт пропускает строгие проверки устройства */
+    verifyOverride?: boolean;
     firstLoginAt?: Date;
     stars: number;
     inventory: IInventoryItem[];
     activeBackground?: string | null;
     activeFrame?: string | null;
+    customAccentColor?: string | null;
     skipLootboxAnimation: boolean;
     xpMultiplier: number;
     xpMultiplierExpiresAt?: Date | null;
@@ -2964,17 +3345,30 @@ interface IUserProfile extends Document {
     starsMultiplierExpiresAt?: Date | null;
     luckMultiplier: number;
     luckMultiplierExpiresAt?: Date | null;
+    magnetExpiresAt?: Date | null;
     antiMuteShields: number;
     lastDailyAt?: Date | null;
     dailyStreak: number;
+    /** Невыбранный подарок за 30 дней /daily подряд (выбрать можно в боте или на сайте) */
+    dailyMilestone?: {
+        streak: number;
+        stars: number;
+    } | null;
     totalMessages: number;
     totalVoiceMinutes: number;
     muteNotificationsDisabled: boolean;
     transferNotifDisabled: boolean;
     dailyNotifEnabled: boolean;
     inflationNotifDisabled: boolean;
+    depositNotifDisabled: boolean;
     questNotifDisabled: boolean;
     bpNotifDisabled: boolean;
+    /** Настройки уведомлений в ЛС для новых типов (ключи из NotificationService) */
+    notify?: Map<string, boolean>;
+    /** Тихие часы: неважные ЛС с 23:00 до 09:00 по Москве откладываются до утра */
+    dmQuietHours: boolean;
+    /** ЛС у игрока закрыты: до этой даты не пытаемся писать */
+    dmClosedUntil?: Date | null;
     totalEarned: number;
     totalSpent: number;
     gamesPlayedToday: number;
@@ -2986,25 +3380,44 @@ interface IUserProfile extends Document {
     reputation: number;
     lastReputationGivenAt?: Date | null;
     isWikiEditor: boolean;
+    /** Сайт: награды Dacha Awards. В боте объявлено как string[], но бот только проверяет, что список не пустой */
+    awardBadges: IAwardBadge[];
+    /** Сайт: предупреждения за комментарии на стенах, при 3 доступ закрывается до commentBannedUntil */
+    commentStrikes: number;
+    commentBannedUntil?: Date | null;
+    /** Сайт: мут из админки (/admin/users, таймаут Discord). Боту не нужен: его муты в коллекции mutes */
+    isMuted: boolean;
+    mutedUntil?: Date | null;
+    muteReason?: string;
     lastWorkAt?: Date | null;
     workShifts: number;
     lastRobAt?: Date | null;
+    lastBailAt?: Date | null;
+    /** Когда последний раз выдана награда за буст (не чаще BOOST_REWARD_COOLDOWN_DAYS) */
+    lastBoostRewardAt?: Date | null;
+    /** Подсказки при первом запуске команды, которые игрок уже видел (AfterCommandService) */
+    seenHints: string[];
+    lootboxPityCount: number;
     unlockedAchievements: string[];
+    /** Титулы из наград сезонного пропуска (текстом, как activeTitle) */
+    seasonTitles: string[];
     activeTitle?: string | null;
     patreonSince?: Date | null;
     lastPatreonRewardAt?: Date | null;
     lastShieldUsedAt?: Date | null;
-    commentStrikes: number;
-    commentBannedUntil?: Date | null;
-    awardBadges: IAwardBadge[];
     personalShopLimits: Map<string, {
         amountBought: number;
         resetAt: Date;
     }>;
-    activeExpedition?: IActiveExpedition;
+    transactions: IWalletTransaction[];
+    drone: IDroneState;
+    activeExpedition: IActiveExpedition;
     supplyContracts: ISupplyContract[];
     lastContractsGeneratedAt?: Date | null;
-    transactions: IWalletTransaction[];
+    exchangeBalance: number;
+    exchangePortfolio: IExchangeHolding[];
+    bio?: string | null;
+    profileLayout?: 'classic' | 'bento';
 }
 declare const UserProfile: mongoose.Model<IUserProfile, {}, {}, {}, mongoose.Document<unknown, {}, IUserProfile, {}, mongoose.DefaultSchemaOptions> & IUserProfile & Required<{
     _id: mongoose.Types.ObjectId;
@@ -3018,11 +3431,21 @@ declare const UserProfile: mongoose.Model<IUserProfile, {}, {}, {}, mongoose.Doc
     __v: number;
 }>;
 
-type QuestActionType = 'messages' | 'voice' | 'daily' | 'shop_buy' | 'craft' | 'lootbox' | 'inventory_use' | 'casino' | 'work' | 'rob';
+type QuestActionType = 'messages' | 'voice' | 'daily' | 'shop_buy' | 'craft' | 'lootbox' | 'inventory_use' | 'casino' | 'work' | 'rob' | 'expedition' | 'lottery' | 'deposit' | 'action'
+/** Выигранная игра: выплата больше ставки */
+ | 'casino_win'
+/** Звёзды, потраченные в /shop (прогресс = сумма покупки) */
+ | 'shop_spend'
+/** Поднятая кому-то репутация (только +1) */
+ | 'rep_give'
+/** Сделка на /exchange от 200 ⭐ */
+ | 'exchange_trade';
 type QuestPeriod = 'daily' | 'weekly' | 'monthly' | 'season';
+type QuestDifficulty = 'easy' | 'medium' | 'hard';
 interface IQuest {
     id: string;
     type: QuestActionType;
+    difficulty: QuestDifficulty;
     target: number;
     progress: number;
     rewardStars: number;
@@ -3039,7 +3462,12 @@ interface IUserQuest extends Document {
     lastWeeklyGenerated: Date;
     lastMonthlyGenerated: Date;
     lastDailyReroll?: Date;
+    /** Сколько замен сделано в день lastDailyReroll (первая бесплатная, дальше QUEST_REROLL_PRICES) */
+    dailyRerollsUsed?: number;
     dailyAllBonusClaimed?: boolean;
+    /** Серия дней подряд, когда закрыты все дневные задания, и последний такой день (YYYY-MM-DD, UTC) */
+    dailyAllStreak?: number;
+    lastDailyAllDay?: string | null;
 }
 declare const UserQuest: mongoose.Model<IUserQuest, {}, {}, {}, mongoose.Document<unknown, {}, IUserQuest, {}, mongoose.DefaultSchemaOptions> & IUserQuest & Required<{
     _id: mongoose.Types.ObjectId;
@@ -3062,7 +3490,7 @@ declare const ViolationEvidence: mongoose.Model<any, {}, {}, {}, any, any, any> 
     staffRole: string;
     violatorId: string;
     violatorName: string;
-    punishment: "ban" | "mute" | "pending";
+    punishment: "pending" | "ban" | "mute";
     timecodes: string;
     videoUrl: string;
     videoSource: "local" | "external";
@@ -3080,7 +3508,7 @@ declare const ViolationEvidence: mongoose.Model<any, {}, {}, {}, any, any, any> 
     staffRole: string;
     violatorId: string;
     violatorName: string;
-    punishment: "ban" | "mute" | "pending";
+    punishment: "pending" | "ban" | "mute";
     timecodes: string;
     videoUrl: string;
     videoSource: "local" | "external";
@@ -3098,7 +3526,7 @@ declare const ViolationEvidence: mongoose.Model<any, {}, {}, {}, any, any, any> 
     staffRole: string;
     violatorId: string;
     violatorName: string;
-    punishment: "ban" | "mute" | "pending";
+    punishment: "pending" | "ban" | "mute";
     timecodes: string;
     videoUrl: string;
     videoSource: "local" | "external";
@@ -3120,7 +3548,7 @@ declare const ViolationEvidence: mongoose.Model<any, {}, {}, {}, any, any, any> 
     staffRole: string;
     violatorId: string;
     violatorName: string;
-    punishment: "ban" | "mute" | "pending";
+    punishment: "pending" | "ban" | "mute";
     timecodes: string;
     videoUrl: string;
     videoSource: "local" | "external";
@@ -3136,7 +3564,7 @@ declare const ViolationEvidence: mongoose.Model<any, {}, {}, {}, any, any, any> 
     staffRole: string;
     violatorId: string;
     violatorName: string;
-    punishment: "ban" | "mute" | "pending";
+    punishment: "pending" | "ban" | "mute";
     timecodes: string;
     videoUrl: string;
     videoSource: "local" | "external";
@@ -3154,7 +3582,7 @@ declare const ViolationEvidence: mongoose.Model<any, {}, {}, {}, any, any, any> 
     staffRole: string;
     violatorId: string;
     violatorName: string;
-    punishment: "ban" | "mute" | "pending";
+    punishment: "pending" | "ban" | "mute";
     timecodes: string;
     videoUrl: string;
     videoSource: "local" | "external";
@@ -3176,7 +3604,7 @@ declare const ViolationEvidence: mongoose.Model<any, {}, {}, {}, any, any, any> 
     staffRole: string;
     violatorId: string;
     violatorName: string;
-    punishment: "ban" | "mute" | "pending";
+    punishment: "pending" | "ban" | "mute";
     timecodes: string;
     videoUrl: string;
     videoSource: "local" | "external";
@@ -3196,7 +3624,7 @@ declare const ViolationEvidence: mongoose.Model<any, {}, {}, {}, any, any, any> 
     staffRole: string;
     violatorId: string;
     violatorName: string;
-    punishment: "ban" | "mute" | "pending";
+    punishment: "pending" | "ban" | "mute";
     timecodes: string;
     videoUrl: string;
     videoSource: "local" | "external";
@@ -3295,4 +3723,4 @@ declare const WallMessage: mongoose.Model<any, {}, {}, {}, any, any, any> | mong
     _id: mongoose.Types.ObjectId;
 }>>;
 
-export { Article, AuditLog, AwardCategory, AwardSettings, AwardSuggestion, AwardVote, Ban, BanAppeal, BattlePass, BssBee, BssValueItem, CustomRole, DEFAULT_FACTIONS, Deposit, type FactionKey, type FactionPerkType, type FactionType, Giveaway, GuildSettings, type IActiveExpedition, type IAwardBadge, type IBan, type IBattlePass, type ICustomRole, type IDeposit, type IFactionConfig, type IGiveaway, type IGuildSettings, type IInventoryItem, type IItemDefinition, type IItemLimit, type IItemRecipe, type ILootReward, type IMarriage, type IModActionLog, type IMute, type IQuest, type IRecruitment, type ISeason, type ISeasonReward, type ISubscription, type ISupplyContract, ITEMS, type IUserActivity, type IUserProfile, type IUserQuest, type IWalletTransaction, type ItemRarity, type ItemType, LOOT_TABLES, Marriage, ModActionLog, Mute, Notification, PERK_LABELS, type QuestActionType, type QuestPeriod, Recruitment, RecruitmentApplication, RecruitmentForm, Season, StaffBlacklist, StaffDossier, Subscription, SystemStatus, UserActivity, UserProfile, UserQuest, ViolationEvidence, WallMessage, getSeasonFactions, getTotalSeasonXP };
+export { Article, AuditLog, AwardCategory, AwardIdea, AwardSettings, AwardSuggestion, AwardVote, BP_CATCHUP, Ban, BanAppeal, BattlePass, BssBee, BssValueItem, CustomRole, DEFAULT_FACTIONS, Deposit, FACTION_UNDERDOG_BONUS, FACTION_WEEK, type FactionKey, type FactionPerkType, type FactionType, Giveaway, GuildSettings, type IActiveExpedition, type IActiveServerEvent, type IAdoptedChild, type IAiModerationSettings, type IAwardBadge, type IBan, type IBattlePass, type ICustomRole, type IDeposit, type IDroneState, type IExchangeHolding, type IFactionConfig, type IGiveaway, type IGuildSettings, type IInventoryItem, type IItemDefinition, type IItemLimit, type IItemRecipe, type ILootReward, type IMarriage, type IModActionLog, type IMute, type IQuest, type IRecruitment, type ISeason, type ISeasonReward, type ISeasonShop, type ISeasonShopOffer, type ISubscription, type ISupplyContract, ITEMS, type IUserActivity, type IUserProfile, type IUserQuest, type IWalletTransaction, type ItemRarity, type ItemType, LOOT_TABLES, Marriage, ModActionLog, Mute, Notification, PERK_LABELS, PERK_TEMPLATES, type QuestActionType, type QuestDifficulty, type QuestPeriod, Recruitment, RecruitmentApplication, RecruitmentForm, Season, StaffBlacklist, StaffDossier, Subscription, SystemStatus, UserActivity, UserProfile, UserQuest, ViolationEvidence, WallMessage, catchUpBonus, catchUpStartsAt, getActiveSeasonCached, getSeasonFactions, getSeasonRewardSources, getTotalSeasonXP, perkLabel, pickUnderdog, weekKeyUtc };
