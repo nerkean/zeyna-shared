@@ -3322,6 +3322,10 @@ interface IUserProfile extends Document {
     mutesIssued: number;
     isBanned: boolean;
     banReason?: string | null;
+    /** Когда забанен: от этой даты через 30 дней BanDataCleanupService стирает игровые данные */
+    bannedAt?: Date | null;
+    /** Когда игровые данные стёрты (осталась только запись о бане и данные защиты от твинков) */
+    dataWipedAt?: Date | null;
     ips: string[];
     deviceTokens: string[];
     /** Сайт: хеши отпечатков браузера (только подсказка модераторам, никого не блокируют) */

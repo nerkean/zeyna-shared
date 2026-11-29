@@ -1718,6 +1718,8 @@ var userProfileSchema = new import_mongoose30.Schema({
   mutesIssued: { type: Number, default: 0 },
   isBanned: { type: Boolean, default: false },
   banReason: { type: String, default: null },
+  bannedAt: { type: Date, default: null },
+  dataWipedAt: { type: Date, default: null },
   ips: { type: [String], default: [] },
   deviceTokens: { type: [String], default: [] },
   fingerprints: { type: [String], default: [] },
