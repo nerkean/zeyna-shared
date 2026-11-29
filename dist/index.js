@@ -1778,6 +1778,7 @@ var userProfileSchema = new import_mongoose30.Schema({
   },
   commentStrikes: { type: Number, default: 0 },
   commentBannedUntil: { type: Date, default: null },
+  wallClosed: { type: Boolean, default: false },
   isMuted: { type: Boolean, default: false },
   mutedUntil: { type: Date, default: null },
   muteReason: { type: String, default: "" },

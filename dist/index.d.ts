@@ -3385,6 +3385,8 @@ interface IUserProfile extends Document {
     /** Сайт: предупреждения за комментарии на стенах, при 3 доступ закрывается до commentBannedUntil */
     commentStrikes: number;
     commentBannedUntil?: Date | null;
+    /** Сайт: игрок закрыл свою стену в профиле, другие не могут оставлять записи */
+    wallClosed: boolean;
     /** Сайт: мут из админки (/admin/users, таймаут Discord). Боту не нужен: его муты в коллекции mutes */
     isMuted: boolean;
     mutedUntil?: Date | null;

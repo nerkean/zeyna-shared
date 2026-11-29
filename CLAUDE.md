@@ -52,7 +52,7 @@ export default X;
 ## Правила синхронизации
 
 - Mongoose молча выбрасывает из `$set` и `save()` поля, которых нет в схеме. Поэтому схема здесь должна содержать **все** поля, которые пишет сайт, и все поля бота, которые сайт читает или может перезаписать
-- Схема здесь - объединение: поля бота + поля, которые пишет только сайт. В `UserProfile` это `staffRole`, `fingerprints`, `verifiedAt`, `commentStrikes`, `commentBannedUntil`, `awardBadges`, `isMuted`, `mutedUntil`, `muteReason`; в `Giveaway` это `minMessages`. При переносе свежей схемы из бота эти поля не терять
+- Схема здесь - объединение: поля бота + поля, которые пишет только сайт. В `UserProfile` это `staffRole`, `fingerprints`, `verifiedAt`, `commentStrikes`, `commentBannedUntil`, `wallClosed`, `awardBadges`, `isMuted`, `mutedUntil`, `muteReason`; в `Giveaway` это `minMessages`. При переносе свежей схемы из бота эти поля не терять
 - `timestamps`, индексы и значения по умолчанию должны совпадать с ботом. Mongoose на сайте сам создаёт индексы из схемы (`autoIndex`), и лишний индекс на коллекции в 30 000+ профилей создастся в проде
 - `awardBadges`: здесь массив объектов `{ categoryTitle, year, awardName, icon }` (так его рисует сайт), а в боте он объявлен как `string[]`. Бот только проверяет, что список не пустой. Если сайт начнёт выдавать награды, тип в боте надо поправить
 - Вспомогательные функции и константы из файлов моделей бота (`getActiveSeasonCached`, `PERK_TEMPLATES`, `BP_CATCHUP`, `FACTION_WEEK` в `Season`) перенесены вместе со схемой, но сайт берёт числа из `game_catalog`, а не отсюда
