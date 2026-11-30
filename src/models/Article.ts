@@ -29,6 +29,23 @@ const articleSchema = new mongoose.Schema(
     reactionsFire: { type: Number, default: 0 }, 
     reactionsHelpful: { type: Number, default: 0 },
     tags: [String],
+    // Статья импортирована из поста форума Discord (кнопка «Импорт из Discord» в /admin/wiki).
+    // По threadId повторный импорт находит статью и обновляет её, а не создаёт дубль.
+    // contentHash - отметка того, что пришло из Discord; importedHtmlHash - отметка HTML статьи сразу после импорта,
+    // по ней видно, правили ли статью на сайте после импорта
+    discordSource: {
+      type: {
+        channelId: String,
+        threadId: { type: String, index: true },
+        messageIds: [String],
+        contentHash: String,
+        importedHtmlHash: String,
+        importedAt: Date,
+        // Картинки поста уже перезалиты в ImageKit: ключ - ID вложения Discord, чтобы при обновлении не грузить заново
+        images: [{ _id: false, key: String, url: String }],
+      },
+      default: undefined,
+    },
   },
   { timestamps: true },
 );

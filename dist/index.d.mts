@@ -64,6 +64,7 @@ declare const Article: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoose
     image?: string;
     gallery?: string[];
     previousSlugs?: string[];
+    discordSource?: any;
 } & mongoose.DefaultTimestampProps, {}, {}, {
     id: string;
 }, mongoose.Document<unknown, {}, {
@@ -92,6 +93,7 @@ declare const Article: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoose
     image?: string;
     gallery?: string[];
     previousSlugs?: string[];
+    discordSource?: any;
 } & mongoose.DefaultTimestampProps, {
     id: string;
 }, {
@@ -122,6 +124,7 @@ declare const Article: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoose
     image?: string;
     gallery?: string[];
     previousSlugs?: string[];
+    discordSource?: any;
 } & mongoose.DefaultTimestampProps & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -156,6 +159,7 @@ declare const Article: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoose
     image?: string;
     gallery?: string[];
     previousSlugs?: string[];
+    discordSource?: any;
 } & mongoose.DefaultTimestampProps, mongoose.Document<unknown, {}, {
     slug: string;
     title: string;
@@ -182,6 +186,7 @@ declare const Article: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoose
     image?: string;
     gallery?: string[];
     previousSlugs?: string[];
+    discordSource?: any;
 } & mongoose.DefaultTimestampProps, {
     id: string;
 }, Omit<mongoose.DefaultSchemaOptions, "timestamps"> & {
@@ -212,6 +217,7 @@ declare const Article: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoose
     image?: string;
     gallery?: string[];
     previousSlugs?: string[];
+    discordSource?: any;
 } & mongoose.DefaultTimestampProps & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -244,6 +250,7 @@ declare const Article: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoose
     image?: string;
     gallery?: string[];
     previousSlugs?: string[];
+    discordSource?: any;
 } & mongoose.DefaultTimestampProps> & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -274,6 +281,7 @@ declare const Article: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoose
     image?: string;
     gallery?: string[];
     previousSlugs?: string[];
+    discordSource?: any;
 } & mongoose.DefaultTimestampProps> & {
     _id: mongoose.Types.ObjectId;
 } & {
