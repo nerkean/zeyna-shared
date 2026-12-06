@@ -5,7 +5,7 @@ const awardSettingsSchema = new mongoose.Schema({
   eventTitle: { type: String, default: "DACHA AWARDS 2026" },
   eventSubtitle: {
     type: String,
-    default: "Ежегодная премия «Золотой Веник» — 7 дней голосования за лучших людей и события года",
+    default: "Ежегодная премия сервера - 7 дней голосования за лучших людей и события года",
   },
   votingOpen: { type: Boolean, default: true },
   minDaysOnServer: { type: Number, default: 30 },

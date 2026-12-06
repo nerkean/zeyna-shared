@@ -7,6 +7,14 @@ const nomineeSchema = new mongoose.Schema(
     subtitle: { type: String, default: "" },
     discordUserId: { type: String, default: "" },
     imageUrl: { type: String, default: "/assets/img/avatars/default_avatar.png" },
+    // Для событий, мемов и фраз (AwardCategory.kind). name - название события или мема, у фразы сама фраза.
+    // images - галерея (первая - обложка, она же копируется в imageUrl для старых мест показа),
+    // link - ссылка на сообщение в Discord, author* - кто сказал фразу или сделал мем
+    description: { type: String, default: "" },
+    images: { type: [String], default: [] },
+    link: { type: String, default: "" },
+    authorName: { type: String, default: "" },
+    authorUserId: { type: String, default: "" },
   },
   { _id: false },
 );
@@ -34,6 +42,9 @@ const awardCategorySchema = new mongoose.Schema({
   // Принимать ли кандидатов от игроков на этапе выдвижения. В главные номинации (group: main)
   // выдвигать нельзя всегда, флаг для них не читается. Для остальных решает админ
   suggestionsOpen: { type: Boolean, default: true },
+  // Вид кандидатов: person - игроки, event - события (название, описание, картинки), meme - мемы
+  // (картинка), quote - фразы (текст и кто сказал). От вида зависят карточка и форма выдвижения
+  kind: { type: String, enum: ["person", "event", "meme", "quote"], default: "person" },
   createdAt: { type: Date, default: Date.now },
 });
 

@@ -971,7 +971,15 @@ var nomineeSchema = new import_mongoose3.default.Schema(
     name: { type: String, required: true },
     subtitle: { type: String, default: "" },
     discordUserId: { type: String, default: "" },
-    imageUrl: { type: String, default: "/assets/img/avatars/default_avatar.png" }
+    imageUrl: { type: String, default: "/assets/img/avatars/default_avatar.png" },
+    // Для событий, мемов и фраз (AwardCategory.kind). name - название события или мема, у фразы сама фраза.
+    // images - галерея (первая - обложка, она же копируется в imageUrl для старых мест показа),
+    // link - ссылка на сообщение в Discord, author* - кто сказал фразу или сделал мем
+    description: { type: String, default: "" },
+    images: { type: [String], default: [] },
+    link: { type: String, default: "" },
+    authorName: { type: String, default: "" },
+    authorUserId: { type: String, default: "" }
   },
   { _id: false }
 );
@@ -998,6 +1006,9 @@ var awardCategorySchema = new import_mongoose3.default.Schema({
   // Принимать ли кандидатов от игроков на этапе выдвижения. В главные номинации (group: main)
   // выдвигать нельзя всегда, флаг для них не читается. Для остальных решает админ
   suggestionsOpen: { type: Boolean, default: true },
+  // Вид кандидатов: person - игроки, event - события (название, описание, картинки), meme - мемы
+  // (картинка), quote - фразы (текст и кто сказал). От вида зависят карточка и форма выдвижения
+  kind: { type: String, enum: ["person", "event", "meme", "quote"], default: "person" },
   createdAt: { type: Date, default: Date.now }
 });
 var AwardCategory = import_mongoose3.default.models.AwardCategory || import_mongoose3.default.model("AwardCategory", awardCategorySchema);
@@ -1030,7 +1041,7 @@ var awardSettingsSchema = new import_mongoose5.default.Schema({
   eventTitle: { type: String, default: "DACHA AWARDS 2026" },
   eventSubtitle: {
     type: String,
-    default: "\u0415\u0436\u0435\u0433\u043E\u0434\u043D\u0430\u044F \u043F\u0440\u0435\u043C\u0438\u044F \xAB\u0417\u043E\u043B\u043E\u0442\u043E\u0439 \u0412\u0435\u043D\u0438\u043A\xBB \u2014 7 \u0434\u043D\u0435\u0439 \u0433\u043E\u043B\u043E\u0441\u043E\u0432\u0430\u043D\u0438\u044F \u0437\u0430 \u043B\u0443\u0447\u0448\u0438\u0445 \u043B\u044E\u0434\u0435\u0439 \u0438 \u0441\u043E\u0431\u044B\u0442\u0438\u044F \u0433\u043E\u0434\u0430"
+    default: "\u0415\u0436\u0435\u0433\u043E\u0434\u043D\u0430\u044F \u043F\u0440\u0435\u043C\u0438\u044F \u0441\u0435\u0440\u0432\u0435\u0440\u0430 - 7 \u0434\u043D\u0435\u0439 \u0433\u043E\u043B\u043E\u0441\u043E\u0432\u0430\u043D\u0438\u044F \u0437\u0430 \u043B\u0443\u0447\u0448\u0438\u0445 \u043B\u044E\u0434\u0435\u0439 \u0438 \u0441\u043E\u0431\u044B\u0442\u0438\u044F \u0433\u043E\u0434\u0430"
   },
   votingOpen: { type: Boolean, default: true },
   minDaysOnServer: { type: Number, default: 30 },
@@ -1066,6 +1077,8 @@ var awardSuggestionSchema = new import_mongoose6.default.Schema({
   candidateName: { type: String, required: true },
   candidateDiscordId: { type: String, default: "" },
   reason: { type: String, default: "" },
+  // Ссылка на сообщение в Discord (для событий, мемов и фраз)
+  link: { type: String, default: "" },
   createdAt: { type: Date, default: Date.now }
 });
 awardSuggestionSchema.index({ guildId: 1, categoryId: 1, suggestedByUserId: 1 }, { unique: true });
@@ -1790,7 +1803,7 @@ var userProfileSchema = new import_mongoose30.Schema({
     type: [new import_mongoose30.Schema({
       categoryTitle: { type: String, required: true },
       year: { type: Number, default: 2026 },
-      awardName: { type: String, default: "\u0417\u043E\u043B\u043E\u0442\u043E\u0439 \u0412\u0435\u043D\u0438\u043A" },
+      awardName: { type: String, default: "Dacha Awards" },
       icon: { type: String, default: "fa-broom" }
     }, { _id: false })],
     default: []

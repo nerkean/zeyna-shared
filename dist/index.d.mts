@@ -384,27 +384,43 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
     unlockDay: number;
     nominees: mongoose.Types.DocumentArray<{
         id: string;
+        link: string;
         name: string;
+        description: string;
+        images: string[];
         subtitle: string;
         discordUserId: string;
         imageUrl: string;
+        authorName: string;
+        authorUserId: string;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
+        link: string;
         name: string;
+        description: string;
+        images: string[];
         subtitle: string;
         discordUserId: string;
         imageUrl: string;
+        authorName: string;
+        authorUserId: string;
     }, {}, {}> & {
         id: string;
+        link: string;
         name: string;
+        description: string;
+        images: string[];
         subtitle: string;
         discordUserId: string;
         imageUrl: string;
+        authorName: string;
+        authorUserId: string;
     }>;
     group: "server" | "main" | "community";
     ideaAuthorUserId: string;
     ideaAuthorName: string;
     suggestionsOpen: any;
+    kind: "person" | "event" | "meme" | "quote";
     winnerNomineeId?: string;
     year?: number;
     revealedAt?: NativeDate;
@@ -420,27 +436,43 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
     unlockDay: number;
     nominees: mongoose.Types.DocumentArray<{
         id: string;
+        link: string;
         name: string;
+        description: string;
+        images: string[];
         subtitle: string;
         discordUserId: string;
         imageUrl: string;
+        authorName: string;
+        authorUserId: string;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
+        link: string;
         name: string;
+        description: string;
+        images: string[];
         subtitle: string;
         discordUserId: string;
         imageUrl: string;
+        authorName: string;
+        authorUserId: string;
     }, {}, {}> & {
         id: string;
+        link: string;
         name: string;
+        description: string;
+        images: string[];
         subtitle: string;
         discordUserId: string;
         imageUrl: string;
+        authorName: string;
+        authorUserId: string;
     }>;
     group: "server" | "main" | "community";
     ideaAuthorUserId: string;
     ideaAuthorName: string;
     suggestionsOpen: any;
+    kind: "person" | "event" | "meme" | "quote";
     winnerNomineeId?: string;
     year?: number;
     revealedAt?: NativeDate;
@@ -456,27 +488,43 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
     unlockDay: number;
     nominees: mongoose.Types.DocumentArray<{
         id: string;
+        link: string;
         name: string;
+        description: string;
+        images: string[];
         subtitle: string;
         discordUserId: string;
         imageUrl: string;
+        authorName: string;
+        authorUserId: string;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
+        link: string;
         name: string;
+        description: string;
+        images: string[];
         subtitle: string;
         discordUserId: string;
         imageUrl: string;
+        authorName: string;
+        authorUserId: string;
     }, {}, {}> & {
         id: string;
+        link: string;
         name: string;
+        description: string;
+        images: string[];
         subtitle: string;
         discordUserId: string;
         imageUrl: string;
+        authorName: string;
+        authorUserId: string;
     }>;
     group: "server" | "main" | "community";
     ideaAuthorUserId: string;
     ideaAuthorName: string;
     suggestionsOpen: any;
+    kind: "person" | "event" | "meme" | "quote";
     winnerNomineeId?: string;
     year?: number;
     revealedAt?: NativeDate;
@@ -496,27 +544,43 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
     unlockDay: number;
     nominees: mongoose.Types.DocumentArray<{
         id: string;
+        link: string;
         name: string;
+        description: string;
+        images: string[];
         subtitle: string;
         discordUserId: string;
         imageUrl: string;
+        authorName: string;
+        authorUserId: string;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
+        link: string;
         name: string;
+        description: string;
+        images: string[];
         subtitle: string;
         discordUserId: string;
         imageUrl: string;
+        authorName: string;
+        authorUserId: string;
     }, {}, {}> & {
         id: string;
+        link: string;
         name: string;
+        description: string;
+        images: string[];
         subtitle: string;
         discordUserId: string;
         imageUrl: string;
+        authorName: string;
+        authorUserId: string;
     }>;
     group: "server" | "main" | "community";
     ideaAuthorUserId: string;
     ideaAuthorName: string;
     suggestionsOpen: any;
+    kind: "person" | "event" | "meme" | "quote";
     winnerNomineeId?: string;
     year?: number;
     revealedAt?: NativeDate;
@@ -530,27 +594,43 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
     unlockDay: number;
     nominees: mongoose.Types.DocumentArray<{
         id: string;
+        link: string;
         name: string;
+        description: string;
+        images: string[];
         subtitle: string;
         discordUserId: string;
         imageUrl: string;
+        authorName: string;
+        authorUserId: string;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
+        link: string;
         name: string;
+        description: string;
+        images: string[];
         subtitle: string;
         discordUserId: string;
         imageUrl: string;
+        authorName: string;
+        authorUserId: string;
     }, {}, {}> & {
         id: string;
+        link: string;
         name: string;
+        description: string;
+        images: string[];
         subtitle: string;
         discordUserId: string;
         imageUrl: string;
+        authorName: string;
+        authorUserId: string;
     }>;
     group: "server" | "main" | "community";
     ideaAuthorUserId: string;
     ideaAuthorName: string;
     suggestionsOpen: any;
+    kind: "person" | "event" | "meme" | "quote";
     winnerNomineeId?: string;
     year?: number;
     revealedAt?: NativeDate;
@@ -566,27 +646,43 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
     unlockDay: number;
     nominees: mongoose.Types.DocumentArray<{
         id: string;
+        link: string;
         name: string;
+        description: string;
+        images: string[];
         subtitle: string;
         discordUserId: string;
         imageUrl: string;
+        authorName: string;
+        authorUserId: string;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
+        link: string;
         name: string;
+        description: string;
+        images: string[];
         subtitle: string;
         discordUserId: string;
         imageUrl: string;
+        authorName: string;
+        authorUserId: string;
     }, {}, {}> & {
         id: string;
+        link: string;
         name: string;
+        description: string;
+        images: string[];
         subtitle: string;
         discordUserId: string;
         imageUrl: string;
+        authorName: string;
+        authorUserId: string;
     }>;
     group: "server" | "main" | "community";
     ideaAuthorUserId: string;
     ideaAuthorName: string;
     suggestionsOpen: any;
+    kind: "person" | "event" | "meme" | "quote";
     winnerNomineeId?: string;
     year?: number;
     revealedAt?: NativeDate;
@@ -606,27 +702,43 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
     unlockDay: number;
     nominees: mongoose.Types.DocumentArray<{
         id: string;
+        link: string;
         name: string;
+        description: string;
+        images: string[];
         subtitle: string;
         discordUserId: string;
         imageUrl: string;
+        authorName: string;
+        authorUserId: string;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
+        link: string;
         name: string;
+        description: string;
+        images: string[];
         subtitle: string;
         discordUserId: string;
         imageUrl: string;
+        authorName: string;
+        authorUserId: string;
     }, {}, {}> & {
         id: string;
+        link: string;
         name: string;
+        description: string;
+        images: string[];
         subtitle: string;
         discordUserId: string;
         imageUrl: string;
+        authorName: string;
+        authorUserId: string;
     }>;
     group: "server" | "main" | "community";
     ideaAuthorUserId: string;
     ideaAuthorName: string;
     suggestionsOpen: any;
+    kind: "person" | "event" | "meme" | "quote";
     winnerNomineeId?: string;
     year?: number;
     revealedAt?: NativeDate;
@@ -644,27 +756,43 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
     unlockDay: number;
     nominees: mongoose.Types.DocumentArray<{
         id: string;
+        link: string;
         name: string;
+        description: string;
+        images: string[];
         subtitle: string;
         discordUserId: string;
         imageUrl: string;
+        authorName: string;
+        authorUserId: string;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
+        link: string;
         name: string;
+        description: string;
+        images: string[];
         subtitle: string;
         discordUserId: string;
         imageUrl: string;
+        authorName: string;
+        authorUserId: string;
     }, {}, {}> & {
         id: string;
+        link: string;
         name: string;
+        description: string;
+        images: string[];
         subtitle: string;
         discordUserId: string;
         imageUrl: string;
+        authorName: string;
+        authorUserId: string;
     }>;
     group: "server" | "main" | "community";
     ideaAuthorUserId: string;
     ideaAuthorName: string;
     suggestionsOpen: any;
+    kind: "person" | "event" | "meme" | "quote";
     winnerNomineeId?: string;
     year?: number;
     revealedAt?: NativeDate;
@@ -970,6 +1098,7 @@ declare const AwardSettings: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
 
 declare const AwardSuggestion: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoose.Model<{
     createdAt: NativeDate;
+    link: string;
     guildId: string;
     categoryId: any;
     categoryTitle: string;
@@ -982,6 +1111,7 @@ declare const AwardSuggestion: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     id: string;
 }, mongoose.Document<unknown, {}, {
     createdAt: NativeDate;
+    link: string;
     guildId: string;
     categoryId: any;
     categoryTitle: string;
@@ -994,6 +1124,7 @@ declare const AwardSuggestion: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     id: string;
 }, mongoose.DefaultSchemaOptions> & Omit<{
     createdAt: NativeDate;
+    link: string;
     guildId: string;
     categoryId: any;
     categoryTitle: string;
@@ -1010,6 +1141,7 @@ declare const AwardSuggestion: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     id: string;
 }>, mongoose.Schema<any, mongoose.Model<any, any, any, any, any, any, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, {
     createdAt: NativeDate;
+    link: string;
     guildId: string;
     categoryId: any;
     categoryTitle: string;
@@ -1020,6 +1152,7 @@ declare const AwardSuggestion: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     reason: string;
 }, mongoose.Document<unknown, {}, {
     createdAt: NativeDate;
+    link: string;
     guildId: string;
     categoryId: any;
     categoryTitle: string;
@@ -1032,6 +1165,7 @@ declare const AwardSuggestion: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     id: string;
 }, mongoose.DefaultSchemaOptions> & Omit<{
     createdAt: NativeDate;
+    link: string;
     guildId: string;
     categoryId: any;
     categoryTitle: string;
@@ -1048,6 +1182,7 @@ declare const AwardSuggestion: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     id: string;
 }>, unknown, mongoose.FlattenMaps<{
     createdAt: NativeDate;
+    link: string;
     guildId: string;
     categoryId: any;
     categoryTitle: string;
@@ -1062,6 +1197,7 @@ declare const AwardSuggestion: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     __v: number;
 }>, mongoose.FlattenMaps<{
     createdAt: NativeDate;
+    link: string;
     guildId: string;
     categoryId: any;
     categoryTitle: string;
@@ -3655,17 +3791,17 @@ declare const ViolationEvidence: mongoose.Model<any, {}, {}, {}, any, any, any> 
 
 declare const WallMessage: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoose.Model<{
     text: string;
+    authorName: string;
     targetUserId: string;
     authorId: string;
-    authorName: string;
     authorAvatar: string;
 } & mongoose.DefaultTimestampProps, {}, {}, {
     id: string;
 }, mongoose.Document<unknown, {}, {
     text: string;
+    authorName: string;
     targetUserId: string;
     authorId: string;
-    authorName: string;
     authorAvatar: string;
 } & mongoose.DefaultTimestampProps, {
     id: string;
@@ -3673,9 +3809,9 @@ declare const WallMessage: mongoose.Model<any, {}, {}, {}, any, any, any> | mong
     timestamps: true;
 }> & Omit<{
     text: string;
+    authorName: string;
     targetUserId: string;
     authorId: string;
-    authorName: string;
     authorAvatar: string;
 } & mongoose.DefaultTimestampProps & {
     _id: mongoose.Types.ObjectId;
@@ -3687,15 +3823,15 @@ declare const WallMessage: mongoose.Model<any, {}, {}, {}, any, any, any> | mong
     timestamps: true;
 }, {
     text: string;
+    authorName: string;
     targetUserId: string;
     authorId: string;
-    authorName: string;
     authorAvatar: string;
 } & mongoose.DefaultTimestampProps, mongoose.Document<unknown, {}, {
     text: string;
+    authorName: string;
     targetUserId: string;
     authorId: string;
-    authorName: string;
     authorAvatar: string;
 } & mongoose.DefaultTimestampProps, {
     id: string;
@@ -3703,9 +3839,9 @@ declare const WallMessage: mongoose.Model<any, {}, {}, {}, any, any, any> | mong
     timestamps: true;
 }> & Omit<{
     text: string;
+    authorName: string;
     targetUserId: string;
     authorId: string;
-    authorName: string;
     authorAvatar: string;
 } & mongoose.DefaultTimestampProps & {
     _id: mongoose.Types.ObjectId;
@@ -3715,9 +3851,9 @@ declare const WallMessage: mongoose.Model<any, {}, {}, {}, any, any, any> | mong
     id: string;
 }>, unknown, mongoose.FlattenMaps<{
     text: string;
+    authorName: string;
     targetUserId: string;
     authorId: string;
-    authorName: string;
     authorAvatar: string;
 } & mongoose.DefaultTimestampProps> & {
     _id: mongoose.Types.ObjectId;
@@ -3725,9 +3861,9 @@ declare const WallMessage: mongoose.Model<any, {}, {}, {}, any, any, any> | mong
     __v: number;
 }>, mongoose.FlattenMaps<{
     text: string;
+    authorName: string;
     targetUserId: string;
     authorId: string;
-    authorName: string;
     authorAvatar: string;
 } & mongoose.DefaultTimestampProps> & {
     _id: mongoose.Types.ObjectId;

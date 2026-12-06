@@ -257,7 +257,7 @@ const userProfileSchema = new Schema<IUserProfile>({
         type: [new Schema<IAwardBadge>({
             categoryTitle: { type: String, required: true },
             year: { type: Number, default: 2026 },
-            awardName: { type: String, default: 'Золотой Веник' },
+            awardName: { type: String, default: 'Dacha Awards' },
             icon: { type: String, default: 'fa-broom' }
         }, { _id: false })],
         default: []

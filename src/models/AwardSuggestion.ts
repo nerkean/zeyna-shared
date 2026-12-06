@@ -9,6 +9,8 @@ const awardSuggestionSchema = new mongoose.Schema({
   candidateName: { type: String, required: true },
   candidateDiscordId: { type: String, default: "" },
   reason: { type: String, default: "" },
+  // Ссылка на сообщение в Discord (для событий, мемов и фраз)
+  link: { type: String, default: "" },
   createdAt: { type: Date, default: Date.now },
 });
 
