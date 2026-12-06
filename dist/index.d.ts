@@ -393,6 +393,19 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         imageUrl: string;
         authorName: string;
         authorUserId: string;
+        authors: mongoose.Types.DocumentArray<{
+            name: string;
+            userId: string;
+            avatar: string;
+        }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+            name: string;
+            userId: string;
+            avatar: string;
+        }, {}, {}> & {
+            name: string;
+            userId: string;
+            avatar: string;
+        }>;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
         link: string;
@@ -404,6 +417,19 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         imageUrl: string;
         authorName: string;
         authorUserId: string;
+        authors: mongoose.Types.DocumentArray<{
+            name: string;
+            userId: string;
+            avatar: string;
+        }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+            name: string;
+            userId: string;
+            avatar: string;
+        }, {}, {}> & {
+            name: string;
+            userId: string;
+            avatar: string;
+        }>;
     }, {}, {}> & {
         id: string;
         link: string;
@@ -415,6 +441,19 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         imageUrl: string;
         authorName: string;
         authorUserId: string;
+        authors: mongoose.Types.DocumentArray<{
+            name: string;
+            userId: string;
+            avatar: string;
+        }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+            name: string;
+            userId: string;
+            avatar: string;
+        }, {}, {}> & {
+            name: string;
+            userId: string;
+            avatar: string;
+        }>;
     }>;
     group: "server" | "main" | "community";
     ideaAuthorUserId: string;
@@ -445,6 +484,19 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         imageUrl: string;
         authorName: string;
         authorUserId: string;
+        authors: mongoose.Types.DocumentArray<{
+            name: string;
+            userId: string;
+            avatar: string;
+        }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+            name: string;
+            userId: string;
+            avatar: string;
+        }, {}, {}> & {
+            name: string;
+            userId: string;
+            avatar: string;
+        }>;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
         link: string;
@@ -456,6 +508,19 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         imageUrl: string;
         authorName: string;
         authorUserId: string;
+        authors: mongoose.Types.DocumentArray<{
+            name: string;
+            userId: string;
+            avatar: string;
+        }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+            name: string;
+            userId: string;
+            avatar: string;
+        }, {}, {}> & {
+            name: string;
+            userId: string;
+            avatar: string;
+        }>;
     }, {}, {}> & {
         id: string;
         link: string;
@@ -467,6 +532,19 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         imageUrl: string;
         authorName: string;
         authorUserId: string;
+        authors: mongoose.Types.DocumentArray<{
+            name: string;
+            userId: string;
+            avatar: string;
+        }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+            name: string;
+            userId: string;
+            avatar: string;
+        }, {}, {}> & {
+            name: string;
+            userId: string;
+            avatar: string;
+        }>;
     }>;
     group: "server" | "main" | "community";
     ideaAuthorUserId: string;
@@ -497,6 +575,19 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         imageUrl: string;
         authorName: string;
         authorUserId: string;
+        authors: mongoose.Types.DocumentArray<{
+            name: string;
+            userId: string;
+            avatar: string;
+        }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+            name: string;
+            userId: string;
+            avatar: string;
+        }, {}, {}> & {
+            name: string;
+            userId: string;
+            avatar: string;
+        }>;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
         link: string;
@@ -508,6 +599,19 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         imageUrl: string;
         authorName: string;
         authorUserId: string;
+        authors: mongoose.Types.DocumentArray<{
+            name: string;
+            userId: string;
+            avatar: string;
+        }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+            name: string;
+            userId: string;
+            avatar: string;
+        }, {}, {}> & {
+            name: string;
+            userId: string;
+            avatar: string;
+        }>;
     }, {}, {}> & {
         id: string;
         link: string;
@@ -519,6 +623,19 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         imageUrl: string;
         authorName: string;
         authorUserId: string;
+        authors: mongoose.Types.DocumentArray<{
+            name: string;
+            userId: string;
+            avatar: string;
+        }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+            name: string;
+            userId: string;
+            avatar: string;
+        }, {}, {}> & {
+            name: string;
+            userId: string;
+            avatar: string;
+        }>;
     }>;
     group: "server" | "main" | "community";
     ideaAuthorUserId: string;
@@ -553,6 +670,19 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         imageUrl: string;
         authorName: string;
         authorUserId: string;
+        authors: mongoose.Types.DocumentArray<{
+            name: string;
+            userId: string;
+            avatar: string;
+        }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+            name: string;
+            userId: string;
+            avatar: string;
+        }, {}, {}> & {
+            name: string;
+            userId: string;
+            avatar: string;
+        }>;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
         link: string;
@@ -564,6 +694,19 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         imageUrl: string;
         authorName: string;
         authorUserId: string;
+        authors: mongoose.Types.DocumentArray<{
+            name: string;
+            userId: string;
+            avatar: string;
+        }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+            name: string;
+            userId: string;
+            avatar: string;
+        }, {}, {}> & {
+            name: string;
+            userId: string;
+            avatar: string;
+        }>;
     }, {}, {}> & {
         id: string;
         link: string;
@@ -575,6 +718,19 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         imageUrl: string;
         authorName: string;
         authorUserId: string;
+        authors: mongoose.Types.DocumentArray<{
+            name: string;
+            userId: string;
+            avatar: string;
+        }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+            name: string;
+            userId: string;
+            avatar: string;
+        }, {}, {}> & {
+            name: string;
+            userId: string;
+            avatar: string;
+        }>;
     }>;
     group: "server" | "main" | "community";
     ideaAuthorUserId: string;
@@ -603,6 +759,19 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         imageUrl: string;
         authorName: string;
         authorUserId: string;
+        authors: mongoose.Types.DocumentArray<{
+            name: string;
+            userId: string;
+            avatar: string;
+        }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+            name: string;
+            userId: string;
+            avatar: string;
+        }, {}, {}> & {
+            name: string;
+            userId: string;
+            avatar: string;
+        }>;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
         link: string;
@@ -614,6 +783,19 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         imageUrl: string;
         authorName: string;
         authorUserId: string;
+        authors: mongoose.Types.DocumentArray<{
+            name: string;
+            userId: string;
+            avatar: string;
+        }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+            name: string;
+            userId: string;
+            avatar: string;
+        }, {}, {}> & {
+            name: string;
+            userId: string;
+            avatar: string;
+        }>;
     }, {}, {}> & {
         id: string;
         link: string;
@@ -625,6 +807,19 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         imageUrl: string;
         authorName: string;
         authorUserId: string;
+        authors: mongoose.Types.DocumentArray<{
+            name: string;
+            userId: string;
+            avatar: string;
+        }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+            name: string;
+            userId: string;
+            avatar: string;
+        }, {}, {}> & {
+            name: string;
+            userId: string;
+            avatar: string;
+        }>;
     }>;
     group: "server" | "main" | "community";
     ideaAuthorUserId: string;
@@ -655,6 +850,19 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         imageUrl: string;
         authorName: string;
         authorUserId: string;
+        authors: mongoose.Types.DocumentArray<{
+            name: string;
+            userId: string;
+            avatar: string;
+        }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+            name: string;
+            userId: string;
+            avatar: string;
+        }, {}, {}> & {
+            name: string;
+            userId: string;
+            avatar: string;
+        }>;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
         link: string;
@@ -666,6 +874,19 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         imageUrl: string;
         authorName: string;
         authorUserId: string;
+        authors: mongoose.Types.DocumentArray<{
+            name: string;
+            userId: string;
+            avatar: string;
+        }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+            name: string;
+            userId: string;
+            avatar: string;
+        }, {}, {}> & {
+            name: string;
+            userId: string;
+            avatar: string;
+        }>;
     }, {}, {}> & {
         id: string;
         link: string;
@@ -677,6 +898,19 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         imageUrl: string;
         authorName: string;
         authorUserId: string;
+        authors: mongoose.Types.DocumentArray<{
+            name: string;
+            userId: string;
+            avatar: string;
+        }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+            name: string;
+            userId: string;
+            avatar: string;
+        }, {}, {}> & {
+            name: string;
+            userId: string;
+            avatar: string;
+        }>;
     }>;
     group: "server" | "main" | "community";
     ideaAuthorUserId: string;
@@ -711,6 +945,19 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         imageUrl: string;
         authorName: string;
         authorUserId: string;
+        authors: mongoose.Types.DocumentArray<{
+            name: string;
+            userId: string;
+            avatar: string;
+        }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+            name: string;
+            userId: string;
+            avatar: string;
+        }, {}, {}> & {
+            name: string;
+            userId: string;
+            avatar: string;
+        }>;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
         link: string;
@@ -722,6 +969,19 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         imageUrl: string;
         authorName: string;
         authorUserId: string;
+        authors: mongoose.Types.DocumentArray<{
+            name: string;
+            userId: string;
+            avatar: string;
+        }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+            name: string;
+            userId: string;
+            avatar: string;
+        }, {}, {}> & {
+            name: string;
+            userId: string;
+            avatar: string;
+        }>;
     }, {}, {}> & {
         id: string;
         link: string;
@@ -733,6 +993,19 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         imageUrl: string;
         authorName: string;
         authorUserId: string;
+        authors: mongoose.Types.DocumentArray<{
+            name: string;
+            userId: string;
+            avatar: string;
+        }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+            name: string;
+            userId: string;
+            avatar: string;
+        }, {}, {}> & {
+            name: string;
+            userId: string;
+            avatar: string;
+        }>;
     }>;
     group: "server" | "main" | "community";
     ideaAuthorUserId: string;
@@ -765,6 +1038,19 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         imageUrl: string;
         authorName: string;
         authorUserId: string;
+        authors: mongoose.Types.DocumentArray<{
+            name: string;
+            userId: string;
+            avatar: string;
+        }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+            name: string;
+            userId: string;
+            avatar: string;
+        }, {}, {}> & {
+            name: string;
+            userId: string;
+            avatar: string;
+        }>;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
         link: string;
@@ -776,6 +1062,19 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         imageUrl: string;
         authorName: string;
         authorUserId: string;
+        authors: mongoose.Types.DocumentArray<{
+            name: string;
+            userId: string;
+            avatar: string;
+        }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+            name: string;
+            userId: string;
+            avatar: string;
+        }, {}, {}> & {
+            name: string;
+            userId: string;
+            avatar: string;
+        }>;
     }, {}, {}> & {
         id: string;
         link: string;
@@ -787,6 +1086,19 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
         imageUrl: string;
         authorName: string;
         authorUserId: string;
+        authors: mongoose.Types.DocumentArray<{
+            name: string;
+            userId: string;
+            avatar: string;
+        }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+            name: string;
+            userId: string;
+            avatar: string;
+        }, {}, {}> & {
+            name: string;
+            userId: string;
+            avatar: string;
+        }>;
     }>;
     group: "server" | "main" | "community";
     ideaAuthorUserId: string;
@@ -808,9 +1120,9 @@ declare const AwardIdea: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoo
     createdAt: NativeDate;
     title: string;
     description: string;
+    userId: string;
     guildId: string;
     year: number;
-    userId: string;
     username: string;
     supporters: string[];
     supportCount: number;
@@ -822,9 +1134,9 @@ declare const AwardIdea: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoo
     createdAt: NativeDate;
     title: string;
     description: string;
+    userId: string;
     guildId: string;
     year: number;
-    userId: string;
     username: string;
     supporters: string[];
     supportCount: number;
@@ -836,9 +1148,9 @@ declare const AwardIdea: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoo
     createdAt: NativeDate;
     title: string;
     description: string;
+    userId: string;
     guildId: string;
     year: number;
-    userId: string;
     username: string;
     supporters: string[];
     supportCount: number;
@@ -854,9 +1166,9 @@ declare const AwardIdea: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoo
     createdAt: NativeDate;
     title: string;
     description: string;
+    userId: string;
     guildId: string;
     year: number;
-    userId: string;
     username: string;
     supporters: string[];
     supportCount: number;
@@ -866,9 +1178,9 @@ declare const AwardIdea: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoo
     createdAt: NativeDate;
     title: string;
     description: string;
+    userId: string;
     guildId: string;
     year: number;
-    userId: string;
     username: string;
     supporters: string[];
     supportCount: number;
@@ -880,9 +1192,9 @@ declare const AwardIdea: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoo
     createdAt: NativeDate;
     title: string;
     description: string;
+    userId: string;
     guildId: string;
     year: number;
-    userId: string;
     username: string;
     supporters: string[];
     supportCount: number;
@@ -898,9 +1210,9 @@ declare const AwardIdea: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoo
     createdAt: NativeDate;
     title: string;
     description: string;
+    userId: string;
     guildId: string;
     year: number;
-    userId: string;
     username: string;
     supporters: string[];
     supportCount: number;
@@ -914,9 +1226,9 @@ declare const AwardIdea: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoo
     createdAt: NativeDate;
     title: string;
     description: string;
+    userId: string;
     guildId: string;
     year: number;
-    userId: string;
     username: string;
     supporters: string[];
     supportCount: number;
@@ -1216,8 +1528,8 @@ declare const AwardSuggestion: mongoose.Model<any, {}, {}, {}, any, any, any> | 
 
 declare const AwardVote: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoose.Model<{
     createdAt: NativeDate;
-    guildId: string;
     userId: string;
+    guildId: string;
     username: string;
     categoryId: any;
     nomineeId: string;
@@ -1225,8 +1537,8 @@ declare const AwardVote: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoo
     id: string;
 }, mongoose.Document<unknown, {}, {
     createdAt: NativeDate;
-    guildId: string;
     userId: string;
+    guildId: string;
     username: string;
     categoryId: any;
     nomineeId: string;
@@ -1234,8 +1546,8 @@ declare const AwardVote: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoo
     id: string;
 }, mongoose.DefaultSchemaOptions> & Omit<{
     createdAt: NativeDate;
-    guildId: string;
     userId: string;
+    guildId: string;
     username: string;
     categoryId: any;
     nomineeId: string;
@@ -1247,15 +1559,15 @@ declare const AwardVote: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoo
     id: string;
 }>, mongoose.Schema<any, mongoose.Model<any, any, any, any, any, any, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, {
     createdAt: NativeDate;
-    guildId: string;
     userId: string;
+    guildId: string;
     username: string;
     categoryId: any;
     nomineeId: string;
 }, mongoose.Document<unknown, {}, {
     createdAt: NativeDate;
-    guildId: string;
     userId: string;
+    guildId: string;
     username: string;
     categoryId: any;
     nomineeId: string;
@@ -1263,8 +1575,8 @@ declare const AwardVote: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoo
     id: string;
 }, mongoose.DefaultSchemaOptions> & Omit<{
     createdAt: NativeDate;
-    guildId: string;
     userId: string;
+    guildId: string;
     username: string;
     categoryId: any;
     nomineeId: string;
@@ -1276,8 +1588,8 @@ declare const AwardVote: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoo
     id: string;
 }>, unknown, mongoose.FlattenMaps<{
     createdAt: NativeDate;
-    guildId: string;
     userId: string;
+    guildId: string;
     username: string;
     categoryId: any;
     nomineeId: string;
@@ -1287,8 +1599,8 @@ declare const AwardVote: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoo
     __v: number;
 }>, mongoose.FlattenMaps<{
     createdAt: NativeDate;
-    guildId: string;
     userId: string;
+    guildId: string;
     username: string;
     categoryId: any;
     nomineeId: string;
@@ -2816,34 +3128,34 @@ declare function getSeasonRewardSources(itemId: string): Promise<string[]>;
 
 declare const StaffBlacklist: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoose.Model<{
     createdAt: NativeDate;
-    guildId: string;
     userId: string;
+    guildId: string;
     username: string;
     reason: string;
-    expiresAt?: NativeDate;
     avatar?: string;
+    expiresAt?: NativeDate;
     addedBy?: any;
 }, {}, {}, {
     id: string;
 }, mongoose.Document<unknown, {}, {
     createdAt: NativeDate;
-    guildId: string;
     userId: string;
+    guildId: string;
     username: string;
     reason: string;
-    expiresAt?: NativeDate;
     avatar?: string;
+    expiresAt?: NativeDate;
     addedBy?: any;
 }, {
     id: string;
 }, mongoose.DefaultSchemaOptions> & Omit<{
     createdAt: NativeDate;
-    guildId: string;
     userId: string;
+    guildId: string;
     username: string;
     reason: string;
-    expiresAt?: NativeDate;
     avatar?: string;
+    expiresAt?: NativeDate;
     addedBy?: any;
 } & {
     _id: mongoose.Types.ObjectId;
@@ -2853,32 +3165,32 @@ declare const StaffBlacklist: mongoose.Model<any, {}, {}, {}, any, any, any> | m
     id: string;
 }>, mongoose.Schema<any, mongoose.Model<any, any, any, any, any, any, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, {
     createdAt: NativeDate;
-    guildId: string;
     userId: string;
+    guildId: string;
     username: string;
     reason: string;
-    expiresAt?: NativeDate;
     avatar?: string;
+    expiresAt?: NativeDate;
     addedBy?: any;
 }, mongoose.Document<unknown, {}, {
     createdAt: NativeDate;
-    guildId: string;
     userId: string;
+    guildId: string;
     username: string;
     reason: string;
-    expiresAt?: NativeDate;
     avatar?: string;
+    expiresAt?: NativeDate;
     addedBy?: any;
 }, {
     id: string;
 }, mongoose.DefaultSchemaOptions> & Omit<{
     createdAt: NativeDate;
-    guildId: string;
     userId: string;
+    guildId: string;
     username: string;
     reason: string;
-    expiresAt?: NativeDate;
     avatar?: string;
+    expiresAt?: NativeDate;
     addedBy?: any;
 } & {
     _id: mongoose.Types.ObjectId;
@@ -2888,12 +3200,12 @@ declare const StaffBlacklist: mongoose.Model<any, {}, {}, {}, any, any, any> | m
     id: string;
 }>, unknown, mongoose.FlattenMaps<{
     createdAt: NativeDate;
-    guildId: string;
     userId: string;
+    guildId: string;
     username: string;
     reason: string;
-    expiresAt?: NativeDate;
     avatar?: string;
+    expiresAt?: NativeDate;
     addedBy?: any;
 }> & {
     _id: mongoose.Types.ObjectId;
@@ -2901,12 +3213,12 @@ declare const StaffBlacklist: mongoose.Model<any, {}, {}, {}, any, any, any> | m
     __v: number;
 }>, mongoose.FlattenMaps<{
     createdAt: NativeDate;
-    guildId: string;
     userId: string;
+    guildId: string;
     username: string;
     reason: string;
-    expiresAt?: NativeDate;
     avatar?: string;
+    expiresAt?: NativeDate;
     addedBy?: any;
 }> & {
     _id: mongoose.Types.ObjectId;
@@ -2918,8 +3230,8 @@ declare const StaffBlacklist: mongoose.Model<any, {}, {}, {}, any, any, any> | m
 
 declare const StaffDossier: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoose.Model<{
     updatedAt: NativeDate;
-    guildId: string;
     userId: string;
+    guildId: string;
     competenceScore: number;
     appointedAt: NativeDate;
     appointedBy: string;
@@ -2961,8 +3273,8 @@ declare const StaffDossier: mongoose.Model<any, {}, {}, {}, any, any, any> | mon
     id: string;
 }, mongoose.Document<unknown, {}, {
     updatedAt: NativeDate;
-    guildId: string;
     userId: string;
+    guildId: string;
     competenceScore: number;
     appointedAt: NativeDate;
     appointedBy: string;
@@ -3004,8 +3316,8 @@ declare const StaffDossier: mongoose.Model<any, {}, {}, {}, any, any, any> | mon
     id: string;
 }, mongoose.DefaultSchemaOptions> & Omit<{
     updatedAt: NativeDate;
-    guildId: string;
     userId: string;
+    guildId: string;
     competenceScore: number;
     appointedAt: NativeDate;
     appointedBy: string;
@@ -3051,8 +3363,8 @@ declare const StaffDossier: mongoose.Model<any, {}, {}, {}, any, any, any> | mon
     id: string;
 }>, mongoose.Schema<any, mongoose.Model<any, any, any, any, any, any, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, {
     updatedAt: NativeDate;
-    guildId: string;
     userId: string;
+    guildId: string;
     competenceScore: number;
     appointedAt: NativeDate;
     appointedBy: string;
@@ -3092,8 +3404,8 @@ declare const StaffDossier: mongoose.Model<any, {}, {}, {}, any, any, any> | mon
     leaveOfAbsence?: any;
 }, mongoose.Document<unknown, {}, {
     updatedAt: NativeDate;
-    guildId: string;
     userId: string;
+    guildId: string;
     competenceScore: number;
     appointedAt: NativeDate;
     appointedBy: string;
@@ -3135,8 +3447,8 @@ declare const StaffDossier: mongoose.Model<any, {}, {}, {}, any, any, any> | mon
     id: string;
 }, mongoose.DefaultSchemaOptions> & Omit<{
     updatedAt: NativeDate;
-    guildId: string;
     userId: string;
+    guildId: string;
     competenceScore: number;
     appointedAt: NativeDate;
     appointedBy: string;
@@ -3182,8 +3494,8 @@ declare const StaffDossier: mongoose.Model<any, {}, {}, {}, any, any, any> | mon
     id: string;
 }>, unknown, mongoose.FlattenMaps<{
     updatedAt: NativeDate;
-    guildId: string;
     userId: string;
+    guildId: string;
     competenceScore: number;
     appointedAt: NativeDate;
     appointedBy: string;
@@ -3227,8 +3539,8 @@ declare const StaffDossier: mongoose.Model<any, {}, {}, {}, any, any, any> | mon
     __v: number;
 }>, mongoose.FlattenMaps<{
     updatedAt: NativeDate;
-    guildId: string;
     userId: string;
+    guildId: string;
     competenceScore: number;
     appointedAt: NativeDate;
     appointedBy: string;

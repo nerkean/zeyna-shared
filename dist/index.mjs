@@ -895,7 +895,18 @@ var nomineeSchema = new mongoose3.Schema(
     images: { type: [String], default: [] },
     link: { type: String, default: "" },
     authorName: { type: String, default: "" },
-    authorUserId: { type: String, default: "" }
+    authorUserId: { type: String, default: "" },
+    // Все авторы: организаторы события, авторы мема, кто сказал фразу. userId пустой, если автор
+    // не игрок сервера. author* выше - первый из списка (их читают старые места)
+    authors: {
+      type: [
+        new mongoose3.Schema(
+          { userId: { type: String, default: "" }, name: { type: String, default: "" }, avatar: { type: String, default: "" } },
+          { _id: false }
+        )
+      ],
+      default: []
+    }
   },
   { _id: false }
 );
