@@ -12,11 +12,8 @@ export interface IBattlePass extends Document {
     claimedFreeLevels: number[];
     claimedPremiumLevels: number[];
     faction: FactionType;
-    /** Сезонная валюта (снежинки), сгорает вместе с сезоном */
     seasonCoins: number;
-    /** Сколько раз куплен каждый товар сезонной лавки (ключ - id товара) */
     seasonShopBought: Map<string, number>;
-    /** Опыт, набранный за неделю weekKey (понедельник UTC), и за прошлую активную неделю - для недельных раундов фракций */
     weekKey?: string | null;
     weekXp?: number;
     prevWeekKey?: string | null;

@@ -15,13 +15,9 @@ export type QuestActionType =
     | 'lottery'
     | 'deposit'
     | 'action'
-    /** Выигранная игра: выплата больше ставки */
     | 'casino_win'
-    /** Звёзды, потраченные в /shop (прогресс = сумма покупки) */
     | 'shop_spend'
-    /** Поднятая кому-то репутация (только +1) */
     | 'rep_give'
-    /** Сделка на /exchange от 200 ⭐ */
     | 'exchange_trade';
 
 export type QuestPeriod = 'daily' | 'weekly' | 'monthly' | 'season';
@@ -48,10 +44,8 @@ export interface IUserQuest extends Document {
     lastWeeklyGenerated: Date;
     lastMonthlyGenerated: Date;
     lastDailyReroll?: Date;
-    /** Сколько замен сделано в день lastDailyReroll (первая бесплатная, дальше QUEST_REROLL_PRICES) */
     dailyRerollsUsed?: number;
     dailyAllBonusClaimed?: boolean;
-    /** Серия дней подряд, когда закрыты все дневные задания, и последний такой день (YYYY-MM-DD, UTC) */
     dailyAllStreak?: number;
     lastDailyAllDay?: string | null;
 }

@@ -19,9 +19,7 @@ const articleSchema = new mongoose.Schema(
     },
     icon: { type: String, default: "fas fa-book" },
     image: { type: String, default: null },
-    // Доп. картинки слайдера над статьёй (админка их загружала, но без поля в схеме mongoose их выбрасывал)
     gallery: { type: [String], default: undefined },
-    // Прошлые адреса статьи: с них сайт делает редирект 301, чтобы не терять поисковый трафик
     previousSlugs: { type: [String], default: undefined, index: true },
     author: { type: String, default: "Команда Server" },
     views: { type: Number, default: 0 },
@@ -29,10 +27,6 @@ const articleSchema = new mongoose.Schema(
     reactionsFire: { type: Number, default: 0 }, 
     reactionsHelpful: { type: Number, default: 0 },
     tags: [String],
-    // Статья импортирована из поста форума Discord (кнопка «Импорт из Discord» в /admin/wiki).
-    // По threadId повторный импорт находит статью и обновляет её, а не создаёт дубль.
-    // contentHash - отметка того, что пришло из Discord; importedHtmlHash - отметка HTML статьи сразу после импорта,
-    // по ней видно, правили ли статью на сайте после импорта
     discordSource: {
       type: {
         channelId: String,
@@ -41,7 +35,6 @@ const articleSchema = new mongoose.Schema(
         contentHash: String,
         importedHtmlHash: String,
         importedAt: Date,
-        // Картинки поста уже перезалиты в ImageKit: ключ - ID вложения Discord, чтобы при обновлении не грузить заново
         images: [{ _id: false, key: String, url: String }],
       },
       default: undefined,

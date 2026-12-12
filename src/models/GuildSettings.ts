@@ -27,9 +27,7 @@ export interface IGuildSettings extends Document {
     finalbossRoleId: string | null;
     vipRoleId: string | null;
     verifyRoleId: string | null;
-    /** Защита от рейдов: столько входов за минуту включает режим рейда (0 - выключено) */
     raidThreshold: number;
-    /** В режиме рейда кикать аккаунты моложе стольких дней */
     raidMinAccountDays: number;
     raidModeUntil: Date | null;
     auditChannelId?: string | null;

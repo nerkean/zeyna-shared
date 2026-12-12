@@ -17,7 +17,6 @@ export interface IMarriage extends Document {
     homeTier: number;
     children: IAdoptedChild[];
     lastAllowanceAt?: Date | null;
-    /** Неделя (понедельник UTC, YYYY-MM-DD), за которую уже забрана награда семейной цели */
     goalClaimedWeek?: string | null;
 }
 

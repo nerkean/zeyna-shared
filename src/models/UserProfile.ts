@@ -24,7 +24,6 @@ export interface IDroneState {
     name: string;
     activeModule: 'cargo' | 'expedition' | 'streak' | 'magnet' | 'trade';
     chargeExpiresAt: Date | null;
-    /** Уже сообщили в ЛС, что заряд кончился */
     dischargeNotified?: boolean;
 }
 
@@ -32,7 +31,6 @@ export interface IActiveExpedition {
     zoneId: string | null;
     startedAt: Date | null;
     endsAt: Date | null;
-    /** Уже сообщили в ЛС, что вылазка вернулась */
     notified?: boolean;
 }
 
@@ -46,7 +44,6 @@ export interface ISupplyContract {
     completed: boolean;
 }
 
-/** Награда премии Dacha Awards (пишет сайт) */
 export interface IAwardBadge {
     categoryTitle: string;
     year: number;
@@ -59,25 +56,19 @@ export interface IUserProfile extends Document {
     guildId: string;
     username: string;
     avatar?: string | null;
-    /** Сайт: роль в команде сервера («Игрок», «Модератор», «Админ», ...), обновляется при входе по ролям Discord */
     staffRole?: string | null;
     joinedAt: Date;
     mutesIssued: number;
     isBanned: boolean;
     banReason?: string | null;
-    /** Когда забанен: от этой даты через 30 дней BanDataCleanupService стирает игровые данные */
     bannedAt?: Date | null;
-    /** Когда игровые данные стёрты (осталась только запись о бане и данные защиты от твинков) */
     dataWipedAt?: Date | null;
     ips: string[];
     deviceTokens: string[];
-    /** Сайт: хеши отпечатков браузера (только подсказка модераторам, никого не блокируют) */
     fingerprints: string[];
     isVerified: boolean;
     verifyBonusAt?: Date | null;
-    /** Сайт: когда игрок прошёл проверку */
     verifiedAt?: Date | null;
-    /** Модератор нажал «Пустить» на запросе о твинке: сайт пропускает строгие проверки устройства */
     verifyOverride?: boolean;
     firstLoginAt?: Date;
     stars: number;
@@ -96,7 +87,6 @@ export interface IUserProfile extends Document {
     antiMuteShields: number;
     lastDailyAt?: Date | null;
     dailyStreak: number;
-    /** Невыбранный подарок за 30 дней /daily подряд (выбрать можно в боте или на сайте) */
     dailyMilestone?: { streak: number; stars: number } | null;
     totalMessages: number;
     totalVoiceMinutes: number;
@@ -107,11 +97,8 @@ export interface IUserProfile extends Document {
     depositNotifDisabled: boolean;
     questNotifDisabled: boolean;
     bpNotifDisabled: boolean;
-    /** Настройки уведомлений в ЛС для новых типов (ключи из NotificationService) */
     notify?: Map<string, boolean>;
-    /** Тихие часы: неважные ЛС с 23:00 до 09:00 по Москве откладываются до утра */
     dmQuietHours: boolean;
-    /** ЛС у игрока закрыты: до этой даты не пытаемся писать */
     dmClosedUntil?: Date | null;
     totalEarned: number;
     totalSpent: number;
@@ -124,14 +111,10 @@ export interface IUserProfile extends Document {
     reputation: number;
     lastReputationGivenAt?: Date | null;
     isWikiEditor: boolean;
-    /** Сайт: награды Dacha Awards. В боте объявлено как string[], но бот только проверяет, что список не пустой */
     awardBadges: IAwardBadge[];
-    /** Сайт: предупреждения за комментарии на стенах, при 3 доступ закрывается до commentBannedUntil */
     commentStrikes: number;
     commentBannedUntil?: Date | null;
-    /** Сайт: игрок закрыл свою стену в профиле, другие не могут оставлять записи */
     wallClosed: boolean;
-    /** Сайт: мут из админки (/admin/users, таймаут Discord). Боту не нужен: его муты в коллекции mutes */
     isMuted: boolean;
     mutedUntil?: Date | null;
     muteReason?: string;
@@ -139,13 +122,10 @@ export interface IUserProfile extends Document {
     workShifts: number;
     lastRobAt?: Date | null;
     lastBailAt?: Date | null;
-    /** Когда последний раз выдана награда за буст (не чаще BOOST_REWARD_COOLDOWN_DAYS) */
     lastBoostRewardAt?: Date | null;
-    /** Подсказки при первом запуске команды, которые игрок уже видел (AfterCommandService) */
     seenHints: string[];
     lootboxPityCount: number;
     unlockedAchievements: string[];
-    /** Титулы из наград сезонного пропуска (текстом, как activeTitle) */
     seasonTitles: string[];
     activeTitle?: string | null;
     patreonSince?: Date | null;
@@ -208,7 +188,6 @@ const userProfileSchema = new Schema<IUserProfile>({
     deviceTokens: { type: [String], default: [] },
     fingerprints: { type: [String], default: [] },
     isVerified: { type: Boolean, default: false },
-    // Пишет только бот (бонус за верификацию), здесь для синхронизации схем
     verifyBonusAt: { type: Date, default: null },
     verifiedAt: { type: Date, default: null },
     verifyOverride: { type: Boolean, default: false },
@@ -316,7 +295,6 @@ userProfileSchema.index({ guildId: 1, stars: -1 });
 userProfileSchema.index({ guildId: 1, totalMessages: -1 });
 userProfileSchema.index({ guildId: 1, totalVoiceMinutes: -1 });
 userProfileSchema.index({ guildId: 1, reputation: -1 });
-// Для напоминаний о вылазках и дроне: в индекс попадают только профили, где время задано
 userProfileSchema.index({ 'activeExpedition.endsAt': 1 }, { partialFilterExpression: { 'activeExpedition.endsAt': { $type: 'date' } } });
 userProfileSchema.index({ 'drone.chargeExpiresAt': 1 }, { partialFilterExpression: { 'drone.chargeExpiresAt': { $type: 'date' } } });
 

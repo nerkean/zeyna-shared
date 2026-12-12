@@ -18,7 +18,6 @@ export interface IGiveaway extends Document {
     requiredRoleId: string | null;
     rewardItemId: string | null;
     rewardStars: number;
-    /** Сайт: сколько сообщений нужно для участия (бот поле не читает) */
     minMessages: number;
 }
 

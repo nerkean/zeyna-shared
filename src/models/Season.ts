@@ -24,13 +24,10 @@ export interface ISeasonReward {
     type: 'item' | 'stars' | 'title';
     amount: number;
     itemId?: string | null;
-    /** Для type: 'title' - текст титула, его больше нигде не получить */
     title?: string | null;
 }
 
-/** Товар сезонной лавки */
 export interface ISeasonShopOffer {
-    /** Короткий ID товара, по нему считаются покупки игрока */
     id: string;
     kind: 'item' | 'stars' | 'title';
     itemId?: string | null;
@@ -40,7 +37,6 @@ export interface ISeasonShopOffer {
     limit: number;
 }
 
-/** Сезонная валюта и лавка (/season-shop), настраивается кнопкой «Лавка» в /season-setup */
 export interface ISeasonShop {
     enabled: boolean;
     title: string;
@@ -69,10 +65,6 @@ export interface ISeason extends Document {
     };
 }
 
-/**
- * Описания бонусов фракций. Шаблоны строками, чтобы сайт (через game_catalog) подставлял число так же:
- * {pct} - значение в процентах (0.05 -> 5), {val} - значение как есть
- */
 export const PERK_TEMPLATES: Record<FactionPerkType, string> = {
     shop_discount: '-{pct}% на все товары в /shop',
     bp_xp_boost: '+{pct}% ко всему получаемому опыту БП',
@@ -126,57 +118,41 @@ export function getSeasonFactions(season?: any): Record<FactionKey, IFactionConf
     };
 }
 
-/**
- * Ускорение для тех, кто пришёл поздно: со второй половины сезона, пока игрок ниже belowLevel,
- * весь опыт пропуска больше на bonus. Тексты в /battlepass и /help берут числа отсюда
- */
 export const BP_CATCHUP = { fromProgress: 0.5, belowLevel: 50, bonus: 0.5 };
 
-/** Момент, с которого работает ускорение */
 export function catchUpStartsAt(season: { startDate: Date; endDate: Date }): Date {
     const start = new Date(season.startDate).getTime();
     const end = new Date(season.endDate).getTime();
     return new Date(start + (end - start) * BP_CATCHUP.fromProgress);
 }
 
-/** Прибавка к множителю опыта (0, если ускорение не действует) */
 export function catchUpBonus(season: { startDate: Date; endDate: Date }, level: number, now = new Date()): number {
     if (level >= BP_CATCHUP.belowLevel) return 0;
     return now >= catchUpStartsAt(season) ? BP_CATCHUP.bonus : 0;
 }
 
-/**
- * Недельный раунд фракций: каждую неделю (понедельник-воскресенье, UTC) фракции соревнуются
- * опытом, набранным за неделю (купленные уровни не считаются). Игроки победившей фракции, набравшие
- * за неделю от minXp, получают награду в понедельник. Счёт сезона при этом не меняется
- */
 export const FACTION_WEEK = {
     minXp: 500,
     stars: 1000,
     items: [{ itemId: 'silver_chest', amount: 1 }]
 };
 
-/** Ключ недели: дата понедельника по UTC (YYYY-MM-DD) */
 export function weekKeyUtc(d = new Date()): string {
     const day = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
     const monday = day - ((new Date(day).getUTCDay() + 6) % 7) * 86_400_000;
     return new Date(monday).toISOString().slice(0, 10);
 }
 
-/** Фракция на последнем месте получает прибавку к опыту, чтобы догнать остальных */
 export const FACTION_UNDERDOG_BONUS = 0.1;
 
-/** Отстающая фракция: третья по очкам, если она правда отстаёт от второй (при равенстве бонуса нет) */
 export function pickUnderdog(scores: Record<FactionKey, number>): FactionKey | null {
     const sorted = (Object.entries(scores) as [FactionKey, number][]).sort((a, b) => b[1] - a[1]);
     return sorted[2] && sorted[2][1] < sorted[1][1] ? sorted[2][0] : null;
 }
 
-// Точный расчёт всего заработанного опыта за сезон с учётом взятых уровней
 export function getTotalSeasonXP(level: number, currentXp: number): number {
     const safeLevel = Math.max(1, level || 1);
     const completedLevels = Math.min(safeLevel - 1, 99);
-    // Сумма (500 + 100*i) от i = 1 до completedLevels
     const levelsXp = completedLevels * 500 + 100 * ((completedLevels * (completedLevels + 1)) / 2);
     return levelsXp + (currentXp || 0);
 }
@@ -236,8 +212,6 @@ const seasonSchema = new Schema<ISeason>({
     }
 });
 
-// Кэш активного сезона: его читают на каждое сообщение и раз в минуту для войса.
-// Любое изменение сезона через mongoose сбрасывает кэш, поэтому правки в /season-setup видны сразу
 const ACTIVE_SEASON_TTL_MS = 60_000;
 let activeSeasonCache: { value: ISeason | null; expiresAt: number } | null = null;
 const invalidateActiveSeason = () => { activeSeasonCache = null; };
@@ -248,7 +222,6 @@ seasonSchema.post(['updateOne', 'updateMany', 'findOneAndUpdate', 'deleteMany', 
 
 export const Season = (mongoose.models.Season as mongoose.Model<ISeason>) || model<ISeason>('Season', seasonSchema);
 
-/** Активный сезон (lean-объект) с кэшем на минуту. Не изменять: это общий объект */
 export async function getActiveSeasonCached(): Promise<ISeason | null> {
     if (activeSeasonCache && activeSeasonCache.expiresAt > Date.now()) return activeSeasonCache.value;
     const value = await Season.findOne({ isActive: true }).lean<ISeason>();
@@ -256,11 +229,6 @@ export async function getActiveSeasonCached(): Promise<ISeason | null> {
     return activeSeasonCache.value;
 }
 
-/**
- * Где предмет стоит в наградах пропуска, одна строка на сезон и ветку:
- * «Сезон «Зима», Golden Pass, уровни 3, 8, 50 (идёт сейчас)». Обычные предметы стоят на десятках
- * уровней, поэтому длинный список уровней сокращается, иначе поле embed не влезет в 1024 символа
- */
 export async function getSeasonRewardSources(itemId: string): Promise<string[]> {
     const seasons = await Season.find(
         { $or: [{ 'freeRewards.itemId': itemId }, { 'premiumRewards.itemId': itemId }] },

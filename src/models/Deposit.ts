@@ -8,11 +8,8 @@ export interface IDeposit extends Document {
     planId: string;
     createdAt: Date;
     endTime: Date;
-    /** Отправлено ли напоминание в ЛС, что вклад готов (сбрасывается при продлении) */
     maturityNotified: boolean;
-    /** Застрахован «Страховым полисом»: досрочное закрытие без штрафа */
     insured: boolean;
-    /** Продлён после срока: ставка +REINVEST_BONUS_PERCENT */
     reinvested: boolean;
 }
 
@@ -29,7 +26,6 @@ const depositSchema = new Schema<IDeposit>({
     reinvested: { type: Boolean, default: false }
 });
 
-// Для быстрого поиска готовых вкладов, о которых ещё не напомнили
 depositSchema.index({ maturityNotified: 1, endTime: 1 });
 
 export const Deposit = (mongoose.models.Deposit as mongoose.Model<IDeposit>) || model<IDeposit>('Deposit', depositSchema);

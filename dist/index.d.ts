@@ -1750,11 +1750,8 @@ interface IBattlePass extends Document {
     claimedFreeLevels: number[];
     claimedPremiumLevels: number[];
     faction: FactionType;
-    /** Сезонная валюта (снежинки), сгорает вместе с сезоном */
     seasonCoins: number;
-    /** Сколько раз куплен каждый товар сезонной лавки (ключ - id товара) */
     seasonShopBought: Map<string, number>;
-    /** Опыт, набранный за неделю weekKey (понедельник UTC), и за прошлую активную неделю - для недельных раундов фракций */
     weekKey?: string | null;
     weekXp?: number;
     prevWeekKey?: string | null;
@@ -2043,11 +2040,8 @@ interface IDeposit extends Document {
     planId: string;
     createdAt: Date;
     endTime: Date;
-    /** Отправлено ли напоминание в ЛС, что вклад готов (сбрасывается при продлении) */
     maturityNotified: boolean;
-    /** Застрахован «Страховым полисом»: досрочное закрытие без штрафа */
     insured: boolean;
-    /** Продлён после срока: ставка +REINVEST_BONUS_PERCENT */
     reinvested: boolean;
 }
 declare const Deposit: mongoose.Model<IDeposit, {}, {}, {}, mongoose.Document<unknown, {}, IDeposit, {}, mongoose.DefaultSchemaOptions> & IDeposit & Required<{
@@ -2080,7 +2074,6 @@ interface IGiveaway extends Document {
     requiredRoleId: string | null;
     rewardItemId: string | null;
     rewardStars: number;
-    /** Сайт: сколько сообщений нужно для участия (бот поле не читает) */
     minMessages: number;
 }
 declare const Giveaway: mongoose.Model<IGiveaway, {}, {}, {}, mongoose.Document<unknown, {}, IGiveaway, {}, mongoose.DefaultSchemaOptions> & IGiveaway & Required<{
@@ -2120,9 +2113,7 @@ interface IGuildSettings extends Document {
     finalbossRoleId: string | null;
     vipRoleId: string | null;
     verifyRoleId: string | null;
-    /** Защита от рейдов: столько входов за минуту включает режим рейда (0 - выключено) */
     raidThreshold: number;
-    /** В режиме рейда кикать аккаунты моложе стольких дней */
     raidMinAccountDays: number;
     raidModeUntil: Date | null;
     auditChannelId?: string | null;
@@ -2161,7 +2152,6 @@ interface IMarriage extends Document {
     homeTier: number;
     children: IAdoptedChild[];
     lastAllowanceAt?: Date | null;
-    /** Неделя (понедельник UTC, YYYY-MM-DD), за которую уже забрана награда семейной цели */
     goalClaimedWeek?: string | null;
 }
 declare const Marriage: mongoose.Model<IMarriage, {}, {}, {}, mongoose.Document<unknown, {}, IMarriage, {}, mongoose.DefaultSchemaOptions> & IMarriage & Required<{
@@ -3017,12 +3007,9 @@ interface ISeasonReward {
     type: 'item' | 'stars' | 'title';
     amount: number;
     itemId?: string | null;
-    /** Для type: 'title' - текст титула, его больше нигде не получить */
     title?: string | null;
 }
-/** Товар сезонной лавки */
 interface ISeasonShopOffer {
-    /** Короткий ID товара, по нему считаются покупки игрока */
     id: string;
     kind: 'item' | 'stars' | 'title';
     itemId?: string | null;
@@ -3031,7 +3018,6 @@ interface ISeasonShopOffer {
     price: number;
     limit: number;
 }
-/** Сезонная валюта и лавка (/season-shop), настраивается кнопкой «Лавка» в /season-setup */
 interface ISeasonShop {
     enabled: boolean;
     title: string;
@@ -3058,39 +3044,24 @@ interface ISeason extends Document {
         iron: IFactionConfig;
     };
 }
-/**
- * Описания бонусов фракций. Шаблоны строками, чтобы сайт (через game_catalog) подставлял число так же:
- * {pct} - значение в процентах (0.05 -> 5), {val} - значение как есть
- */
 declare const PERK_TEMPLATES: Record<FactionPerkType, string>;
 declare function perkLabel(type: FactionPerkType, val: number): string;
 declare const PERK_LABELS: Record<FactionPerkType, (val: number) => string>;
 declare const DEFAULT_FACTIONS: Record<FactionKey, IFactionConfig>;
 declare function getSeasonFactions(season?: any): Record<FactionKey, IFactionConfig>;
-/**
- * Ускорение для тех, кто пришёл поздно: со второй половины сезона, пока игрок ниже belowLevel,
- * весь опыт пропуска больше на bonus. Тексты в /battlepass и /help берут числа отсюда
- */
 declare const BP_CATCHUP: {
     fromProgress: number;
     belowLevel: number;
     bonus: number;
 };
-/** Момент, с которого работает ускорение */
 declare function catchUpStartsAt(season: {
     startDate: Date;
     endDate: Date;
 }): Date;
-/** Прибавка к множителю опыта (0, если ускорение не действует) */
 declare function catchUpBonus(season: {
     startDate: Date;
     endDate: Date;
 }, level: number, now?: Date): number;
-/**
- * Недельный раунд фракций: каждую неделю (понедельник-воскресенье, UTC) фракции соревнуются
- * опытом, набранным за неделю (купленные уровни не считаются). Игроки победившей фракции, набравшие
- * за неделю от minXp, получают награду в понедельник. Счёт сезона при этом не меняется
- */
 declare const FACTION_WEEK: {
     minXp: number;
     stars: number;
@@ -3099,11 +3070,8 @@ declare const FACTION_WEEK: {
         amount: number;
     }[];
 };
-/** Ключ недели: дата понедельника по UTC (YYYY-MM-DD) */
 declare function weekKeyUtc(d?: Date): string;
-/** Фракция на последнем месте получает прибавку к опыту, чтобы догнать остальных */
 declare const FACTION_UNDERDOG_BONUS = 0.1;
-/** Отстающая фракция: третья по очкам, если она правда отстаёт от второй (при равенстве бонуса нет) */
 declare function pickUnderdog(scores: Record<FactionKey, number>): FactionKey | null;
 declare function getTotalSeasonXP(level: number, currentXp: number): number;
 declare const Season: mongoose.Model<ISeason, {}, {}, {}, mongoose.Document<unknown, {}, ISeason, {}, mongoose.DefaultSchemaOptions> & ISeason & Required<{
@@ -3117,13 +3085,7 @@ declare const Season: mongoose.Model<ISeason, {}, {}, {}, mongoose.Document<unkn
 }> & {
     __v: number;
 }>;
-/** Активный сезон (lean-объект) с кэшем на минуту. Не изменять: это общий объект */
 declare function getActiveSeasonCached(): Promise<ISeason | null>;
-/**
- * Где предмет стоит в наградах пропуска, одна строка на сезон и ветку:
- * «Сезон «Зима», Golden Pass, уровни 3, 8, 50 (идёт сейчас)». Обычные предметы стоят на десятках
- * уровней, поэтому длинный список уровней сокращается, иначе поле embed не влезет в 1024 символа
- */
 declare function getSeasonRewardSources(itemId: string): Promise<string[]>;
 
 declare const StaffBlacklist: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoose.Model<{
@@ -3741,14 +3703,12 @@ interface IDroneState {
     name: string;
     activeModule: 'cargo' | 'expedition' | 'streak' | 'magnet' | 'trade';
     chargeExpiresAt: Date | null;
-    /** Уже сообщили в ЛС, что заряд кончился */
     dischargeNotified?: boolean;
 }
 interface IActiveExpedition {
     zoneId: string | null;
     startedAt: Date | null;
     endsAt: Date | null;
-    /** Уже сообщили в ЛС, что вылазка вернулась */
     notified?: boolean;
 }
 interface ISupplyContract {
@@ -3760,7 +3720,6 @@ interface ISupplyContract {
     rewardItemId?: string;
     completed: boolean;
 }
-/** Награда премии Dacha Awards (пишет сайт) */
 interface IAwardBadge {
     categoryTitle: string;
     year: number;
@@ -3772,25 +3731,19 @@ interface IUserProfile extends Document {
     guildId: string;
     username: string;
     avatar?: string | null;
-    /** Сайт: роль в команде сервера («Игрок», «Модератор», «Админ», ...), обновляется при входе по ролям Discord */
     staffRole?: string | null;
     joinedAt: Date;
     mutesIssued: number;
     isBanned: boolean;
     banReason?: string | null;
-    /** Когда забанен: от этой даты через 30 дней BanDataCleanupService стирает игровые данные */
     bannedAt?: Date | null;
-    /** Когда игровые данные стёрты (осталась только запись о бане и данные защиты от твинков) */
     dataWipedAt?: Date | null;
     ips: string[];
     deviceTokens: string[];
-    /** Сайт: хеши отпечатков браузера (только подсказка модераторам, никого не блокируют) */
     fingerprints: string[];
     isVerified: boolean;
     verifyBonusAt?: Date | null;
-    /** Сайт: когда игрок прошёл проверку */
     verifiedAt?: Date | null;
-    /** Модератор нажал «Пустить» на запросе о твинке: сайт пропускает строгие проверки устройства */
     verifyOverride?: boolean;
     firstLoginAt?: Date;
     stars: number;
@@ -3809,7 +3762,6 @@ interface IUserProfile extends Document {
     antiMuteShields: number;
     lastDailyAt?: Date | null;
     dailyStreak: number;
-    /** Невыбранный подарок за 30 дней /daily подряд (выбрать можно в боте или на сайте) */
     dailyMilestone?: {
         streak: number;
         stars: number;
@@ -3823,11 +3775,8 @@ interface IUserProfile extends Document {
     depositNotifDisabled: boolean;
     questNotifDisabled: boolean;
     bpNotifDisabled: boolean;
-    /** Настройки уведомлений в ЛС для новых типов (ключи из NotificationService) */
     notify?: Map<string, boolean>;
-    /** Тихие часы: неважные ЛС с 23:00 до 09:00 по Москве откладываются до утра */
     dmQuietHours: boolean;
-    /** ЛС у игрока закрыты: до этой даты не пытаемся писать */
     dmClosedUntil?: Date | null;
     totalEarned: number;
     totalSpent: number;
@@ -3840,14 +3789,10 @@ interface IUserProfile extends Document {
     reputation: number;
     lastReputationGivenAt?: Date | null;
     isWikiEditor: boolean;
-    /** Сайт: награды Dacha Awards. В боте объявлено как string[], но бот только проверяет, что список не пустой */
     awardBadges: IAwardBadge[];
-    /** Сайт: предупреждения за комментарии на стенах, при 3 доступ закрывается до commentBannedUntil */
     commentStrikes: number;
     commentBannedUntil?: Date | null;
-    /** Сайт: игрок закрыл свою стену в профиле, другие не могут оставлять записи */
     wallClosed: boolean;
-    /** Сайт: мут из админки (/admin/users, таймаут Discord). Боту не нужен: его муты в коллекции mutes */
     isMuted: boolean;
     mutedUntil?: Date | null;
     muteReason?: string;
@@ -3855,13 +3800,10 @@ interface IUserProfile extends Document {
     workShifts: number;
     lastRobAt?: Date | null;
     lastBailAt?: Date | null;
-    /** Когда последний раз выдана награда за буст (не чаще BOOST_REWARD_COOLDOWN_DAYS) */
     lastBoostRewardAt?: Date | null;
-    /** Подсказки при первом запуске команды, которые игрок уже видел (AfterCommandService) */
     seenHints: string[];
     lootboxPityCount: number;
     unlockedAchievements: string[];
-    /** Титулы из наград сезонного пропуска (текстом, как activeTitle) */
     seasonTitles: string[];
     activeTitle?: string | null;
     patreonSince?: Date | null;
@@ -3893,15 +3835,7 @@ declare const UserProfile: mongoose.Model<IUserProfile, {}, {}, {}, mongoose.Doc
     __v: number;
 }>;
 
-type QuestActionType = 'messages' | 'voice' | 'daily' | 'shop_buy' | 'craft' | 'lootbox' | 'inventory_use' | 'casino' | 'work' | 'rob' | 'expedition' | 'lottery' | 'deposit' | 'action'
-/** Выигранная игра: выплата больше ставки */
- | 'casino_win'
-/** Звёзды, потраченные в /shop (прогресс = сумма покупки) */
- | 'shop_spend'
-/** Поднятая кому-то репутация (только +1) */
- | 'rep_give'
-/** Сделка на /exchange от 200 ⭐ */
- | 'exchange_trade';
+type QuestActionType = 'messages' | 'voice' | 'daily' | 'shop_buy' | 'craft' | 'lootbox' | 'inventory_use' | 'casino' | 'work' | 'rob' | 'expedition' | 'lottery' | 'deposit' | 'action' | 'casino_win' | 'shop_spend' | 'rep_give' | 'exchange_trade';
 type QuestPeriod = 'daily' | 'weekly' | 'monthly' | 'season';
 type QuestDifficulty = 'easy' | 'medium' | 'hard';
 interface IQuest {
@@ -3924,10 +3858,8 @@ interface IUserQuest extends Document {
     lastWeeklyGenerated: Date;
     lastMonthlyGenerated: Date;
     lastDailyReroll?: Date;
-    /** Сколько замен сделано в день lastDailyReroll (первая бесплатная, дальше QUEST_REROLL_PRICES) */
     dailyRerollsUsed?: number;
     dailyAllBonusClaimed?: boolean;
-    /** Серия дней подряд, когда закрыты все дневные задания, и последний такой день (YYYY-MM-DD, UTC) */
     dailyAllStreak?: number;
     lastDailyAllDay?: string | null;
 }

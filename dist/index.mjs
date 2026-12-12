@@ -1,6 +1,5 @@
 // src/constants/items.ts
 var ITEMS = {
-  // МАТЕРИАЛЫ
   "wood": {
     id: "wood",
     name: "\u0414\u0435\u0440\u0435\u0432\u043E",
@@ -193,7 +192,6 @@ var ITEMS = {
     emoji: "\u{1F9E9}",
     craftable: false
   },
-  // ЛУТБОКСЫ
   "daily_bag": {
     id: "daily_bag",
     name: "\u0415\u0436\u0435\u0434\u043D\u0435\u0432\u043D\u044B\u0439 \u043C\u0435\u0448\u043E\u043A",
@@ -345,7 +343,6 @@ var ITEMS = {
     emoji: "\u{1F392}",
     craftable: false
   },
-  // БУСТЕРЫ И БИЛЕТЫ
   "luck_potion": {
     id: "luck_potion",
     name: "\u0417\u0435\u043B\u044C\u0435 \u0423\u0434\u0430\u0447\u0438",
@@ -478,7 +475,6 @@ var ITEMS = {
     craftable: false,
     buyLimit: { type: "personal", amount: 2, period: "weekly" }
   },
-  // КОСМЕТИКА
   "bg_stars_dark": {
     id: "bg_stars_dark",
     name: '\u0424\u043E\u043D "\u0422\u0435\u043C\u043D\u044B\u0435 \u0417\u0432\u0435\u0437\u0434\u044B"',
@@ -752,9 +748,6 @@ var ITEMS = {
     emoji: "\u{1F396}\uFE0F",
     craftable: false
   }
-  // РОЛИ
-  // 'role_vip': { id: 'role_vip', name: 'Роль "VIP"', description: 'Специальный значок и преимущества', lore: 'Пропуск в закрытый клуб, где Звёзды льются рекой, а разговоры ведутся только о высоких материях.', price: 195000, sellPrice: 78000, type: 'role', rarity: 'legendary', icon: '👑', emoji: '👑', craftable: false, roleId: '1489960643850276965' },
-  // 'role_sponsor': { id: 'role_sponsor', name: 'Роль "Спонсор"', description: 'Выдается исключительно за поддержку проекта', lore: 'Знак высшей признательности создателей сервера. Спонсоры не просто играют — они творят историю.', price: 0, sellPrice: 0, type: 'role', rarity: 'mythic', icon: '❤️', emoji: '❤️', craftable: false, roleId: '1489960634111098995' }
 };
 
 // src/constants/lootTables.ts
@@ -834,9 +827,7 @@ var articleSchema = new mongoose.Schema(
     },
     icon: { type: String, default: "fas fa-book" },
     image: { type: String, default: null },
-    // Доп. картинки слайдера над статьёй (админка их загружала, но без поля в схеме mongoose их выбрасывал)
     gallery: { type: [String], default: void 0 },
-    // Прошлые адреса статьи: с них сайт делает редирект 301, чтобы не терять поисковый трафик
     previousSlugs: { type: [String], default: void 0, index: true },
     author: { type: String, default: "\u041A\u043E\u043C\u0430\u043D\u0434\u0430 Server" },
     views: { type: Number, default: 0 },
@@ -844,10 +835,6 @@ var articleSchema = new mongoose.Schema(
     reactionsFire: { type: Number, default: 0 },
     reactionsHelpful: { type: Number, default: 0 },
     tags: [String],
-    // Статья импортирована из поста форума Discord (кнопка «Импорт из Discord» в /admin/wiki).
-    // По threadId повторный импорт находит статью и обновляет её, а не создаёт дубль.
-    // contentHash - отметка того, что пришло из Discord; importedHtmlHash - отметка HTML статьи сразу после импорта,
-    // по ней видно, правили ли статью на сайте после импорта
     discordSource: {
       type: {
         channelId: String,
@@ -856,7 +843,6 @@ var articleSchema = new mongoose.Schema(
         contentHash: String,
         importedHtmlHash: String,
         importedAt: Date,
-        // Картинки поста уже перезалиты в ImageKit: ключ - ID вложения Discord, чтобы при обновлении не грузить заново
         images: [{ _id: false, key: String, url: String }]
       },
       default: void 0
@@ -888,16 +874,11 @@ var nomineeSchema = new mongoose3.Schema(
     subtitle: { type: String, default: "" },
     discordUserId: { type: String, default: "" },
     imageUrl: { type: String, default: "/assets/img/avatars/default_avatar.png" },
-    // Для событий, мемов и фраз (AwardCategory.kind). name - название события или мема, у фразы сама фраза.
-    // images - галерея (первая - обложка, она же копируется в imageUrl для старых мест показа),
-    // link - ссылка на сообщение в Discord, author* - кто сказал фразу или сделал мем
     description: { type: String, default: "" },
     images: { type: [String], default: [] },
     link: { type: String, default: "" },
     authorName: { type: String, default: "" },
     authorUserId: { type: String, default: "" },
-    // Все авторы: организаторы события, авторы мема, кто сказал фразу. userId пустой, если автор
-    // не игрок сервера. author* выше - первый из списка (их читают старые места)
     authors: {
       type: [
         new mongoose3.Schema(
@@ -919,22 +900,12 @@ var awardCategorySchema = new mongoose3.Schema({
   unlockDay: { type: Number, default: 1, min: 1, max: 7 },
   nominees: [nomineeSchema],
   winnerNomineeId: { type: String, default: null },
-  // Год премии (AwardSettings.year). У номинаций, созданных до появления поля, проставляется при первом открытии
   year: { type: Number, default: null, index: true },
-  // Когда итоги номинации открыли (на трансляции или в админке). До этого сайт не показывает
-  // победителя даже на этапе церемонии. AwardSettings.resultsRevealed открывает все номинации сразу
   revealedAt: { type: Date, default: null },
-  // Группа номинации: main - главные (самые важные награды года), server - придумали организаторы,
-  // community - придумал игрок (идея из AwardIdea одобрена админом, автор в ideaAuthor*).
-  // У старых номинаций поля нет, они считаются серверными
   group: { type: String, enum: ["main", "server", "community"], default: "server" },
   ideaAuthorUserId: { type: String, default: "" },
   ideaAuthorName: { type: String, default: "" },
-  // Принимать ли кандидатов от игроков на этапе выдвижения. В главные номинации (group: main)
-  // выдвигать нельзя всегда, флаг для них не читается. Для остальных решает админ
   suggestionsOpen: { type: Boolean, default: true },
-  // Вид кандидатов: person - игроки, event - события (название, описание, картинки), meme - мемы
-  // (картинка), quote - фразы (текст и кто сказал). От вида зависят карточка и форма выдвижения
   kind: { type: String, enum: ["person", "event", "meme", "quote"], default: "person" },
   createdAt: { type: Date, default: Date.now }
 });
@@ -949,10 +920,8 @@ var awardIdeaSchema = new mongoose4.Schema({
   username: { type: String, default: "" },
   title: { type: String, required: true },
   description: { type: String, default: "" },
-  // ID игроков, которые поддержали идею, и их число (для сортировки)
   supporters: { type: [String], default: [] },
   supportCount: { type: Number, default: 0 },
-  // pending - ждёт решения, approved - стала номинацией (categoryId), rejected - отклонена
   status: { type: String, enum: ["pending", "approved", "rejected"], default: "pending" },
   categoryId: { type: mongoose4.Schema.Types.ObjectId, ref: "AwardCategory", default: null },
   createdAt: { type: Date, default: Date.now }
@@ -978,17 +947,10 @@ var awardSettingsSchema = new mongoose5.Schema({
   streamTime: { type: Date, default: null },
   streamUrl: { type: String, default: "https://discord.gg/bandazeyna" },
   updatedAt: { type: Date, default: Date.now },
-  // Год текущей премии: номинации прошлых лет остаются в базе и видны в архиве
   year: { type: Number, default: null },
-  // Этап: hidden (видят только админы), teaser (заставка с отсчётом), nominations (игроки предлагают
-  // кандидатов), voting, counting (голоса закрыты), ceremony (итоги открыты). Пусто у старых документов:
-  // тогда этап считается по votingOpen и resultsRevealed (dachazeyna_site/services/awardsService.js)
   stage: { type: String, enum: ["hidden", "teaser", "nominations", "voting", "counting", "ceremony"], default: void 0 },
-  // Этап по датам: до nominationsStart - тизер, до startTime - выдвижение, до endTime - голосование,
-  // до streamTime - подсчёт, после - церемония
   autoStage: { type: Boolean, default: false },
   nominationsStart: { type: Date, default: null },
-  // Принимать ли от игроков идеи новых номинаций (AwardIdea). Работает на этапах teaser и nominations
   ideasOpen: { type: Boolean, default: true }
 });
 var AwardSettings = mongoose5.models.AwardSettings || mongoose5.model("AwardSettings", awardSettingsSchema);
@@ -1004,7 +966,6 @@ var awardSuggestionSchema = new mongoose6.Schema({
   candidateName: { type: String, required: true },
   candidateDiscordId: { type: String, default: "" },
   reason: { type: String, default: "" },
-  // Ссылка на сообщение в Discord (для событий, мемов и фраз)
   link: { type: String, default: "" },
   createdAt: { type: Date, default: Date.now }
 });
@@ -1681,7 +1642,6 @@ var userProfileSchema = new Schema15({
   deviceTokens: { type: [String], default: [] },
   fingerprints: { type: [String], default: [] },
   isVerified: { type: Boolean, default: false },
-  // Пишет только бот (бонус за верификацию), здесь для синхронизации схем
   verifyBonusAt: { type: Date, default: null },
   verifiedAt: { type: Date, default: null },
   verifyOverride: { type: Boolean, default: false },

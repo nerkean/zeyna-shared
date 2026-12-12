@@ -30,7 +30,6 @@ export interface IItemDefinition {
 }
 
 export const ITEMS: Record<string, IItemDefinition> = {
-    // МАТЕРИАЛЫ
     'wood': { 
         id: 'wood', name: 'Дерево', description: 'Обычное дерево для крафта предметов', 
         lore: 'Простые сухие ветки, собранные в лесу за городом', 
@@ -105,7 +104,6 @@ export const ITEMS: Record<string, IItemDefinition> = {
         price: 250, sellPrice: 100, type: 'material', rarity: 'uncommon', icon: '<:key_fragment:1516021735105757234>', emoji: '🧩', craftable: false 
     },
 
-    // ЛУТБОКСЫ
     'daily_bag': { 
         id: 'daily_bag', name: 'Ежедневный мешок', description: 'Бесплатный мешок с полезными ресурсами', 
         lore: 'Подарок от бота, который можно получить с команды `/daily`', 
@@ -163,7 +161,6 @@ export const ITEMS: Record<string, IItemDefinition> = {
         price: 0, sellPrice: 0, type: 'lootbox', rarity: 'epic', icon: '<:season_case:1516032751944470548>', emoji: '🎒', craftable: false 
     },
    
-    // БУСТЕРЫ И БИЛЕТЫ
     'luck_potion': { 
         id: 'luck_potion', name: 'Зелье Удачи', description: 'Повышает шанс выбить редкий лут из сундуков на 10%', 
         lore: 'Прикольная светящаяся жижа в колбе, которая временно подкрутит твою удачу в кейсах', 
@@ -219,7 +216,6 @@ export const ITEMS: Record<string, IItemDefinition> = {
         buyLimit: { type: 'personal', amount: 2, period: 'weekly' }
     },
 
-    // КОСМЕТИКА
     'bg_stars_dark': { 
         id: 'bg_stars_dark', name: 'Фон "Темные Звезды"', description: 'Минималистичный фон с красивой россыпью звезд', 
         lore: 'Простой и очень приятный темный фон с ночным звездным небом для твоего профиля', 
@@ -327,7 +323,4 @@ export const ITEMS: Record<string, IItemDefinition> = {
         price: 0, sellPrice: 0, type: 'frame', rarity: 'mythic', icon: '🎖️', emoji: '🎖️', craftable: false 
     }
 
-    // РОЛИ
-    // 'role_vip': { id: 'role_vip', name: 'Роль "VIP"', description: 'Специальный значок и преимущества', lore: 'Пропуск в закрытый клуб, где Звёзды льются рекой, а разговоры ведутся только о высоких материях.', price: 195000, sellPrice: 78000, type: 'role', rarity: 'legendary', icon: '👑', emoji: '👑', craftable: false, roleId: '1489960643850276965' },
-    // 'role_sponsor': { id: 'role_sponsor', name: 'Роль "Спонсор"', description: 'Выдается исключительно за поддержку проекта', lore: 'Знак высшей признательности создателей сервера. Спонсоры не просто играют — они творят историю.', price: 0, sellPrice: 0, type: 'role', rarity: 'mythic', icon: '❤️', emoji: '❤️', craftable: false, roleId: '1489960634111098995' }
 };
