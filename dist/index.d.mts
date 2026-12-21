@@ -2565,6 +2565,20 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     targetStaffRole: string;
     shortDescription: string;
     requirements: string[];
+    duties: string[];
+    perks: string[];
+    faq: mongoose.Types.DocumentArray<{
+        q: string;
+        a: string;
+    }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        q: string;
+        a: string;
+    }, {}, {}> & {
+        q: string;
+        a: string;
+    }>;
+    responseDays: number;
+    hasInterview: any;
     accentColor: string;
     isOpen: any;
     maxSlots: number;
@@ -2616,6 +2630,20 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     targetStaffRole: string;
     shortDescription: string;
     requirements: string[];
+    duties: string[];
+    perks: string[];
+    faq: mongoose.Types.DocumentArray<{
+        q: string;
+        a: string;
+    }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        q: string;
+        a: string;
+    }, {}, {}> & {
+        q: string;
+        a: string;
+    }>;
+    responseDays: number;
+    hasInterview: any;
     accentColor: string;
     isOpen: any;
     maxSlots: number;
@@ -2667,6 +2695,20 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     targetStaffRole: string;
     shortDescription: string;
     requirements: string[];
+    duties: string[];
+    perks: string[];
+    faq: mongoose.Types.DocumentArray<{
+        q: string;
+        a: string;
+    }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        q: string;
+        a: string;
+    }, {}, {}> & {
+        q: string;
+        a: string;
+    }>;
+    responseDays: number;
+    hasInterview: any;
     accentColor: string;
     isOpen: any;
     maxSlots: number;
@@ -2722,6 +2764,20 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     targetStaffRole: string;
     shortDescription: string;
     requirements: string[];
+    duties: string[];
+    perks: string[];
+    faq: mongoose.Types.DocumentArray<{
+        q: string;
+        a: string;
+    }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        q: string;
+        a: string;
+    }, {}, {}> & {
+        q: string;
+        a: string;
+    }>;
+    responseDays: number;
+    hasInterview: any;
     accentColor: string;
     isOpen: any;
     maxSlots: number;
@@ -2771,6 +2827,20 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     targetStaffRole: string;
     shortDescription: string;
     requirements: string[];
+    duties: string[];
+    perks: string[];
+    faq: mongoose.Types.DocumentArray<{
+        q: string;
+        a: string;
+    }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        q: string;
+        a: string;
+    }, {}, {}> & {
+        q: string;
+        a: string;
+    }>;
+    responseDays: number;
+    hasInterview: any;
     accentColor: string;
     isOpen: any;
     maxSlots: number;
@@ -2822,6 +2892,20 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     targetStaffRole: string;
     shortDescription: string;
     requirements: string[];
+    duties: string[];
+    perks: string[];
+    faq: mongoose.Types.DocumentArray<{
+        q: string;
+        a: string;
+    }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        q: string;
+        a: string;
+    }, {}, {}> & {
+        q: string;
+        a: string;
+    }>;
+    responseDays: number;
+    hasInterview: any;
     accentColor: string;
     isOpen: any;
     maxSlots: number;
@@ -2877,6 +2961,20 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     targetStaffRole: string;
     shortDescription: string;
     requirements: string[];
+    duties: string[];
+    perks: string[];
+    faq: mongoose.Types.DocumentArray<{
+        q: string;
+        a: string;
+    }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        q: string;
+        a: string;
+    }, {}, {}> & {
+        q: string;
+        a: string;
+    }>;
+    responseDays: number;
+    hasInterview: any;
     accentColor: string;
     isOpen: any;
     maxSlots: number;
@@ -2930,6 +3028,20 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     targetStaffRole: string;
     shortDescription: string;
     requirements: string[];
+    duties: string[];
+    perks: string[];
+    faq: mongoose.Types.DocumentArray<{
+        q: string;
+        a: string;
+    }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        q: string;
+        a: string;
+    }, {}, {}> & {
+        q: string;
+        a: string;
+    }>;
+    responseDays: number;
+    hasInterview: any;
     accentColor: string;
     isOpen: any;
     maxSlots: number;
