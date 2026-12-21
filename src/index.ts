@@ -21,7 +21,6 @@ export * from './models/Marriage';
 export * from './models/ModActionLog';
 export * from './models/Mute';
 export * from './models/Notification';
-export * from './models/Recruitment';
 export * from './models/RecruitmentApplication';
 export * from './models/RecruitmentForm';
 export * from './models/Season';

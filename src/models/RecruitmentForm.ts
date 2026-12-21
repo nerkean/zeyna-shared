@@ -25,10 +25,11 @@ const recruitmentFormSchema = new mongoose.Schema({
     icon: { type: String, default: 'fa-user-shield' },
     accentColor: { type: String, default: '#d946ef' },
     isOpen: { type: Boolean, default: true },
+    archivedAt: { type: Date, default: null },
     deadline: { type: Date, default: null },
     maxSlots: { type: Number, default: 0 },
     requireAuth: { type: Boolean, default: true },
-    minLevel: { type: Number, default: 0 },
+    minDaysOnServer: { type: Number, default: 0 },
     minMessages: { type: Number, default: 0 },
     cooldownDays: { type: Number, default: 7 },
     reviewerRoles: {

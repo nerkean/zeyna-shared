@@ -17,7 +17,7 @@ const recruitmentApplicationSchema = new mongoose.Schema({
     avatar: { type: String, default: null },
     discordContact: { type: String, default: '' },
     userStatsSnapshot: {
-        level: { type: Number, default: 1 },
+        daysOnServer: { type: Number, default: 0 },
         stars: { type: Number, default: 0 },
         totalMessages: { type: Number, default: 0 },
         totalVoiceMinutes: { type: Number, default: 0 },

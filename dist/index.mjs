@@ -1235,33 +1235,16 @@ var schema = new mongoose20.Schema({
 });
 var Notification = mongoose20.models.Notification || mongoose20.model("Notification", schema);
 
-// src/models/Recruitment.ts
-import mongoose21, { Schema as Schema11, model as model8 } from "mongoose";
-var recruitmentSchema = new Schema11({
-  guildId: { type: String, required: true },
-  recruitmentId: { type: String, required: true },
-  title: { type: String, required: true },
-  description: { type: String, required: false },
-  roleId: { type: String, required: true },
-  publicChannelId: { type: String, required: true },
-  adminChannelId: { type: String, required: true },
-  messageId: { type: String, required: true },
-  questions: { type: [String], required: true },
-  applicants: { type: [String], default: [] },
-  status: { type: String, default: "active" }
-});
-var Recruitment = mongoose21.models.Recruitment || model8("Recruitment", recruitmentSchema);
-
 // src/models/RecruitmentApplication.ts
-import mongoose22 from "mongoose";
-var answerSchema = new mongoose22.Schema({
+import mongoose21 from "mongoose";
+var answerSchema = new mongoose21.Schema({
   questionId: { type: String, required: true },
   questionLabel: { type: String, required: true },
   value: { type: String, required: true }
 }, { _id: false });
-var recruitmentApplicationSchema = new mongoose22.Schema({
+var recruitmentApplicationSchema = new mongoose21.Schema({
   guildId: { type: String, required: true, index: true },
-  formId: { type: mongoose22.Schema.Types.ObjectId, ref: "RecruitmentForm", required: true, index: true },
+  formId: { type: mongoose21.Schema.Types.ObjectId, ref: "RecruitmentForm", required: true, index: true },
   formTitle: { type: String, required: true },
   targetStaffRole: { type: String, default: "" },
   isAuthenticated: { type: Boolean, default: true },
@@ -1270,7 +1253,7 @@ var recruitmentApplicationSchema = new mongoose22.Schema({
   avatar: { type: String, default: null },
   discordContact: { type: String, default: "" },
   userStatsSnapshot: {
-    level: { type: Number, default: 1 },
+    daysOnServer: { type: Number, default: 0 },
     stars: { type: Number, default: 0 },
     totalMessages: { type: Number, default: 0 },
     totalVoiceMinutes: { type: Number, default: 0 },
@@ -1293,11 +1276,11 @@ var recruitmentApplicationSchema = new mongoose22.Schema({
   reviewedAt: { type: Date, default: null },
   createdAt: { type: Date, default: Date.now, index: true }
 });
-var RecruitmentApplication = mongoose22.models.RecruitmentApplication || mongoose22.model("RecruitmentApplication", recruitmentApplicationSchema);
+var RecruitmentApplication = mongoose21.models.RecruitmentApplication || mongoose21.model("RecruitmentApplication", recruitmentApplicationSchema);
 
 // src/models/RecruitmentForm.ts
-import mongoose23 from "mongoose";
-var questionSchema = new mongoose23.Schema({
+import mongoose22 from "mongoose";
+var questionSchema = new mongoose22.Schema({
   id: { type: String, required: true },
   label: { type: String, required: true },
   placeholder: { type: String, default: "" },
@@ -1311,7 +1294,7 @@ var questionSchema = new mongoose23.Schema({
   minLength: { type: Number, default: 0 },
   maxLength: { type: Number, default: 1e3 }
 }, { _id: false });
-var recruitmentFormSchema = new mongoose23.Schema({
+var recruitmentFormSchema = new mongoose22.Schema({
   guildId: { type: String, required: true, index: true },
   title: { type: String, required: true },
   slug: { type: String, required: true, index: true },
@@ -1321,10 +1304,11 @@ var recruitmentFormSchema = new mongoose23.Schema({
   icon: { type: String, default: "fa-user-shield" },
   accentColor: { type: String, default: "#d946ef" },
   isOpen: { type: Boolean, default: true },
+  archivedAt: { type: Date, default: null },
   deadline: { type: Date, default: null },
   maxSlots: { type: Number, default: 0 },
   requireAuth: { type: Boolean, default: true },
-  minLevel: { type: Number, default: 0 },
+  minDaysOnServer: { type: Number, default: 0 },
   minMessages: { type: Number, default: 0 },
   cooldownDays: { type: Number, default: 7 },
   reviewerRoles: {
@@ -1336,10 +1320,10 @@ var recruitmentFormSchema = new mongoose23.Schema({
   createdAt: { type: Date, default: Date.now },
   updatedAt: { type: Date, default: Date.now }
 });
-var RecruitmentForm = mongoose23.models.RecruitmentForm || mongoose23.model("RecruitmentForm", recruitmentFormSchema);
+var RecruitmentForm = mongoose22.models.RecruitmentForm || mongoose22.model("RecruitmentForm", recruitmentFormSchema);
 
 // src/models/Season.ts
-import mongoose24, { Schema as Schema12, model as model9 } from "mongoose";
+import mongoose23, { Schema as Schema11, model as model8 } from "mongoose";
 var PERK_TEMPLATES = {
   shop_discount: "-{pct}% \u043D\u0430 \u0432\u0441\u0435 \u0442\u043E\u0432\u0430\u0440\u044B \u0432 /shop",
   bp_xp_boost: "+{pct}% \u043A\u043E \u0432\u0441\u0435\u043C\u0443 \u043F\u043E\u043B\u0443\u0447\u0430\u0435\u043C\u043E\u043C\u0443 \u043E\u043F\u044B\u0442\u0443 \u0411\u041F",
@@ -1419,7 +1403,7 @@ function getTotalSeasonXP(level, currentXp) {
   const levelsXp = completedLevels * 500 + 100 * (completedLevels * (completedLevels + 1) / 2);
   return levelsXp + (currentXp || 0);
 }
-var factionConfigSchema = new Schema12({
+var factionConfigSchema = new Schema11({
   name: { type: String, required: true },
   emoji: { type: String, default: "\u{1F6A9}" },
   color: { type: Number, default: 5793266 },
@@ -1427,14 +1411,14 @@ var factionConfigSchema = new Schema12({
   perkType: { type: String, default: "bp_xp_boost" },
   perkValue: { type: Number, default: 0.1 }
 }, { _id: false });
-var seasonRewardSchema = new Schema12({
+var seasonRewardSchema = new Schema11({
   level: { type: Number, required: true },
   type: { type: String, required: true },
   amount: { type: Number, required: true },
   itemId: { type: String, default: null },
   title: { type: String, default: null }
 }, { _id: false });
-var seasonShopOfferSchema = new Schema12({
+var seasonShopOfferSchema = new Schema11({
   id: { type: String, required: true },
   kind: { type: String, required: true },
   itemId: { type: String, default: null },
@@ -1443,14 +1427,14 @@ var seasonShopOfferSchema = new Schema12({
   price: { type: Number, required: true },
   limit: { type: Number, default: 0 }
 }, { _id: false });
-var seasonShopSchema = new Schema12({
+var seasonShopSchema = new Schema11({
   enabled: { type: Boolean, default: false },
   title: { type: String, default: "\u0417\u0438\u043C\u043D\u044F\u044F \u043B\u0430\u0432\u043A\u0430" },
   emoji: { type: String, default: "\u2744\uFE0F" },
   forms: { type: [String], default: () => ["\u0441\u043D\u0435\u0436\u0438\u043D\u043A\u0430", "\u0441\u043D\u0435\u0436\u0438\u043D\u043A\u0438", "\u0441\u043D\u0435\u0436\u0438\u043D\u043E\u043A"] },
   offers: { type: [seasonShopOfferSchema], default: [] }
 }, { _id: false });
-var seasonSchema = new Schema12({
+var seasonSchema = new Schema11({
   seasonId: { type: Number, required: true, unique: true },
   name: { type: String, required: true },
   description: { type: String, default: "" },
@@ -1477,7 +1461,7 @@ var invalidateActiveSeason = () => {
 seasonSchema.post("save", invalidateActiveSeason);
 seasonSchema.post("deleteOne", invalidateActiveSeason);
 seasonSchema.post(["updateOne", "updateMany", "findOneAndUpdate", "deleteMany", "findOneAndDelete"], invalidateActiveSeason);
-var Season = mongoose24.models.Season || model9("Season", seasonSchema);
+var Season = mongoose23.models.Season || model8("Season", seasonSchema);
 async function getActiveSeasonCached() {
   if (activeSeasonCache && activeSeasonCache.expiresAt > Date.now()) return activeSeasonCache.value;
   const value = await Season.findOne({ isActive: true }).lean();
@@ -1505,8 +1489,8 @@ async function getSeasonRewardSources(itemId) {
 }
 
 // src/models/StaffBlacklist.ts
-import mongoose25 from "mongoose";
-var staffBlacklistSchema = new mongoose25.Schema({
+import mongoose24 from "mongoose";
+var staffBlacklistSchema = new mongoose24.Schema({
   guildId: { type: String, required: true, index: true },
   userId: { type: String, required: true, index: true },
   username: { type: String, default: "\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C" },
@@ -1520,11 +1504,11 @@ var staffBlacklistSchema = new mongoose25.Schema({
   createdAt: { type: Date, default: Date.now }
 });
 staffBlacklistSchema.index({ guildId: 1, userId: 1 }, { unique: true });
-var StaffBlacklist = mongoose25.models.StaffBlacklist || mongoose25.model("StaffBlacklist", staffBlacklistSchema);
+var StaffBlacklist = mongoose24.models.StaffBlacklist || mongoose24.model("StaffBlacklist", staffBlacklistSchema);
 
 // src/models/StaffDossier.ts
-import mongoose26 from "mongoose";
-var staffLogEntrySchema = new mongoose26.Schema({
+import mongoose25 from "mongoose";
+var staffLogEntrySchema = new mongoose25.Schema({
   type: {
     type: String,
     enum: ["INCIDENT", "COMMENDATION", "PROMOTION", "DEMOTION", "HIRED", "DISMISSED", "LOA"],
@@ -1539,7 +1523,7 @@ var staffLogEntrySchema = new mongoose26.Schema({
   adminName: { type: String, required: true },
   createdAt: { type: Date, default: Date.now }
 });
-var staffDossierSchema = new mongoose26.Schema({
+var staffDossierSchema = new mongoose25.Schema({
   guildId: { type: String, required: true, index: true },
   userId: { type: String, required: true, index: true },
   competenceScore: { type: Number, default: 10, min: 0, max: 10 },
@@ -1556,11 +1540,11 @@ var staffDossierSchema = new mongoose26.Schema({
   updatedAt: { type: Date, default: Date.now }
 });
 staffDossierSchema.index({ guildId: 1, userId: 1 }, { unique: true });
-var StaffDossier = mongoose26.models.StaffDossier || mongoose26.model("StaffDossier", staffDossierSchema);
+var StaffDossier = mongoose25.models.StaffDossier || mongoose25.model("StaffDossier", staffDossierSchema);
 
 // src/models/Subscription.ts
-import mongoose27, { Schema as Schema13, model as model10 } from "mongoose";
-var subscriptionSchema = new Schema13({
+import mongoose26, { Schema as Schema12, model as model9 } from "mongoose";
+var subscriptionSchema = new Schema12({
   userId: { type: String, required: true },
   guildId: { type: String, required: true },
   roleId: { type: String, required: true },
@@ -1568,11 +1552,11 @@ var subscriptionSchema = new Schema13({
   expiresAt: { type: Date, required: true }
 });
 subscriptionSchema.index({ expiresAt: 1 });
-var Subscription = mongoose27.models.Subscription || model10("Subscription", subscriptionSchema);
+var Subscription = mongoose26.models.Subscription || model9("Subscription", subscriptionSchema);
 
 // src/models/SystemStatus.ts
-import mongoose28 from "mongoose";
-var systemStatusSchema = new mongoose28.Schema({
+import mongoose27 from "mongoose";
+var systemStatusSchema = new mongoose27.Schema({
   type: { type: String, enum: ["incident"], required: true, default: "incident" },
   service: { type: String, enum: ["site", "bot", "database"], required: true },
   status: { type: String, enum: ["offline", "degraded"], required: true },
@@ -1583,11 +1567,11 @@ var systemStatusSchema = new mongoose28.Schema({
   timestamps: true,
   collection: "system_status"
 });
-var SystemStatus = mongoose28.models.SystemStatus || mongoose28.model("SystemStatus", systemStatusSchema);
+var SystemStatus = mongoose27.models.SystemStatus || mongoose27.model("SystemStatus", systemStatusSchema);
 
 // src/models/UserActivity.ts
-import mongoose29, { Schema as Schema14, model as model11 } from "mongoose";
-var userActivitySchema = new Schema14({
+import mongoose28, { Schema as Schema13, model as model10 } from "mongoose";
+var userActivitySchema = new Schema13({
   userId: { type: String, required: true },
   guildId: { type: String, required: true },
   date: { type: Date, required: true },
@@ -1597,27 +1581,27 @@ var userActivitySchema = new Schema14({
 });
 userActivitySchema.index({ userId: 1, guildId: 1, date: 1 }, { unique: true });
 userActivitySchema.index({ date: 1 }, { expireAfterSeconds: 7776e3 });
-var UserActivity = mongoose29.models.UserActivity || model11("UserActivity", userActivitySchema);
+var UserActivity = mongoose28.models.UserActivity || model10("UserActivity", userActivitySchema);
 
 // src/models/UserProfile.ts
-import mongoose30, { Schema as Schema15, model as model12 } from "mongoose";
-var inventoryItemSchema = new Schema15({
+import mongoose29, { Schema as Schema14, model as model11 } from "mongoose";
+var inventoryItemSchema = new Schema14({
   itemId: { type: String, required: true },
   amount: { type: Number, default: 1 },
   acquiredAt: { type: Date, default: Date.now }
 }, { _id: false });
-var transactionSchema = new Schema15({
+var transactionSchema = new Schema14({
   type: { type: String, enum: ["in", "out"], required: true },
   amount: { type: Number, required: true },
   reason: { type: String, required: true },
   date: { type: Date, default: Date.now }
 }, { _id: false });
-var exchangeHoldingSchema = new Schema15({
+var exchangeHoldingSchema = new Schema14({
   ticker: { type: String, required: true, uppercase: true },
   amount: { type: Number, default: 0 },
   avgBuyPrice: { type: Number, default: 100 }
 }, { _id: false });
-var supplyContractSchema = new Schema15({
+var supplyContractSchema = new Schema14({
   id: { type: String, required: true },
   itemId: { type: String, required: true },
   requiredAmount: { type: Number, required: true },
@@ -1626,7 +1610,7 @@ var supplyContractSchema = new Schema15({
   rewardItemId: { type: String, required: false },
   completed: { type: Boolean, default: false }
 }, { _id: false });
-var userProfileSchema = new Schema15({
+var userProfileSchema = new Schema14({
   userId: { type: String, required: true },
   guildId: { type: String, required: true },
   username: { type: String, default: "\u0418\u0433\u0440\u043E\u043A" },
@@ -1662,7 +1646,7 @@ var userProfileSchema = new Schema15({
   antiMuteShields: { type: Number, default: 0 },
   lastDailyAt: { type: Date, default: null },
   dailyStreak: { type: Number, default: 0 },
-  dailyMilestone: { type: new Schema15({ streak: Number, stars: Number }, { _id: false }), default: void 0 },
+  dailyMilestone: { type: new Schema14({ streak: Number, stars: Number }, { _id: false }), default: void 0 },
   totalMessages: { type: Number, default: 0 },
   totalVoiceMinutes: { type: Number, default: 0 },
   muteNotificationsDisabled: { type: Boolean, default: false },
@@ -1687,7 +1671,7 @@ var userProfileSchema = new Schema15({
   lastReputationGivenAt: { type: Date, default: null },
   isWikiEditor: { type: Boolean, default: false },
   awardBadges: {
-    type: [new Schema15({
+    type: [new Schema14({
       categoryTitle: { type: String, required: true },
       year: { type: Number, default: 2026 },
       awardName: { type: String, default: "Dacha Awards" },
@@ -1716,7 +1700,7 @@ var userProfileSchema = new Schema15({
   lastShieldUsedAt: { type: Date, default: null },
   personalShopLimits: {
     type: Map,
-    of: new Schema15({
+    of: new Schema14({
       amountBought: { type: Number, default: 0 },
       resetAt: { type: Date, required: true }
     }, { _id: false }),
@@ -1750,11 +1734,11 @@ userProfileSchema.index({ guildId: 1, totalVoiceMinutes: -1 });
 userProfileSchema.index({ guildId: 1, reputation: -1 });
 userProfileSchema.index({ "activeExpedition.endsAt": 1 }, { partialFilterExpression: { "activeExpedition.endsAt": { $type: "date" } } });
 userProfileSchema.index({ "drone.chargeExpiresAt": 1 }, { partialFilterExpression: { "drone.chargeExpiresAt": { $type: "date" } } });
-var UserProfile = mongoose30.models.UserProfile || model12("UserProfile", userProfileSchema, "user_profiles");
+var UserProfile = mongoose29.models.UserProfile || model11("UserProfile", userProfileSchema, "user_profiles");
 
 // src/models/UserQuest.ts
-import mongoose31, { Schema as Schema16 } from "mongoose";
-var QuestSchema = new Schema16({
+import mongoose30, { Schema as Schema15 } from "mongoose";
+var QuestSchema = new Schema15({
   id: { type: String, required: true },
   type: { type: String, required: true },
   difficulty: { type: String, enum: ["easy", "medium", "hard"], default: "medium" },
@@ -1766,7 +1750,7 @@ var QuestSchema = new Schema16({
   description: { type: String, required: true },
   period: { type: String, enum: ["daily", "weekly", "monthly", "season"], required: true }
 });
-var UserQuestSchema = new Schema16({
+var UserQuestSchema = new Schema15({
   userId: { type: String, required: true },
   guildId: { type: String, required: true },
   quests: [QuestSchema],
@@ -1780,11 +1764,11 @@ var UserQuestSchema = new Schema16({
   lastDailyAllDay: { type: String, default: null }
 });
 UserQuestSchema.index({ userId: 1, guildId: 1 }, { unique: true });
-var UserQuest = mongoose31.models.UserQuest || mongoose31.model("UserQuest", UserQuestSchema);
+var UserQuest = mongoose30.models.UserQuest || mongoose30.model("UserQuest", UserQuestSchema);
 
 // src/models/ViolationEvidence.ts
-import mongoose32 from "mongoose";
-var violationEvidenceSchema = new mongoose32.Schema({
+import mongoose31 from "mongoose";
+var violationEvidenceSchema = new mongoose31.Schema({
   guildId: { type: String, required: true, index: true },
   violatorId: { type: String, required: true, index: true },
   violatorName: { type: String, required: true },
@@ -1809,11 +1793,11 @@ var violationEvidenceSchema = new mongoose32.Schema({
   staffRole: { type: String, default: "\u0410\u0434\u043C\u0438\u043D" },
   createdAt: { type: Date, default: Date.now }
 });
-var ViolationEvidence = mongoose32.models.ViolationEvidence || mongoose32.model("ViolationEvidence", violationEvidenceSchema);
+var ViolationEvidence = mongoose31.models.ViolationEvidence || mongoose31.model("ViolationEvidence", violationEvidenceSchema);
 
 // src/models/WallMessage.ts
-import mongoose33 from "mongoose";
-var wallMessageSchema = new mongoose33.Schema({
+import mongoose32 from "mongoose";
+var wallMessageSchema = new mongoose32.Schema({
   targetUserId: { type: String, required: true, index: true },
   authorId: { type: String, required: true },
   authorName: { type: String, required: true },
@@ -1822,7 +1806,7 @@ var wallMessageSchema = new mongoose33.Schema({
 }, {
   timestamps: true
 });
-var WallMessage = mongoose33.models.WallMessage || mongoose33.model("WallMessage", wallMessageSchema);
+var WallMessage = mongoose32.models.WallMessage || mongoose32.model("WallMessage", wallMessageSchema);
 export {
   Article,
   AuditLog,
@@ -1852,7 +1836,6 @@ export {
   Notification,
   PERK_LABELS,
   PERK_TEMPLATES,
-  Recruitment,
   RecruitmentApplication,
   RecruitmentForm,
   Season,

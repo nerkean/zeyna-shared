@@ -57,7 +57,6 @@ __export(index_exports, {
   Notification: () => Notification,
   PERK_LABELS: () => PERK_LABELS,
   PERK_TEMPLATES: () => PERK_TEMPLATES,
-  Recruitment: () => Recruitment,
   RecruitmentApplication: () => RecruitmentApplication,
   RecruitmentForm: () => RecruitmentForm,
   Season: () => Season,
@@ -1319,33 +1318,16 @@ var schema = new import_mongoose20.default.Schema({
 });
 var Notification = import_mongoose20.default.models.Notification || import_mongoose20.default.model("Notification", schema);
 
-// src/models/Recruitment.ts
-var import_mongoose21 = __toESM(require("mongoose"));
-var recruitmentSchema = new import_mongoose21.Schema({
-  guildId: { type: String, required: true },
-  recruitmentId: { type: String, required: true },
-  title: { type: String, required: true },
-  description: { type: String, required: false },
-  roleId: { type: String, required: true },
-  publicChannelId: { type: String, required: true },
-  adminChannelId: { type: String, required: true },
-  messageId: { type: String, required: true },
-  questions: { type: [String], required: true },
-  applicants: { type: [String], default: [] },
-  status: { type: String, default: "active" }
-});
-var Recruitment = import_mongoose21.default.models.Recruitment || (0, import_mongoose21.model)("Recruitment", recruitmentSchema);
-
 // src/models/RecruitmentApplication.ts
-var import_mongoose22 = __toESM(require("mongoose"));
-var answerSchema = new import_mongoose22.default.Schema({
+var import_mongoose21 = __toESM(require("mongoose"));
+var answerSchema = new import_mongoose21.default.Schema({
   questionId: { type: String, required: true },
   questionLabel: { type: String, required: true },
   value: { type: String, required: true }
 }, { _id: false });
-var recruitmentApplicationSchema = new import_mongoose22.default.Schema({
+var recruitmentApplicationSchema = new import_mongoose21.default.Schema({
   guildId: { type: String, required: true, index: true },
-  formId: { type: import_mongoose22.default.Schema.Types.ObjectId, ref: "RecruitmentForm", required: true, index: true },
+  formId: { type: import_mongoose21.default.Schema.Types.ObjectId, ref: "RecruitmentForm", required: true, index: true },
   formTitle: { type: String, required: true },
   targetStaffRole: { type: String, default: "" },
   isAuthenticated: { type: Boolean, default: true },
@@ -1354,7 +1336,7 @@ var recruitmentApplicationSchema = new import_mongoose22.default.Schema({
   avatar: { type: String, default: null },
   discordContact: { type: String, default: "" },
   userStatsSnapshot: {
-    level: { type: Number, default: 1 },
+    daysOnServer: { type: Number, default: 0 },
     stars: { type: Number, default: 0 },
     totalMessages: { type: Number, default: 0 },
     totalVoiceMinutes: { type: Number, default: 0 },
@@ -1377,11 +1359,11 @@ var recruitmentApplicationSchema = new import_mongoose22.default.Schema({
   reviewedAt: { type: Date, default: null },
   createdAt: { type: Date, default: Date.now, index: true }
 });
-var RecruitmentApplication = import_mongoose22.default.models.RecruitmentApplication || import_mongoose22.default.model("RecruitmentApplication", recruitmentApplicationSchema);
+var RecruitmentApplication = import_mongoose21.default.models.RecruitmentApplication || import_mongoose21.default.model("RecruitmentApplication", recruitmentApplicationSchema);
 
 // src/models/RecruitmentForm.ts
-var import_mongoose23 = __toESM(require("mongoose"));
-var questionSchema = new import_mongoose23.default.Schema({
+var import_mongoose22 = __toESM(require("mongoose"));
+var questionSchema = new import_mongoose22.default.Schema({
   id: { type: String, required: true },
   label: { type: String, required: true },
   placeholder: { type: String, default: "" },
@@ -1395,7 +1377,7 @@ var questionSchema = new import_mongoose23.default.Schema({
   minLength: { type: Number, default: 0 },
   maxLength: { type: Number, default: 1e3 }
 }, { _id: false });
-var recruitmentFormSchema = new import_mongoose23.default.Schema({
+var recruitmentFormSchema = new import_mongoose22.default.Schema({
   guildId: { type: String, required: true, index: true },
   title: { type: String, required: true },
   slug: { type: String, required: true, index: true },
@@ -1405,10 +1387,11 @@ var recruitmentFormSchema = new import_mongoose23.default.Schema({
   icon: { type: String, default: "fa-user-shield" },
   accentColor: { type: String, default: "#d946ef" },
   isOpen: { type: Boolean, default: true },
+  archivedAt: { type: Date, default: null },
   deadline: { type: Date, default: null },
   maxSlots: { type: Number, default: 0 },
   requireAuth: { type: Boolean, default: true },
-  minLevel: { type: Number, default: 0 },
+  minDaysOnServer: { type: Number, default: 0 },
   minMessages: { type: Number, default: 0 },
   cooldownDays: { type: Number, default: 7 },
   reviewerRoles: {
@@ -1420,10 +1403,10 @@ var recruitmentFormSchema = new import_mongoose23.default.Schema({
   createdAt: { type: Date, default: Date.now },
   updatedAt: { type: Date, default: Date.now }
 });
-var RecruitmentForm = import_mongoose23.default.models.RecruitmentForm || import_mongoose23.default.model("RecruitmentForm", recruitmentFormSchema);
+var RecruitmentForm = import_mongoose22.default.models.RecruitmentForm || import_mongoose22.default.model("RecruitmentForm", recruitmentFormSchema);
 
 // src/models/Season.ts
-var import_mongoose24 = __toESM(require("mongoose"));
+var import_mongoose23 = __toESM(require("mongoose"));
 var PERK_TEMPLATES = {
   shop_discount: "-{pct}% \u043D\u0430 \u0432\u0441\u0435 \u0442\u043E\u0432\u0430\u0440\u044B \u0432 /shop",
   bp_xp_boost: "+{pct}% \u043A\u043E \u0432\u0441\u0435\u043C\u0443 \u043F\u043E\u043B\u0443\u0447\u0430\u0435\u043C\u043E\u043C\u0443 \u043E\u043F\u044B\u0442\u0443 \u0411\u041F",
@@ -1503,7 +1486,7 @@ function getTotalSeasonXP(level, currentXp) {
   const levelsXp = completedLevels * 500 + 100 * (completedLevels * (completedLevels + 1) / 2);
   return levelsXp + (currentXp || 0);
 }
-var factionConfigSchema = new import_mongoose24.Schema({
+var factionConfigSchema = new import_mongoose23.Schema({
   name: { type: String, required: true },
   emoji: { type: String, default: "\u{1F6A9}" },
   color: { type: Number, default: 5793266 },
@@ -1511,14 +1494,14 @@ var factionConfigSchema = new import_mongoose24.Schema({
   perkType: { type: String, default: "bp_xp_boost" },
   perkValue: { type: Number, default: 0.1 }
 }, { _id: false });
-var seasonRewardSchema = new import_mongoose24.Schema({
+var seasonRewardSchema = new import_mongoose23.Schema({
   level: { type: Number, required: true },
   type: { type: String, required: true },
   amount: { type: Number, required: true },
   itemId: { type: String, default: null },
   title: { type: String, default: null }
 }, { _id: false });
-var seasonShopOfferSchema = new import_mongoose24.Schema({
+var seasonShopOfferSchema = new import_mongoose23.Schema({
   id: { type: String, required: true },
   kind: { type: String, required: true },
   itemId: { type: String, default: null },
@@ -1527,14 +1510,14 @@ var seasonShopOfferSchema = new import_mongoose24.Schema({
   price: { type: Number, required: true },
   limit: { type: Number, default: 0 }
 }, { _id: false });
-var seasonShopSchema = new import_mongoose24.Schema({
+var seasonShopSchema = new import_mongoose23.Schema({
   enabled: { type: Boolean, default: false },
   title: { type: String, default: "\u0417\u0438\u043C\u043D\u044F\u044F \u043B\u0430\u0432\u043A\u0430" },
   emoji: { type: String, default: "\u2744\uFE0F" },
   forms: { type: [String], default: () => ["\u0441\u043D\u0435\u0436\u0438\u043D\u043A\u0430", "\u0441\u043D\u0435\u0436\u0438\u043D\u043A\u0438", "\u0441\u043D\u0435\u0436\u0438\u043D\u043E\u043A"] },
   offers: { type: [seasonShopOfferSchema], default: [] }
 }, { _id: false });
-var seasonSchema = new import_mongoose24.Schema({
+var seasonSchema = new import_mongoose23.Schema({
   seasonId: { type: Number, required: true, unique: true },
   name: { type: String, required: true },
   description: { type: String, default: "" },
@@ -1561,7 +1544,7 @@ var invalidateActiveSeason = () => {
 seasonSchema.post("save", invalidateActiveSeason);
 seasonSchema.post("deleteOne", invalidateActiveSeason);
 seasonSchema.post(["updateOne", "updateMany", "findOneAndUpdate", "deleteMany", "findOneAndDelete"], invalidateActiveSeason);
-var Season = import_mongoose24.default.models.Season || (0, import_mongoose24.model)("Season", seasonSchema);
+var Season = import_mongoose23.default.models.Season || (0, import_mongoose23.model)("Season", seasonSchema);
 async function getActiveSeasonCached() {
   if (activeSeasonCache && activeSeasonCache.expiresAt > Date.now()) return activeSeasonCache.value;
   const value = await Season.findOne({ isActive: true }).lean();
@@ -1589,8 +1572,8 @@ async function getSeasonRewardSources(itemId) {
 }
 
 // src/models/StaffBlacklist.ts
-var import_mongoose25 = __toESM(require("mongoose"));
-var staffBlacklistSchema = new import_mongoose25.default.Schema({
+var import_mongoose24 = __toESM(require("mongoose"));
+var staffBlacklistSchema = new import_mongoose24.default.Schema({
   guildId: { type: String, required: true, index: true },
   userId: { type: String, required: true, index: true },
   username: { type: String, default: "\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C" },
@@ -1604,11 +1587,11 @@ var staffBlacklistSchema = new import_mongoose25.default.Schema({
   createdAt: { type: Date, default: Date.now }
 });
 staffBlacklistSchema.index({ guildId: 1, userId: 1 }, { unique: true });
-var StaffBlacklist = import_mongoose25.default.models.StaffBlacklist || import_mongoose25.default.model("StaffBlacklist", staffBlacklistSchema);
+var StaffBlacklist = import_mongoose24.default.models.StaffBlacklist || import_mongoose24.default.model("StaffBlacklist", staffBlacklistSchema);
 
 // src/models/StaffDossier.ts
-var import_mongoose26 = __toESM(require("mongoose"));
-var staffLogEntrySchema = new import_mongoose26.default.Schema({
+var import_mongoose25 = __toESM(require("mongoose"));
+var staffLogEntrySchema = new import_mongoose25.default.Schema({
   type: {
     type: String,
     enum: ["INCIDENT", "COMMENDATION", "PROMOTION", "DEMOTION", "HIRED", "DISMISSED", "LOA"],
@@ -1623,7 +1606,7 @@ var staffLogEntrySchema = new import_mongoose26.default.Schema({
   adminName: { type: String, required: true },
   createdAt: { type: Date, default: Date.now }
 });
-var staffDossierSchema = new import_mongoose26.default.Schema({
+var staffDossierSchema = new import_mongoose25.default.Schema({
   guildId: { type: String, required: true, index: true },
   userId: { type: String, required: true, index: true },
   competenceScore: { type: Number, default: 10, min: 0, max: 10 },
@@ -1640,11 +1623,11 @@ var staffDossierSchema = new import_mongoose26.default.Schema({
   updatedAt: { type: Date, default: Date.now }
 });
 staffDossierSchema.index({ guildId: 1, userId: 1 }, { unique: true });
-var StaffDossier = import_mongoose26.default.models.StaffDossier || import_mongoose26.default.model("StaffDossier", staffDossierSchema);
+var StaffDossier = import_mongoose25.default.models.StaffDossier || import_mongoose25.default.model("StaffDossier", staffDossierSchema);
 
 // src/models/Subscription.ts
-var import_mongoose27 = __toESM(require("mongoose"));
-var subscriptionSchema = new import_mongoose27.Schema({
+var import_mongoose26 = __toESM(require("mongoose"));
+var subscriptionSchema = new import_mongoose26.Schema({
   userId: { type: String, required: true },
   guildId: { type: String, required: true },
   roleId: { type: String, required: true },
@@ -1652,11 +1635,11 @@ var subscriptionSchema = new import_mongoose27.Schema({
   expiresAt: { type: Date, required: true }
 });
 subscriptionSchema.index({ expiresAt: 1 });
-var Subscription = import_mongoose27.default.models.Subscription || (0, import_mongoose27.model)("Subscription", subscriptionSchema);
+var Subscription = import_mongoose26.default.models.Subscription || (0, import_mongoose26.model)("Subscription", subscriptionSchema);
 
 // src/models/SystemStatus.ts
-var import_mongoose28 = __toESM(require("mongoose"));
-var systemStatusSchema = new import_mongoose28.default.Schema({
+var import_mongoose27 = __toESM(require("mongoose"));
+var systemStatusSchema = new import_mongoose27.default.Schema({
   type: { type: String, enum: ["incident"], required: true, default: "incident" },
   service: { type: String, enum: ["site", "bot", "database"], required: true },
   status: { type: String, enum: ["offline", "degraded"], required: true },
@@ -1667,11 +1650,11 @@ var systemStatusSchema = new import_mongoose28.default.Schema({
   timestamps: true,
   collection: "system_status"
 });
-var SystemStatus = import_mongoose28.default.models.SystemStatus || import_mongoose28.default.model("SystemStatus", systemStatusSchema);
+var SystemStatus = import_mongoose27.default.models.SystemStatus || import_mongoose27.default.model("SystemStatus", systemStatusSchema);
 
 // src/models/UserActivity.ts
-var import_mongoose29 = __toESM(require("mongoose"));
-var userActivitySchema = new import_mongoose29.Schema({
+var import_mongoose28 = __toESM(require("mongoose"));
+var userActivitySchema = new import_mongoose28.Schema({
   userId: { type: String, required: true },
   guildId: { type: String, required: true },
   date: { type: Date, required: true },
@@ -1681,27 +1664,27 @@ var userActivitySchema = new import_mongoose29.Schema({
 });
 userActivitySchema.index({ userId: 1, guildId: 1, date: 1 }, { unique: true });
 userActivitySchema.index({ date: 1 }, { expireAfterSeconds: 7776e3 });
-var UserActivity = import_mongoose29.default.models.UserActivity || (0, import_mongoose29.model)("UserActivity", userActivitySchema);
+var UserActivity = import_mongoose28.default.models.UserActivity || (0, import_mongoose28.model)("UserActivity", userActivitySchema);
 
 // src/models/UserProfile.ts
-var import_mongoose30 = __toESM(require("mongoose"));
-var inventoryItemSchema = new import_mongoose30.Schema({
+var import_mongoose29 = __toESM(require("mongoose"));
+var inventoryItemSchema = new import_mongoose29.Schema({
   itemId: { type: String, required: true },
   amount: { type: Number, default: 1 },
   acquiredAt: { type: Date, default: Date.now }
 }, { _id: false });
-var transactionSchema = new import_mongoose30.Schema({
+var transactionSchema = new import_mongoose29.Schema({
   type: { type: String, enum: ["in", "out"], required: true },
   amount: { type: Number, required: true },
   reason: { type: String, required: true },
   date: { type: Date, default: Date.now }
 }, { _id: false });
-var exchangeHoldingSchema = new import_mongoose30.Schema({
+var exchangeHoldingSchema = new import_mongoose29.Schema({
   ticker: { type: String, required: true, uppercase: true },
   amount: { type: Number, default: 0 },
   avgBuyPrice: { type: Number, default: 100 }
 }, { _id: false });
-var supplyContractSchema = new import_mongoose30.Schema({
+var supplyContractSchema = new import_mongoose29.Schema({
   id: { type: String, required: true },
   itemId: { type: String, required: true },
   requiredAmount: { type: Number, required: true },
@@ -1710,7 +1693,7 @@ var supplyContractSchema = new import_mongoose30.Schema({
   rewardItemId: { type: String, required: false },
   completed: { type: Boolean, default: false }
 }, { _id: false });
-var userProfileSchema = new import_mongoose30.Schema({
+var userProfileSchema = new import_mongoose29.Schema({
   userId: { type: String, required: true },
   guildId: { type: String, required: true },
   username: { type: String, default: "\u0418\u0433\u0440\u043E\u043A" },
@@ -1746,7 +1729,7 @@ var userProfileSchema = new import_mongoose30.Schema({
   antiMuteShields: { type: Number, default: 0 },
   lastDailyAt: { type: Date, default: null },
   dailyStreak: { type: Number, default: 0 },
-  dailyMilestone: { type: new import_mongoose30.Schema({ streak: Number, stars: Number }, { _id: false }), default: void 0 },
+  dailyMilestone: { type: new import_mongoose29.Schema({ streak: Number, stars: Number }, { _id: false }), default: void 0 },
   totalMessages: { type: Number, default: 0 },
   totalVoiceMinutes: { type: Number, default: 0 },
   muteNotificationsDisabled: { type: Boolean, default: false },
@@ -1771,7 +1754,7 @@ var userProfileSchema = new import_mongoose30.Schema({
   lastReputationGivenAt: { type: Date, default: null },
   isWikiEditor: { type: Boolean, default: false },
   awardBadges: {
-    type: [new import_mongoose30.Schema({
+    type: [new import_mongoose29.Schema({
       categoryTitle: { type: String, required: true },
       year: { type: Number, default: 2026 },
       awardName: { type: String, default: "Dacha Awards" },
@@ -1800,7 +1783,7 @@ var userProfileSchema = new import_mongoose30.Schema({
   lastShieldUsedAt: { type: Date, default: null },
   personalShopLimits: {
     type: Map,
-    of: new import_mongoose30.Schema({
+    of: new import_mongoose29.Schema({
       amountBought: { type: Number, default: 0 },
       resetAt: { type: Date, required: true }
     }, { _id: false }),
@@ -1834,11 +1817,11 @@ userProfileSchema.index({ guildId: 1, totalVoiceMinutes: -1 });
 userProfileSchema.index({ guildId: 1, reputation: -1 });
 userProfileSchema.index({ "activeExpedition.endsAt": 1 }, { partialFilterExpression: { "activeExpedition.endsAt": { $type: "date" } } });
 userProfileSchema.index({ "drone.chargeExpiresAt": 1 }, { partialFilterExpression: { "drone.chargeExpiresAt": { $type: "date" } } });
-var UserProfile = import_mongoose30.default.models.UserProfile || (0, import_mongoose30.model)("UserProfile", userProfileSchema, "user_profiles");
+var UserProfile = import_mongoose29.default.models.UserProfile || (0, import_mongoose29.model)("UserProfile", userProfileSchema, "user_profiles");
 
 // src/models/UserQuest.ts
-var import_mongoose31 = __toESM(require("mongoose"));
-var QuestSchema = new import_mongoose31.Schema({
+var import_mongoose30 = __toESM(require("mongoose"));
+var QuestSchema = new import_mongoose30.Schema({
   id: { type: String, required: true },
   type: { type: String, required: true },
   difficulty: { type: String, enum: ["easy", "medium", "hard"], default: "medium" },
@@ -1850,7 +1833,7 @@ var QuestSchema = new import_mongoose31.Schema({
   description: { type: String, required: true },
   period: { type: String, enum: ["daily", "weekly", "monthly", "season"], required: true }
 });
-var UserQuestSchema = new import_mongoose31.Schema({
+var UserQuestSchema = new import_mongoose30.Schema({
   userId: { type: String, required: true },
   guildId: { type: String, required: true },
   quests: [QuestSchema],
@@ -1864,11 +1847,11 @@ var UserQuestSchema = new import_mongoose31.Schema({
   lastDailyAllDay: { type: String, default: null }
 });
 UserQuestSchema.index({ userId: 1, guildId: 1 }, { unique: true });
-var UserQuest = import_mongoose31.default.models.UserQuest || import_mongoose31.default.model("UserQuest", UserQuestSchema);
+var UserQuest = import_mongoose30.default.models.UserQuest || import_mongoose30.default.model("UserQuest", UserQuestSchema);
 
 // src/models/ViolationEvidence.ts
-var import_mongoose32 = __toESM(require("mongoose"));
-var violationEvidenceSchema = new import_mongoose32.default.Schema({
+var import_mongoose31 = __toESM(require("mongoose"));
+var violationEvidenceSchema = new import_mongoose31.default.Schema({
   guildId: { type: String, required: true, index: true },
   violatorId: { type: String, required: true, index: true },
   violatorName: { type: String, required: true },
@@ -1893,11 +1876,11 @@ var violationEvidenceSchema = new import_mongoose32.default.Schema({
   staffRole: { type: String, default: "\u0410\u0434\u043C\u0438\u043D" },
   createdAt: { type: Date, default: Date.now }
 });
-var ViolationEvidence = import_mongoose32.default.models.ViolationEvidence || import_mongoose32.default.model("ViolationEvidence", violationEvidenceSchema);
+var ViolationEvidence = import_mongoose31.default.models.ViolationEvidence || import_mongoose31.default.model("ViolationEvidence", violationEvidenceSchema);
 
 // src/models/WallMessage.ts
-var import_mongoose33 = __toESM(require("mongoose"));
-var wallMessageSchema = new import_mongoose33.default.Schema({
+var import_mongoose32 = __toESM(require("mongoose"));
+var wallMessageSchema = new import_mongoose32.default.Schema({
   targetUserId: { type: String, required: true, index: true },
   authorId: { type: String, required: true },
   authorName: { type: String, required: true },
@@ -1906,7 +1889,7 @@ var wallMessageSchema = new import_mongoose33.default.Schema({
 }, {
   timestamps: true
 });
-var WallMessage = import_mongoose33.default.models.WallMessage || import_mongoose33.default.model("WallMessage", wallMessageSchema);
+var WallMessage = import_mongoose32.default.models.WallMessage || import_mongoose32.default.model("WallMessage", wallMessageSchema);
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
   Article,
@@ -1937,7 +1920,6 @@ var WallMessage = import_mongoose33.default.models.WallMessage || import_mongoos
   Notification,
   PERK_LABELS,
   PERK_TEMPLATES,
-  Recruitment,
   RecruitmentApplication,
   RecruitmentForm,
   Season,

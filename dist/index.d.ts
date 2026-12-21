@@ -2291,31 +2291,6 @@ declare const Notification: mongoose.Model<any, {}, {}, {}, any, any, any> | mon
     _id: mongoose.Types.ObjectId;
 }>>;
 
-interface IRecruitment extends Document {
-    guildId: string;
-    recruitmentId: string;
-    title: string;
-    description?: string;
-    roleId: string;
-    publicChannelId: string;
-    adminChannelId: string;
-    messageId: string;
-    questions: string[];
-    applicants: string[];
-    status: 'active' | 'ended';
-}
-declare const Recruitment: mongoose.Model<IRecruitment, {}, {}, {}, mongoose.Document<unknown, {}, IRecruitment, {}, mongoose.DefaultSchemaOptions> & IRecruitment & Required<{
-    _id: mongoose.Types.ObjectId;
-}> & {
-    __v: number;
-} & {
-    id: string;
-}, any, IRecruitment & Required<{
-    _id: mongoose.Types.ObjectId;
-}> & {
-    __v: number;
-}>;
-
 declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoose.Model<{
     createdAt: NativeDate;
     guildId: string;
@@ -2585,7 +2560,17 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     title: string;
     icon: string;
     guildId: string;
+    minDaysOnServer: number;
     minMessages: number;
+    targetStaffRole: string;
+    shortDescription: string;
+    requirements: string[];
+    accentColor: string;
+    isOpen: any;
+    maxSlots: number;
+    requireAuth: any;
+    cooldownDays: number;
+    reviewerRoles: string[];
     questions: mongoose.Types.DocumentArray<{
         id: string;
         type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
@@ -2614,17 +2599,8 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         placeholder: string;
         options: string[];
     }>;
-    targetStaffRole: string;
-    shortDescription: string;
-    requirements: string[];
-    accentColor: string;
-    isOpen: any;
-    maxSlots: number;
-    requireAuth: any;
-    minLevel: number;
-    cooldownDays: number;
-    reviewerRoles: string[];
     createdBy: string;
+    archivedAt?: NativeDate;
     deadline?: NativeDate;
 }, {}, {}, {
     id: string;
@@ -2635,7 +2611,17 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     title: string;
     icon: string;
     guildId: string;
+    minDaysOnServer: number;
     minMessages: number;
+    targetStaffRole: string;
+    shortDescription: string;
+    requirements: string[];
+    accentColor: string;
+    isOpen: any;
+    maxSlots: number;
+    requireAuth: any;
+    cooldownDays: number;
+    reviewerRoles: string[];
     questions: mongoose.Types.DocumentArray<{
         id: string;
         type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
@@ -2664,17 +2650,8 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         placeholder: string;
         options: string[];
     }>;
-    targetStaffRole: string;
-    shortDescription: string;
-    requirements: string[];
-    accentColor: string;
-    isOpen: any;
-    maxSlots: number;
-    requireAuth: any;
-    minLevel: number;
-    cooldownDays: number;
-    reviewerRoles: string[];
     createdBy: string;
+    archivedAt?: NativeDate;
     deadline?: NativeDate;
 }, {
     id: string;
@@ -2685,7 +2662,17 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     title: string;
     icon: string;
     guildId: string;
+    minDaysOnServer: number;
     minMessages: number;
+    targetStaffRole: string;
+    shortDescription: string;
+    requirements: string[];
+    accentColor: string;
+    isOpen: any;
+    maxSlots: number;
+    requireAuth: any;
+    cooldownDays: number;
+    reviewerRoles: string[];
     questions: mongoose.Types.DocumentArray<{
         id: string;
         type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
@@ -2714,17 +2701,8 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         placeholder: string;
         options: string[];
     }>;
-    targetStaffRole: string;
-    shortDescription: string;
-    requirements: string[];
-    accentColor: string;
-    isOpen: any;
-    maxSlots: number;
-    requireAuth: any;
-    minLevel: number;
-    cooldownDays: number;
-    reviewerRoles: string[];
     createdBy: string;
+    archivedAt?: NativeDate;
     deadline?: NativeDate;
 } & {
     _id: mongoose.Types.ObjectId;
@@ -2739,7 +2717,17 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     title: string;
     icon: string;
     guildId: string;
+    minDaysOnServer: number;
     minMessages: number;
+    targetStaffRole: string;
+    shortDescription: string;
+    requirements: string[];
+    accentColor: string;
+    isOpen: any;
+    maxSlots: number;
+    requireAuth: any;
+    cooldownDays: number;
+    reviewerRoles: string[];
     questions: mongoose.Types.DocumentArray<{
         id: string;
         type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
@@ -2768,17 +2756,8 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         placeholder: string;
         options: string[];
     }>;
-    targetStaffRole: string;
-    shortDescription: string;
-    requirements: string[];
-    accentColor: string;
-    isOpen: any;
-    maxSlots: number;
-    requireAuth: any;
-    minLevel: number;
-    cooldownDays: number;
-    reviewerRoles: string[];
     createdBy: string;
+    archivedAt?: NativeDate;
     deadline?: NativeDate;
 }, mongoose.Document<unknown, {}, {
     createdAt: NativeDate;
@@ -2787,7 +2766,17 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     title: string;
     icon: string;
     guildId: string;
+    minDaysOnServer: number;
     minMessages: number;
+    targetStaffRole: string;
+    shortDescription: string;
+    requirements: string[];
+    accentColor: string;
+    isOpen: any;
+    maxSlots: number;
+    requireAuth: any;
+    cooldownDays: number;
+    reviewerRoles: string[];
     questions: mongoose.Types.DocumentArray<{
         id: string;
         type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
@@ -2816,17 +2805,8 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         placeholder: string;
         options: string[];
     }>;
-    targetStaffRole: string;
-    shortDescription: string;
-    requirements: string[];
-    accentColor: string;
-    isOpen: any;
-    maxSlots: number;
-    requireAuth: any;
-    minLevel: number;
-    cooldownDays: number;
-    reviewerRoles: string[];
     createdBy: string;
+    archivedAt?: NativeDate;
     deadline?: NativeDate;
 }, {
     id: string;
@@ -2837,7 +2817,17 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     title: string;
     icon: string;
     guildId: string;
+    minDaysOnServer: number;
     minMessages: number;
+    targetStaffRole: string;
+    shortDescription: string;
+    requirements: string[];
+    accentColor: string;
+    isOpen: any;
+    maxSlots: number;
+    requireAuth: any;
+    cooldownDays: number;
+    reviewerRoles: string[];
     questions: mongoose.Types.DocumentArray<{
         id: string;
         type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
@@ -2866,17 +2856,8 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         placeholder: string;
         options: string[];
     }>;
-    targetStaffRole: string;
-    shortDescription: string;
-    requirements: string[];
-    accentColor: string;
-    isOpen: any;
-    maxSlots: number;
-    requireAuth: any;
-    minLevel: number;
-    cooldownDays: number;
-    reviewerRoles: string[];
     createdBy: string;
+    archivedAt?: NativeDate;
     deadline?: NativeDate;
 } & {
     _id: mongoose.Types.ObjectId;
@@ -2891,7 +2872,17 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     title: string;
     icon: string;
     guildId: string;
+    minDaysOnServer: number;
     minMessages: number;
+    targetStaffRole: string;
+    shortDescription: string;
+    requirements: string[];
+    accentColor: string;
+    isOpen: any;
+    maxSlots: number;
+    requireAuth: any;
+    cooldownDays: number;
+    reviewerRoles: string[];
     questions: mongoose.Types.DocumentArray<{
         id: string;
         type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
@@ -2920,17 +2911,8 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         placeholder: string;
         options: string[];
     }>;
-    targetStaffRole: string;
-    shortDescription: string;
-    requirements: string[];
-    accentColor: string;
-    isOpen: any;
-    maxSlots: number;
-    requireAuth: any;
-    minLevel: number;
-    cooldownDays: number;
-    reviewerRoles: string[];
     createdBy: string;
+    archivedAt?: NativeDate;
     deadline?: NativeDate;
 }> & {
     _id: mongoose.Types.ObjectId;
@@ -2943,7 +2925,17 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     title: string;
     icon: string;
     guildId: string;
+    minDaysOnServer: number;
     minMessages: number;
+    targetStaffRole: string;
+    shortDescription: string;
+    requirements: string[];
+    accentColor: string;
+    isOpen: any;
+    maxSlots: number;
+    requireAuth: any;
+    cooldownDays: number;
+    reviewerRoles: string[];
     questions: mongoose.Types.DocumentArray<{
         id: string;
         type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
@@ -2972,17 +2964,8 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         placeholder: string;
         options: string[];
     }>;
-    targetStaffRole: string;
-    shortDescription: string;
-    requirements: string[];
-    accentColor: string;
-    isOpen: any;
-    maxSlots: number;
-    requireAuth: any;
-    minLevel: number;
-    cooldownDays: number;
-    reviewerRoles: string[];
     createdBy: string;
+    archivedAt?: NativeDate;
     deadline?: NativeDate;
 }> & {
     _id: mongoose.Types.ObjectId;
@@ -4117,4 +4100,4 @@ declare const WallMessage: mongoose.Model<any, {}, {}, {}, any, any, any> | mong
     _id: mongoose.Types.ObjectId;
 }>>;
 
-export { Article, AuditLog, AwardCategory, AwardIdea, AwardSettings, AwardSuggestion, AwardVote, BP_CATCHUP, Ban, BanAppeal, BattlePass, BssBee, BssValueItem, CustomRole, DEFAULT_FACTIONS, Deposit, FACTION_UNDERDOG_BONUS, FACTION_WEEK, type FactionKey, type FactionPerkType, type FactionType, Giveaway, GuildSettings, type IActiveExpedition, type IActiveServerEvent, type IAdoptedChild, type IAiModerationSettings, type IAwardBadge, type IBan, type IBattlePass, type ICustomRole, type IDeposit, type IDroneState, type IExchangeHolding, type IFactionConfig, type IGiveaway, type IGuildSettings, type IInventoryItem, type IItemDefinition, type IItemLimit, type IItemRecipe, type ILootReward, type IMarriage, type IModActionLog, type IMute, type IQuest, type IRecruitment, type ISeason, type ISeasonReward, type ISeasonShop, type ISeasonShopOffer, type ISubscription, type ISupplyContract, ITEMS, type IUserActivity, type IUserProfile, type IUserQuest, type IWalletTransaction, type ItemRarity, type ItemType, LOOT_TABLES, Marriage, ModActionLog, Mute, Notification, PERK_LABELS, PERK_TEMPLATES, type QuestActionType, type QuestDifficulty, type QuestPeriod, Recruitment, RecruitmentApplication, RecruitmentForm, Season, StaffBlacklist, StaffDossier, Subscription, SystemStatus, UserActivity, UserProfile, UserQuest, ViolationEvidence, WallMessage, catchUpBonus, catchUpStartsAt, getActiveSeasonCached, getSeasonFactions, getSeasonRewardSources, getTotalSeasonXP, perkLabel, pickUnderdog, weekKeyUtc };
+export { Article, AuditLog, AwardCategory, AwardIdea, AwardSettings, AwardSuggestion, AwardVote, BP_CATCHUP, Ban, BanAppeal, BattlePass, BssBee, BssValueItem, CustomRole, DEFAULT_FACTIONS, Deposit, FACTION_UNDERDOG_BONUS, FACTION_WEEK, type FactionKey, type FactionPerkType, type FactionType, Giveaway, GuildSettings, type IActiveExpedition, type IActiveServerEvent, type IAdoptedChild, type IAiModerationSettings, type IAwardBadge, type IBan, type IBattlePass, type ICustomRole, type IDeposit, type IDroneState, type IExchangeHolding, type IFactionConfig, type IGiveaway, type IGuildSettings, type IInventoryItem, type IItemDefinition, type IItemLimit, type IItemRecipe, type ILootReward, type IMarriage, type IModActionLog, type IMute, type IQuest, type ISeason, type ISeasonReward, type ISeasonShop, type ISeasonShopOffer, type ISubscription, type ISupplyContract, ITEMS, type IUserActivity, type IUserProfile, type IUserQuest, type IWalletTransaction, type ItemRarity, type ItemType, LOOT_TABLES, Marriage, ModActionLog, Mute, Notification, PERK_LABELS, PERK_TEMPLATES, type QuestActionType, type QuestDifficulty, type QuestPeriod, RecruitmentApplication, RecruitmentForm, Season, StaffBlacklist, StaffDossier, Subscription, SystemStatus, UserActivity, UserProfile, UserQuest, ViolationEvidence, WallMessage, catchUpBonus, catchUpStartsAt, getActiveSeasonCached, getSeasonFactions, getSeasonRewardSources, getTotalSeasonXP, perkLabel, pickUnderdog, weekKeyUtc };

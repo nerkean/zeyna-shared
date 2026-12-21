@@ -45,7 +45,7 @@ export default X;
 
 ## Какие модели откуда
 
-- **Общие с ботом** (держать в синхронизации с `../zeynaifinal/src/database/models/`): `Ban`, `BattlePass`, `CustomRole`, `Deposit`, `Giveaway`, `GuildSettings`, `Marriage`, `ModActionLog`, `Mute`, `Recruitment`, `Season`, `Subscription`, `UserActivity`, `UserProfile`, `UserQuest`
+- **Общие с ботом** (держать в синхронизации с `../zeynaifinal/src/database/models/`): `Ban`, `BattlePass`, `CustomRole`, `Deposit`, `Giveaway`, `GuildSettings`, `Marriage`, `ModActionLog`, `Mute`, `Season`, `Subscription`, `UserActivity`, `UserProfile`, `UserQuest`
 - **Только сайт**: `Article` (вики), `AuditLog`, `Award*` (премия Dacha Awards), `BanAppeal`, `BssBee`, `BssValueItem`, `Notification`, `RecruitmentApplication`, `RecruitmentForm`, `StaffBlacklist`, `StaffDossier`, `SystemStatus`, `ViolationEvidence`, `WallMessage`. Бот работает с некоторыми из этих коллекций (`banappeals`, `recruitmentapplications`, `notifications`, `system_status`) напрямую через драйвер, без моделей
 - **Только бот**, здесь их нет: `AdventProgress`, `CustomItem`, `ExchangeCoin`, `Lottery`, `MarketAlert`, `ServerGoal`, `VoiceSession`. Если сайту понадобится такая коллекция, сначала перенести модель сюда
 
