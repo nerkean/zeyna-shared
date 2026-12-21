@@ -1373,6 +1373,12 @@ var recruitmentApplicationSchema = new import_mongoose21.default.Schema({
   reviewComment: { type: String, default: "" },
   reviewedAt: { type: Date, default: null },
   withdrawnAt: { type: Date, default: null },
+  interviewAt: { type: Date, default: null },
+  interviewBy: {
+    id: { type: String, default: null },
+    username: { type: String, default: null }
+  },
+  interviewRemindedAt: { type: Date, default: null },
   history: [historySchema],
   notes: [noteSchema],
   createdAt: { type: Date, default: Date.now, index: true }

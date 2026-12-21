@@ -2362,6 +2362,9 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
     reviewedBy?: any;
     reviewedAt?: NativeDate;
     withdrawnAt?: NativeDate;
+    interviewAt?: NativeDate;
+    interviewBy?: any;
+    interviewRemindedAt?: NativeDate;
 }, {}, {}, {
     id: string;
 }, mongoose.Document<unknown, {}, {
@@ -2435,6 +2438,9 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
     reviewedBy?: any;
     reviewedAt?: NativeDate;
     withdrawnAt?: NativeDate;
+    interviewAt?: NativeDate;
+    interviewBy?: any;
+    interviewRemindedAt?: NativeDate;
 }, {
     id: string;
 }, mongoose.DefaultSchemaOptions> & Omit<{
@@ -2508,6 +2514,9 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
     reviewedBy?: any;
     reviewedAt?: NativeDate;
     withdrawnAt?: NativeDate;
+    interviewAt?: NativeDate;
+    interviewBy?: any;
+    interviewRemindedAt?: NativeDate;
 } & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -2585,6 +2594,9 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
     reviewedBy?: any;
     reviewedAt?: NativeDate;
     withdrawnAt?: NativeDate;
+    interviewAt?: NativeDate;
+    interviewBy?: any;
+    interviewRemindedAt?: NativeDate;
 }, mongoose.Document<unknown, {}, {
     createdAt: NativeDate;
     guildId: string;
@@ -2656,6 +2668,9 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
     reviewedBy?: any;
     reviewedAt?: NativeDate;
     withdrawnAt?: NativeDate;
+    interviewAt?: NativeDate;
+    interviewBy?: any;
+    interviewRemindedAt?: NativeDate;
 }, {
     id: string;
 }, mongoose.DefaultSchemaOptions> & Omit<{
@@ -2729,6 +2744,9 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
     reviewedBy?: any;
     reviewedAt?: NativeDate;
     withdrawnAt?: NativeDate;
+    interviewAt?: NativeDate;
+    interviewBy?: any;
+    interviewRemindedAt?: NativeDate;
 } & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -2806,6 +2824,9 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
     reviewedBy?: any;
     reviewedAt?: NativeDate;
     withdrawnAt?: NativeDate;
+    interviewAt?: NativeDate;
+    interviewBy?: any;
+    interviewRemindedAt?: NativeDate;
 }> & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -2881,6 +2902,9 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
     reviewedBy?: any;
     reviewedAt?: NativeDate;
     withdrawnAt?: NativeDate;
+    interviewAt?: NativeDate;
+    interviewBy?: any;
+    interviewRemindedAt?: NativeDate;
 }> & {
     _id: mongoose.Types.ObjectId;
 } & {
