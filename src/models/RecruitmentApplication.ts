@@ -6,6 +6,23 @@ const answerSchema = new mongoose.Schema({
     value: { type: String, required: true }
 }, { _id: false });
 
+const historySchema = new mongoose.Schema({
+    status: { type: String, required: true },
+    byId: { type: String, default: null },
+    byName: { type: String, default: '' },
+    comment: { type: String, default: '' },
+    at: { type: Date, default: Date.now }
+}, { _id: false });
+
+const noteSchema = new mongoose.Schema({
+    byId: { type: String, required: true },
+    byName: { type: String, default: '' },
+    byRole: { type: String, default: '' },
+    text: { type: String, default: '' },
+    vote: { type: String, enum: ['for', 'against', 'none'], default: 'none' },
+    at: { type: Date, default: Date.now }
+});
+
 const recruitmentApplicationSchema = new mongoose.Schema({
     guildId: { type: String, required: true, index: true },
     formId: { type: mongoose.Schema.Types.ObjectId, ref: 'RecruitmentForm', required: true, index: true },
@@ -27,7 +44,7 @@ const recruitmentApplicationSchema = new mongoose.Schema({
     answers: [answerSchema],
     status: {
         type: String,
-        enum: ['PENDING', 'INTERVIEW', 'ACCEPTED', 'REJECTED'],
+        enum: ['PENDING', 'INTERVIEW', 'ACCEPTED', 'REJECTED', 'WITHDRAWN'],
         default: 'PENDING',
         index: true
     },
@@ -38,6 +55,9 @@ const recruitmentApplicationSchema = new mongoose.Schema({
     },
     reviewComment: { type: String, default: '' },
     reviewedAt: { type: Date, default: null },
+    withdrawnAt: { type: Date, default: null },
+    history: [historySchema],
+    notes: [noteSchema],
     createdAt: { type: Date, default: Date.now, index: true }
 });
 

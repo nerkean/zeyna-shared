@@ -1242,6 +1242,21 @@ var answerSchema = new mongoose21.Schema({
   questionLabel: { type: String, required: true },
   value: { type: String, required: true }
 }, { _id: false });
+var historySchema = new mongoose21.Schema({
+  status: { type: String, required: true },
+  byId: { type: String, default: null },
+  byName: { type: String, default: "" },
+  comment: { type: String, default: "" },
+  at: { type: Date, default: Date.now }
+}, { _id: false });
+var noteSchema = new mongoose21.Schema({
+  byId: { type: String, required: true },
+  byName: { type: String, default: "" },
+  byRole: { type: String, default: "" },
+  text: { type: String, default: "" },
+  vote: { type: String, enum: ["for", "against", "none"], default: "none" },
+  at: { type: Date, default: Date.now }
+});
 var recruitmentApplicationSchema = new mongoose21.Schema({
   guildId: { type: String, required: true, index: true },
   formId: { type: mongoose21.Schema.Types.ObjectId, ref: "RecruitmentForm", required: true, index: true },
@@ -1263,7 +1278,7 @@ var recruitmentApplicationSchema = new mongoose21.Schema({
   answers: [answerSchema],
   status: {
     type: String,
-    enum: ["PENDING", "INTERVIEW", "ACCEPTED", "REJECTED"],
+    enum: ["PENDING", "INTERVIEW", "ACCEPTED", "REJECTED", "WITHDRAWN"],
     default: "PENDING",
     index: true
   },
@@ -1274,6 +1289,9 @@ var recruitmentApplicationSchema = new mongoose21.Schema({
   },
   reviewComment: { type: String, default: "" },
   reviewedAt: { type: Date, default: null },
+  withdrawnAt: { type: Date, default: null },
+  history: [historySchema],
+  notes: [noteSchema],
   createdAt: { type: Date, default: Date.now, index: true }
 });
 var RecruitmentApplication = mongoose21.models.RecruitmentApplication || mongoose21.model("RecruitmentApplication", recruitmentApplicationSchema);

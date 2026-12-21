@@ -1325,6 +1325,21 @@ var answerSchema = new import_mongoose21.default.Schema({
   questionLabel: { type: String, required: true },
   value: { type: String, required: true }
 }, { _id: false });
+var historySchema = new import_mongoose21.default.Schema({
+  status: { type: String, required: true },
+  byId: { type: String, default: null },
+  byName: { type: String, default: "" },
+  comment: { type: String, default: "" },
+  at: { type: Date, default: Date.now }
+}, { _id: false });
+var noteSchema = new import_mongoose21.default.Schema({
+  byId: { type: String, required: true },
+  byName: { type: String, default: "" },
+  byRole: { type: String, default: "" },
+  text: { type: String, default: "" },
+  vote: { type: String, enum: ["for", "against", "none"], default: "none" },
+  at: { type: Date, default: Date.now }
+});
 var recruitmentApplicationSchema = new import_mongoose21.default.Schema({
   guildId: { type: String, required: true, index: true },
   formId: { type: import_mongoose21.default.Schema.Types.ObjectId, ref: "RecruitmentForm", required: true, index: true },
@@ -1346,7 +1361,7 @@ var recruitmentApplicationSchema = new import_mongoose21.default.Schema({
   answers: [answerSchema],
   status: {
     type: String,
-    enum: ["PENDING", "INTERVIEW", "ACCEPTED", "REJECTED"],
+    enum: ["PENDING", "INTERVIEW", "ACCEPTED", "REJECTED", "WITHDRAWN"],
     default: "PENDING",
     index: true
   },
@@ -1357,6 +1372,9 @@ var recruitmentApplicationSchema = new import_mongoose21.default.Schema({
   },
   reviewComment: { type: String, default: "" },
   reviewedAt: { type: Date, default: null },
+  withdrawnAt: { type: Date, default: null },
+  history: [historySchema],
+  notes: [noteSchema],
   createdAt: { type: Date, default: Date.now, index: true }
 });
 var RecruitmentApplication = import_mongoose21.default.models.RecruitmentApplication || import_mongoose21.default.model("RecruitmentApplication", recruitmentApplicationSchema);
