@@ -989,7 +989,7 @@ var awardCategorySchema = new import_mongoose3.default.Schema({
   ideaAuthorUserId: { type: String, default: "" },
   ideaAuthorName: { type: String, default: "" },
   suggestionsOpen: { type: Boolean, default: true },
-  kind: { type: String, enum: ["person", "event", "meme", "quote"], default: "person" },
+  kind: { type: String, enum: ["person", "event", "meme", "quote", "pair"], default: "person" },
   createdAt: { type: Date, default: Date.now }
 });
 var AwardCategory = import_mongoose3.default.models.AwardCategory || import_mongoose3.default.model("AwardCategory", awardCategorySchema);

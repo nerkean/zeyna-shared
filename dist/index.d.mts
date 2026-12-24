@@ -459,7 +459,7 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
     ideaAuthorUserId: string;
     ideaAuthorName: string;
     suggestionsOpen: any;
-    kind: "person" | "event" | "meme" | "quote";
+    kind: "person" | "event" | "meme" | "quote" | "pair";
     winnerNomineeId?: string;
     year?: number;
     revealedAt?: NativeDate;
@@ -550,7 +550,7 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
     ideaAuthorUserId: string;
     ideaAuthorName: string;
     suggestionsOpen: any;
-    kind: "person" | "event" | "meme" | "quote";
+    kind: "person" | "event" | "meme" | "quote" | "pair";
     winnerNomineeId?: string;
     year?: number;
     revealedAt?: NativeDate;
@@ -641,7 +641,7 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
     ideaAuthorUserId: string;
     ideaAuthorName: string;
     suggestionsOpen: any;
-    kind: "person" | "event" | "meme" | "quote";
+    kind: "person" | "event" | "meme" | "quote" | "pair";
     winnerNomineeId?: string;
     year?: number;
     revealedAt?: NativeDate;
@@ -736,7 +736,7 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
     ideaAuthorUserId: string;
     ideaAuthorName: string;
     suggestionsOpen: any;
-    kind: "person" | "event" | "meme" | "quote";
+    kind: "person" | "event" | "meme" | "quote" | "pair";
     winnerNomineeId?: string;
     year?: number;
     revealedAt?: NativeDate;
@@ -825,7 +825,7 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
     ideaAuthorUserId: string;
     ideaAuthorName: string;
     suggestionsOpen: any;
-    kind: "person" | "event" | "meme" | "quote";
+    kind: "person" | "event" | "meme" | "quote" | "pair";
     winnerNomineeId?: string;
     year?: number;
     revealedAt?: NativeDate;
@@ -916,7 +916,7 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
     ideaAuthorUserId: string;
     ideaAuthorName: string;
     suggestionsOpen: any;
-    kind: "person" | "event" | "meme" | "quote";
+    kind: "person" | "event" | "meme" | "quote" | "pair";
     winnerNomineeId?: string;
     year?: number;
     revealedAt?: NativeDate;
@@ -1011,7 +1011,7 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
     ideaAuthorUserId: string;
     ideaAuthorName: string;
     suggestionsOpen: any;
-    kind: "person" | "event" | "meme" | "quote";
+    kind: "person" | "event" | "meme" | "quote" | "pair";
     winnerNomineeId?: string;
     year?: number;
     revealedAt?: NativeDate;
@@ -1104,7 +1104,7 @@ declare const AwardCategory: mongoose.Model<any, {}, {}, {}, any, any, any> | mo
     ideaAuthorUserId: string;
     ideaAuthorName: string;
     suggestionsOpen: any;
-    kind: "person" | "event" | "meme" | "quote";
+    kind: "person" | "event" | "meme" | "quote" | "pair";
     winnerNomineeId?: string;
     year?: number;
     revealedAt?: NativeDate;

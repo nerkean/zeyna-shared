@@ -906,7 +906,7 @@ var awardCategorySchema = new mongoose3.Schema({
   ideaAuthorUserId: { type: String, default: "" },
   ideaAuthorName: { type: String, default: "" },
   suggestionsOpen: { type: Boolean, default: true },
-  kind: { type: String, enum: ["person", "event", "meme", "quote"], default: "person" },
+  kind: { type: String, enum: ["person", "event", "meme", "quote", "pair"], default: "person" },
   createdAt: { type: Date, default: Date.now }
 });
 var AwardCategory = mongoose3.models.AwardCategory || mongoose3.model("AwardCategory", awardCategorySchema);
