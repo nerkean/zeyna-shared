@@ -2947,7 +2947,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     reviewerRoles: string[];
     questions: mongoose.Types.DocumentArray<{
         id: string;
-        type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
+        type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
         required: any;
         minLength: number;
         maxLength: number;
@@ -2956,7 +2956,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         options: string[];
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
-        type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
+        type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
         required: any;
         minLength: number;
         maxLength: number;
@@ -2965,7 +2965,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         options: string[];
     }, {}, {}> & {
         id: string;
-        type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
+        type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
         required: any;
         minLength: number;
         maxLength: number;
@@ -3012,7 +3012,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     reviewerRoles: string[];
     questions: mongoose.Types.DocumentArray<{
         id: string;
-        type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
+        type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
         required: any;
         minLength: number;
         maxLength: number;
@@ -3021,7 +3021,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         options: string[];
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
-        type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
+        type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
         required: any;
         minLength: number;
         maxLength: number;
@@ -3030,7 +3030,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         options: string[];
     }, {}, {}> & {
         id: string;
-        type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
+        type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
         required: any;
         minLength: number;
         maxLength: number;
@@ -3077,7 +3077,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     reviewerRoles: string[];
     questions: mongoose.Types.DocumentArray<{
         id: string;
-        type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
+        type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
         required: any;
         minLength: number;
         maxLength: number;
@@ -3086,7 +3086,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         options: string[];
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
-        type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
+        type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
         required: any;
         minLength: number;
         maxLength: number;
@@ -3095,7 +3095,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         options: string[];
     }, {}, {}> & {
         id: string;
-        type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
+        type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
         required: any;
         minLength: number;
         maxLength: number;
@@ -3146,7 +3146,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     reviewerRoles: string[];
     questions: mongoose.Types.DocumentArray<{
         id: string;
-        type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
+        type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
         required: any;
         minLength: number;
         maxLength: number;
@@ -3155,7 +3155,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         options: string[];
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
-        type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
+        type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
         required: any;
         minLength: number;
         maxLength: number;
@@ -3164,7 +3164,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         options: string[];
     }, {}, {}> & {
         id: string;
-        type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
+        type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
         required: any;
         minLength: number;
         maxLength: number;
@@ -3209,7 +3209,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     reviewerRoles: string[];
     questions: mongoose.Types.DocumentArray<{
         id: string;
-        type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
+        type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
         required: any;
         minLength: number;
         maxLength: number;
@@ -3218,7 +3218,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         options: string[];
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
-        type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
+        type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
         required: any;
         minLength: number;
         maxLength: number;
@@ -3227,7 +3227,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         options: string[];
     }, {}, {}> & {
         id: string;
-        type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
+        type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
         required: any;
         minLength: number;
         maxLength: number;
@@ -3274,7 +3274,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     reviewerRoles: string[];
     questions: mongoose.Types.DocumentArray<{
         id: string;
-        type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
+        type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
         required: any;
         minLength: number;
         maxLength: number;
@@ -3283,7 +3283,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         options: string[];
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
-        type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
+        type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
         required: any;
         minLength: number;
         maxLength: number;
@@ -3292,7 +3292,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         options: string[];
     }, {}, {}> & {
         id: string;
-        type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
+        type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
         required: any;
         minLength: number;
         maxLength: number;
@@ -3343,7 +3343,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     reviewerRoles: string[];
     questions: mongoose.Types.DocumentArray<{
         id: string;
-        type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
+        type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
         required: any;
         minLength: number;
         maxLength: number;
@@ -3352,7 +3352,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         options: string[];
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
-        type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
+        type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
         required: any;
         minLength: number;
         maxLength: number;
@@ -3361,7 +3361,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         options: string[];
     }, {}, {}> & {
         id: string;
-        type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
+        type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
         required: any;
         minLength: number;
         maxLength: number;
@@ -3410,7 +3410,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     reviewerRoles: string[];
     questions: mongoose.Types.DocumentArray<{
         id: string;
-        type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
+        type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
         required: any;
         minLength: number;
         maxLength: number;
@@ -3419,7 +3419,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         options: string[];
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
-        type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
+        type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
         required: any;
         minLength: number;
         maxLength: number;
@@ -3428,7 +3428,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         options: string[];
     }, {}, {}> & {
         id: string;
-        type: "number" | "select" | "short_text" | "paragraph" | "checkbox";
+        type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
         required: any;
         minLength: number;
         maxLength: number;

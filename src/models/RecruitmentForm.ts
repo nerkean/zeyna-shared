@@ -6,7 +6,7 @@ const questionSchema = new mongoose.Schema({
     placeholder: { type: String, default: '' },
     type: { 
         type: String, 
-        enum: ['short_text', 'paragraph', 'number', 'select', 'checkbox'], 
+        enum: ['short_text', 'paragraph', 'number', 'select', 'checkbox', 'images'], 
         default: 'paragraph' 
     },
     options: [{ type: String }],
