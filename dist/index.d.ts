@@ -2963,6 +2963,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     }>;
     responseDays: number;
     hasInterview: any;
+    showStrip: any;
     accentColor: string;
     isOpen: any;
     maxSlots: number;
@@ -3031,6 +3032,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     }>;
     responseDays: number;
     hasInterview: any;
+    showStrip: any;
     accentColor: string;
     isOpen: any;
     maxSlots: number;
@@ -3099,6 +3101,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     }>;
     responseDays: number;
     hasInterview: any;
+    showStrip: any;
     accentColor: string;
     isOpen: any;
     maxSlots: number;
@@ -3171,6 +3174,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     }>;
     responseDays: number;
     hasInterview: any;
+    showStrip: any;
     accentColor: string;
     isOpen: any;
     maxSlots: number;
@@ -3237,6 +3241,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     }>;
     responseDays: number;
     hasInterview: any;
+    showStrip: any;
     accentColor: string;
     isOpen: any;
     maxSlots: number;
@@ -3305,6 +3310,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     }>;
     responseDays: number;
     hasInterview: any;
+    showStrip: any;
     accentColor: string;
     isOpen: any;
     maxSlots: number;
@@ -3377,6 +3383,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     }>;
     responseDays: number;
     hasInterview: any;
+    showStrip: any;
     accentColor: string;
     isOpen: any;
     maxSlots: number;
@@ -3447,6 +3454,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
     }>;
     responseDays: number;
     hasInterview: any;
+    showStrip: any;
     accentColor: string;
     isOpen: any;
     maxSlots: number;

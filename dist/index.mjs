@@ -1332,6 +1332,7 @@ var recruitmentFormSchema = new mongoose22.Schema({
   faq: [new mongoose22.Schema({ q: { type: String, required: true }, a: { type: String, required: true } }, { _id: false })],
   responseDays: { type: Number, default: 0 },
   hasInterview: { type: Boolean, default: true },
+  showStrip: { type: Boolean, default: true },
   icon: { type: String, default: "fa-user-shield" },
   accentColor: { type: String, default: "#d946ef" },
   isOpen: { type: Boolean, default: true },
