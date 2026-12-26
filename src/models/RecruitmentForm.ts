@@ -11,6 +11,7 @@ const questionSchema = new mongoose.Schema({
     },
     options: [{ type: String }],
     required: { type: Boolean, default: true },
+    allowImages: { type: Boolean, default: false },
     minLength: { type: Number, default: 0 },
     maxLength: { type: Number, default: 1000 }
 }, { _id: false });

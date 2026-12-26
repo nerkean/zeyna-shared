@@ -1240,7 +1240,8 @@ import mongoose21 from "mongoose";
 var answerSchema = new mongoose21.Schema({
   questionId: { type: String, required: true },
   questionLabel: { type: String, required: true },
-  value: { type: String, required: true }
+  value: { type: String, required: true },
+  images: { type: [String], default: void 0 }
 }, { _id: false });
 var historySchema = new mongoose21.Schema({
   status: { type: String, required: true },
@@ -1315,6 +1316,7 @@ var questionSchema = new mongoose22.Schema({
   },
   options: [{ type: String }],
   required: { type: Boolean, default: true },
+  allowImages: { type: Boolean, default: false },
   minLength: { type: Number, default: 0 },
   maxLength: { type: Number, default: 1e3 }
 }, { _id: false });

@@ -3,7 +3,8 @@ import mongoose from 'mongoose';
 const answerSchema = new mongoose.Schema({
     questionId: { type: String, required: true },
     questionLabel: { type: String, required: true },
-    value: { type: String, required: true }
+    value: { type: String, required: true },
+    images: { type: [String], default: undefined }
 }, { _id: false });
 
 const historySchema = new mongoose.Schema({

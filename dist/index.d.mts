@@ -2305,14 +2305,17 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
         value: string;
         questionId: string;
         questionLabel: string;
+        images?: string[];
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         value: string;
         questionId: string;
         questionLabel: string;
+        images?: string[];
     }, {}, {}> & {
         value: string;
         questionId: string;
         questionLabel: string;
+        images?: string[];
     }>;
     reviewComment: string;
     history: mongoose.Types.DocumentArray<{
@@ -2381,14 +2384,17 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
         value: string;
         questionId: string;
         questionLabel: string;
+        images?: string[];
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         value: string;
         questionId: string;
         questionLabel: string;
+        images?: string[];
     }, {}, {}> & {
         value: string;
         questionId: string;
         questionLabel: string;
+        images?: string[];
     }>;
     reviewComment: string;
     history: mongoose.Types.DocumentArray<{
@@ -2457,14 +2463,17 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
         value: string;
         questionId: string;
         questionLabel: string;
+        images?: string[];
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         value: string;
         questionId: string;
         questionLabel: string;
+        images?: string[];
     }, {}, {}> & {
         value: string;
         questionId: string;
         questionLabel: string;
+        images?: string[];
     }>;
     reviewComment: string;
     history: mongoose.Types.DocumentArray<{
@@ -2537,14 +2546,17 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
         value: string;
         questionId: string;
         questionLabel: string;
+        images?: string[];
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         value: string;
         questionId: string;
         questionLabel: string;
+        images?: string[];
     }, {}, {}> & {
         value: string;
         questionId: string;
         questionLabel: string;
+        images?: string[];
     }>;
     reviewComment: string;
     history: mongoose.Types.DocumentArray<{
@@ -2611,14 +2623,17 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
         value: string;
         questionId: string;
         questionLabel: string;
+        images?: string[];
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         value: string;
         questionId: string;
         questionLabel: string;
+        images?: string[];
     }, {}, {}> & {
         value: string;
         questionId: string;
         questionLabel: string;
+        images?: string[];
     }>;
     reviewComment: string;
     history: mongoose.Types.DocumentArray<{
@@ -2687,14 +2702,17 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
         value: string;
         questionId: string;
         questionLabel: string;
+        images?: string[];
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         value: string;
         questionId: string;
         questionLabel: string;
+        images?: string[];
     }, {}, {}> & {
         value: string;
         questionId: string;
         questionLabel: string;
+        images?: string[];
     }>;
     reviewComment: string;
     history: mongoose.Types.DocumentArray<{
@@ -2767,14 +2785,17 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
         value: string;
         questionId: string;
         questionLabel: string;
+        images?: string[];
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         value: string;
         questionId: string;
         questionLabel: string;
+        images?: string[];
     }, {}, {}> & {
         value: string;
         questionId: string;
         questionLabel: string;
+        images?: string[];
     }>;
     reviewComment: string;
     history: mongoose.Types.DocumentArray<{
@@ -2845,14 +2866,17 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
         value: string;
         questionId: string;
         questionLabel: string;
+        images?: string[];
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         value: string;
         questionId: string;
         questionLabel: string;
+        images?: string[];
     }, {}, {}> & {
         value: string;
         questionId: string;
         questionLabel: string;
+        images?: string[];
     }>;
     reviewComment: string;
     history: mongoose.Types.DocumentArray<{
@@ -2954,6 +2978,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         label: string;
         placeholder: string;
         options: string[];
+        allowImages: any;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
         type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
@@ -2963,6 +2988,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         label: string;
         placeholder: string;
         options: string[];
+        allowImages: any;
     }, {}, {}> & {
         id: string;
         type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
@@ -2972,6 +2998,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         label: string;
         placeholder: string;
         options: string[];
+        allowImages: any;
     }>;
     createdBy: string;
     archivedAt?: NativeDate;
@@ -3019,6 +3046,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         label: string;
         placeholder: string;
         options: string[];
+        allowImages: any;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
         type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
@@ -3028,6 +3056,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         label: string;
         placeholder: string;
         options: string[];
+        allowImages: any;
     }, {}, {}> & {
         id: string;
         type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
@@ -3037,6 +3066,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         label: string;
         placeholder: string;
         options: string[];
+        allowImages: any;
     }>;
     createdBy: string;
     archivedAt?: NativeDate;
@@ -3084,6 +3114,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         label: string;
         placeholder: string;
         options: string[];
+        allowImages: any;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
         type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
@@ -3093,6 +3124,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         label: string;
         placeholder: string;
         options: string[];
+        allowImages: any;
     }, {}, {}> & {
         id: string;
         type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
@@ -3102,6 +3134,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         label: string;
         placeholder: string;
         options: string[];
+        allowImages: any;
     }>;
     createdBy: string;
     archivedAt?: NativeDate;
@@ -3153,6 +3186,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         label: string;
         placeholder: string;
         options: string[];
+        allowImages: any;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
         type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
@@ -3162,6 +3196,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         label: string;
         placeholder: string;
         options: string[];
+        allowImages: any;
     }, {}, {}> & {
         id: string;
         type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
@@ -3171,6 +3206,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         label: string;
         placeholder: string;
         options: string[];
+        allowImages: any;
     }>;
     createdBy: string;
     archivedAt?: NativeDate;
@@ -3216,6 +3252,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         label: string;
         placeholder: string;
         options: string[];
+        allowImages: any;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
         type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
@@ -3225,6 +3262,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         label: string;
         placeholder: string;
         options: string[];
+        allowImages: any;
     }, {}, {}> & {
         id: string;
         type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
@@ -3234,6 +3272,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         label: string;
         placeholder: string;
         options: string[];
+        allowImages: any;
     }>;
     createdBy: string;
     archivedAt?: NativeDate;
@@ -3281,6 +3320,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         label: string;
         placeholder: string;
         options: string[];
+        allowImages: any;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
         type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
@@ -3290,6 +3330,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         label: string;
         placeholder: string;
         options: string[];
+        allowImages: any;
     }, {}, {}> & {
         id: string;
         type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
@@ -3299,6 +3340,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         label: string;
         placeholder: string;
         options: string[];
+        allowImages: any;
     }>;
     createdBy: string;
     archivedAt?: NativeDate;
@@ -3350,6 +3392,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         label: string;
         placeholder: string;
         options: string[];
+        allowImages: any;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
         type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
@@ -3359,6 +3402,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         label: string;
         placeholder: string;
         options: string[];
+        allowImages: any;
     }, {}, {}> & {
         id: string;
         type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
@@ -3368,6 +3412,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         label: string;
         placeholder: string;
         options: string[];
+        allowImages: any;
     }>;
     createdBy: string;
     archivedAt?: NativeDate;
@@ -3417,6 +3462,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         label: string;
         placeholder: string;
         options: string[];
+        allowImages: any;
     }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
         id: string;
         type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
@@ -3426,6 +3472,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         label: string;
         placeholder: string;
         options: string[];
+        allowImages: any;
     }, {}, {}> & {
         id: string;
         type: "number" | "images" | "select" | "short_text" | "paragraph" | "checkbox";
@@ -3435,6 +3482,7 @@ declare const RecruitmentForm: mongoose.Model<any, {}, {}, {}, any, any, any> | 
         label: string;
         placeholder: string;
         options: string[];
+        allowImages: any;
     }>;
     createdBy: string;
     archivedAt?: NativeDate;

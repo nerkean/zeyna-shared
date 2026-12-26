@@ -1323,7 +1323,8 @@ var import_mongoose21 = __toESM(require("mongoose"));
 var answerSchema = new import_mongoose21.default.Schema({
   questionId: { type: String, required: true },
   questionLabel: { type: String, required: true },
-  value: { type: String, required: true }
+  value: { type: String, required: true },
+  images: { type: [String], default: void 0 }
 }, { _id: false });
 var historySchema = new import_mongoose21.default.Schema({
   status: { type: String, required: true },
@@ -1398,6 +1399,7 @@ var questionSchema = new import_mongoose22.default.Schema({
   },
   options: [{ type: String }],
   required: { type: Boolean, default: true },
+  allowImages: { type: Boolean, default: false },
   minLength: { type: Number, default: 0 },
   maxLength: { type: Number, default: 1e3 }
 }, { _id: false });
