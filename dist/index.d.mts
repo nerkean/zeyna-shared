@@ -4242,6 +4242,9 @@ interface IUserProfile extends Document {
     guildId: string;
     username: string;
     avatar?: string | null;
+    avatarMain?: string | null;
+    avatarGuild?: string | null;
+    avatarMode?: 'main' | 'guild';
     staffRole?: string | null;
     joinedAt: Date;
     mutesIssued: number;

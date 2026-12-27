@@ -56,6 +56,9 @@ export interface IUserProfile extends Document {
     guildId: string;
     username: string;
     avatar?: string | null;
+    avatarMain?: string | null;
+    avatarGuild?: string | null;
+    avatarMode?: 'main' | 'guild';
     staffRole?: string | null;
     joinedAt: Date;
     mutesIssued: number;
@@ -177,6 +180,9 @@ const userProfileSchema = new Schema<IUserProfile>({
     guildId: { type: String, required: true },
     username: { type: String, default: 'Игрок' },
     avatar: { type: String, default: null },
+    avatarMain: { type: String, default: null },
+    avatarGuild: { type: String, default: null },
+    avatarMode: { type: String, enum: ['main', 'guild'], default: 'main' },
     staffRole: { type: String, default: 'Игрок' },
     joinedAt: { type: Date, default: Date.now },  
     mutesIssued: { type: Number, default: 0 },
