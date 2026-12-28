@@ -21,6 +21,7 @@ export interface IAiModerationSettings {
     helpEnabled: boolean;
     autoRules: string[];
     graveOnlyRules: string[];
+    noCheatTalkIds: string[];
     notes: string[];
     allowedGuildIds: string[];
 }
@@ -86,6 +87,7 @@ const GuildSettingsSchema = new Schema<IGuildSettings>({
         helpEnabled: { type: Boolean, default: true },
         autoRules: { type: [String], default: [] },
         graveOnlyRules: { type: [String], default: [] },
+        noCheatTalkIds: { type: [String], default: ['1170384824121426001'] },
         notes: { type: [String], default: [] },
         allowedGuildIds: { type: [String], default: [] }
     }

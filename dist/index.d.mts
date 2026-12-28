@@ -2108,6 +2108,7 @@ interface IAiModerationSettings {
     helpEnabled: boolean;
     autoRules: string[];
     graveOnlyRules: string[];
+    noCheatTalkIds: string[];
     notes: string[];
     allowedGuildIds: string[];
 }
