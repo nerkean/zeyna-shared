@@ -2102,6 +2102,13 @@ interface IAiModerationSettings {
     autoMuteDurationMinutes: number;
     ignoredChannelIds: string[];
     ignoredRoleIds: string[];
+    reportChannelId?: string | null;
+    coverage: 'suspicious' | 'all';
+    linksEnabled: boolean;
+    helpEnabled: boolean;
+    autoRules: string[];
+    notes: string[];
+    allowedGuildIds: string[];
 }
 interface IGuildSettings extends Document {
     guildId: string;
@@ -2296,6 +2303,28 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
     guildId: string;
     username: string;
     status: "PENDING" | "REJECTED" | "INTERVIEW" | "ACCEPTED" | "WITHDRAWN";
+    notes: mongoose.Types.DocumentArray<{
+        at: NativeDate;
+        text: string;
+        byId: string;
+        byName: string;
+        byRole: string;
+        vote: "for" | "against" | "none";
+    }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        at: NativeDate;
+        text: string;
+        byId: string;
+        byName: string;
+        byRole: string;
+        vote: "for" | "against" | "none";
+    }, {}, {}> & {
+        at: NativeDate;
+        text: string;
+        byId: string;
+        byName: string;
+        byRole: string;
+        vote: "for" | "against" | "none";
+    }>;
     formId: any;
     formTitle: string;
     targetStaffRole: string;
@@ -2336,28 +2365,6 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
         status: string;
         byName: string;
         byId?: string;
-    }>;
-    notes: mongoose.Types.DocumentArray<{
-        at: NativeDate;
-        text: string;
-        byId: string;
-        byName: string;
-        byRole: string;
-        vote: "for" | "against" | "none";
-    }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
-        at: NativeDate;
-        text: string;
-        byId: string;
-        byName: string;
-        byRole: string;
-        vote: "for" | "against" | "none";
-    }, {}, {}> & {
-        at: NativeDate;
-        text: string;
-        byId: string;
-        byName: string;
-        byRole: string;
-        vote: "for" | "against" | "none";
     }>;
     userId?: string;
     avatar?: string;
@@ -2375,6 +2382,28 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
     guildId: string;
     username: string;
     status: "PENDING" | "REJECTED" | "INTERVIEW" | "ACCEPTED" | "WITHDRAWN";
+    notes: mongoose.Types.DocumentArray<{
+        at: NativeDate;
+        text: string;
+        byId: string;
+        byName: string;
+        byRole: string;
+        vote: "for" | "against" | "none";
+    }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        at: NativeDate;
+        text: string;
+        byId: string;
+        byName: string;
+        byRole: string;
+        vote: "for" | "against" | "none";
+    }, {}, {}> & {
+        at: NativeDate;
+        text: string;
+        byId: string;
+        byName: string;
+        byRole: string;
+        vote: "for" | "against" | "none";
+    }>;
     formId: any;
     formTitle: string;
     targetStaffRole: string;
@@ -2415,28 +2444,6 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
         status: string;
         byName: string;
         byId?: string;
-    }>;
-    notes: mongoose.Types.DocumentArray<{
-        at: NativeDate;
-        text: string;
-        byId: string;
-        byName: string;
-        byRole: string;
-        vote: "for" | "against" | "none";
-    }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
-        at: NativeDate;
-        text: string;
-        byId: string;
-        byName: string;
-        byRole: string;
-        vote: "for" | "against" | "none";
-    }, {}, {}> & {
-        at: NativeDate;
-        text: string;
-        byId: string;
-        byName: string;
-        byRole: string;
-        vote: "for" | "against" | "none";
     }>;
     userId?: string;
     avatar?: string;
@@ -2454,6 +2461,28 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
     guildId: string;
     username: string;
     status: "PENDING" | "REJECTED" | "INTERVIEW" | "ACCEPTED" | "WITHDRAWN";
+    notes: mongoose.Types.DocumentArray<{
+        at: NativeDate;
+        text: string;
+        byId: string;
+        byName: string;
+        byRole: string;
+        vote: "for" | "against" | "none";
+    }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        at: NativeDate;
+        text: string;
+        byId: string;
+        byName: string;
+        byRole: string;
+        vote: "for" | "against" | "none";
+    }, {}, {}> & {
+        at: NativeDate;
+        text: string;
+        byId: string;
+        byName: string;
+        byRole: string;
+        vote: "for" | "against" | "none";
+    }>;
     formId: any;
     formTitle: string;
     targetStaffRole: string;
@@ -2494,28 +2523,6 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
         status: string;
         byName: string;
         byId?: string;
-    }>;
-    notes: mongoose.Types.DocumentArray<{
-        at: NativeDate;
-        text: string;
-        byId: string;
-        byName: string;
-        byRole: string;
-        vote: "for" | "against" | "none";
-    }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
-        at: NativeDate;
-        text: string;
-        byId: string;
-        byName: string;
-        byRole: string;
-        vote: "for" | "against" | "none";
-    }, {}, {}> & {
-        at: NativeDate;
-        text: string;
-        byId: string;
-        byName: string;
-        byRole: string;
-        vote: "for" | "against" | "none";
     }>;
     userId?: string;
     avatar?: string;
@@ -2537,6 +2544,28 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
     guildId: string;
     username: string;
     status: "PENDING" | "REJECTED" | "INTERVIEW" | "ACCEPTED" | "WITHDRAWN";
+    notes: mongoose.Types.DocumentArray<{
+        at: NativeDate;
+        text: string;
+        byId: string;
+        byName: string;
+        byRole: string;
+        vote: "for" | "against" | "none";
+    }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        at: NativeDate;
+        text: string;
+        byId: string;
+        byName: string;
+        byRole: string;
+        vote: "for" | "against" | "none";
+    }, {}, {}> & {
+        at: NativeDate;
+        text: string;
+        byId: string;
+        byName: string;
+        byRole: string;
+        vote: "for" | "against" | "none";
+    }>;
     formId: any;
     formTitle: string;
     targetStaffRole: string;
@@ -2577,28 +2606,6 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
         status: string;
         byName: string;
         byId?: string;
-    }>;
-    notes: mongoose.Types.DocumentArray<{
-        at: NativeDate;
-        text: string;
-        byId: string;
-        byName: string;
-        byRole: string;
-        vote: "for" | "against" | "none";
-    }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
-        at: NativeDate;
-        text: string;
-        byId: string;
-        byName: string;
-        byRole: string;
-        vote: "for" | "against" | "none";
-    }, {}, {}> & {
-        at: NativeDate;
-        text: string;
-        byId: string;
-        byName: string;
-        byRole: string;
-        vote: "for" | "against" | "none";
     }>;
     userId?: string;
     avatar?: string;
@@ -2614,6 +2621,28 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
     guildId: string;
     username: string;
     status: "PENDING" | "REJECTED" | "INTERVIEW" | "ACCEPTED" | "WITHDRAWN";
+    notes: mongoose.Types.DocumentArray<{
+        at: NativeDate;
+        text: string;
+        byId: string;
+        byName: string;
+        byRole: string;
+        vote: "for" | "against" | "none";
+    }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        at: NativeDate;
+        text: string;
+        byId: string;
+        byName: string;
+        byRole: string;
+        vote: "for" | "against" | "none";
+    }, {}, {}> & {
+        at: NativeDate;
+        text: string;
+        byId: string;
+        byName: string;
+        byRole: string;
+        vote: "for" | "against" | "none";
+    }>;
     formId: any;
     formTitle: string;
     targetStaffRole: string;
@@ -2654,28 +2683,6 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
         status: string;
         byName: string;
         byId?: string;
-    }>;
-    notes: mongoose.Types.DocumentArray<{
-        at: NativeDate;
-        text: string;
-        byId: string;
-        byName: string;
-        byRole: string;
-        vote: "for" | "against" | "none";
-    }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
-        at: NativeDate;
-        text: string;
-        byId: string;
-        byName: string;
-        byRole: string;
-        vote: "for" | "against" | "none";
-    }, {}, {}> & {
-        at: NativeDate;
-        text: string;
-        byId: string;
-        byName: string;
-        byRole: string;
-        vote: "for" | "against" | "none";
     }>;
     userId?: string;
     avatar?: string;
@@ -2693,6 +2700,28 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
     guildId: string;
     username: string;
     status: "PENDING" | "REJECTED" | "INTERVIEW" | "ACCEPTED" | "WITHDRAWN";
+    notes: mongoose.Types.DocumentArray<{
+        at: NativeDate;
+        text: string;
+        byId: string;
+        byName: string;
+        byRole: string;
+        vote: "for" | "against" | "none";
+    }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        at: NativeDate;
+        text: string;
+        byId: string;
+        byName: string;
+        byRole: string;
+        vote: "for" | "against" | "none";
+    }, {}, {}> & {
+        at: NativeDate;
+        text: string;
+        byId: string;
+        byName: string;
+        byRole: string;
+        vote: "for" | "against" | "none";
+    }>;
     formId: any;
     formTitle: string;
     targetStaffRole: string;
@@ -2733,28 +2762,6 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
         status: string;
         byName: string;
         byId?: string;
-    }>;
-    notes: mongoose.Types.DocumentArray<{
-        at: NativeDate;
-        text: string;
-        byId: string;
-        byName: string;
-        byRole: string;
-        vote: "for" | "against" | "none";
-    }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
-        at: NativeDate;
-        text: string;
-        byId: string;
-        byName: string;
-        byRole: string;
-        vote: "for" | "against" | "none";
-    }, {}, {}> & {
-        at: NativeDate;
-        text: string;
-        byId: string;
-        byName: string;
-        byRole: string;
-        vote: "for" | "against" | "none";
     }>;
     userId?: string;
     avatar?: string;
@@ -2776,6 +2783,28 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
     guildId: string;
     username: string;
     status: "PENDING" | "REJECTED" | "INTERVIEW" | "ACCEPTED" | "WITHDRAWN";
+    notes: mongoose.Types.DocumentArray<{
+        at: NativeDate;
+        text: string;
+        byId: string;
+        byName: string;
+        byRole: string;
+        vote: "for" | "against" | "none";
+    }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        at: NativeDate;
+        text: string;
+        byId: string;
+        byName: string;
+        byRole: string;
+        vote: "for" | "against" | "none";
+    }, {}, {}> & {
+        at: NativeDate;
+        text: string;
+        byId: string;
+        byName: string;
+        byRole: string;
+        vote: "for" | "against" | "none";
+    }>;
     formId: any;
     formTitle: string;
     targetStaffRole: string;
@@ -2816,28 +2845,6 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
         status: string;
         byName: string;
         byId?: string;
-    }>;
-    notes: mongoose.Types.DocumentArray<{
-        at: NativeDate;
-        text: string;
-        byId: string;
-        byName: string;
-        byRole: string;
-        vote: "for" | "against" | "none";
-    }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
-        at: NativeDate;
-        text: string;
-        byId: string;
-        byName: string;
-        byRole: string;
-        vote: "for" | "against" | "none";
-    }, {}, {}> & {
-        at: NativeDate;
-        text: string;
-        byId: string;
-        byName: string;
-        byRole: string;
-        vote: "for" | "against" | "none";
     }>;
     userId?: string;
     avatar?: string;
@@ -2857,6 +2864,28 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
     guildId: string;
     username: string;
     status: "PENDING" | "REJECTED" | "INTERVIEW" | "ACCEPTED" | "WITHDRAWN";
+    notes: mongoose.Types.DocumentArray<{
+        at: NativeDate;
+        text: string;
+        byId: string;
+        byName: string;
+        byRole: string;
+        vote: "for" | "against" | "none";
+    }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
+        at: NativeDate;
+        text: string;
+        byId: string;
+        byName: string;
+        byRole: string;
+        vote: "for" | "against" | "none";
+    }, {}, {}> & {
+        at: NativeDate;
+        text: string;
+        byId: string;
+        byName: string;
+        byRole: string;
+        vote: "for" | "against" | "none";
+    }>;
     formId: any;
     formTitle: string;
     targetStaffRole: string;
@@ -2897,28 +2926,6 @@ declare const RecruitmentApplication: mongoose.Model<any, {}, {}, {}, any, any, 
         status: string;
         byName: string;
         byId?: string;
-    }>;
-    notes: mongoose.Types.DocumentArray<{
-        at: NativeDate;
-        text: string;
-        byId: string;
-        byName: string;
-        byRole: string;
-        vote: "for" | "against" | "none";
-    }, mongoose.Types.Subdocument<mongoose.mongo.ObjectId, unknown, {
-        at: NativeDate;
-        text: string;
-        byId: string;
-        byName: string;
-        byRole: string;
-        vote: "for" | "against" | "none";
-    }, {}, {}> & {
-        at: NativeDate;
-        text: string;
-        byId: string;
-        byName: string;
-        byRole: string;
-        vote: "for" | "against" | "none";
     }>;
     userId?: string;
     avatar?: string;

@@ -1244,13 +1244,20 @@ var GuildSettingsSchema = new import_mongoose16.Schema({
   },
   aiModeration: {
     enabled: { type: Boolean, default: false },
-    mode: { type: String, enum: ["assist", "hybrid", "strict"], default: "hybrid" },
+    mode: { type: String, enum: ["assist", "hybrid", "strict"], default: "assist" },
     sensitivity: { type: String, enum: ["low", "balanced", "high"], default: "balanced" },
     antiRaidEnabled: { type: Boolean, default: true },
     flagReportEnabled: { type: Boolean, default: true },
     autoMuteDurationMinutes: { type: Number, default: 60 },
     ignoredChannelIds: { type: [String], default: [] },
-    ignoredRoleIds: { type: [String], default: [] }
+    ignoredRoleIds: { type: [String], default: [] },
+    reportChannelId: { type: String, default: null },
+    coverage: { type: String, enum: ["suspicious", "all"], default: "suspicious" },
+    linksEnabled: { type: Boolean, default: true },
+    helpEnabled: { type: Boolean, default: true },
+    autoRules: { type: [String], default: [] },
+    notes: { type: [String], default: [] },
+    allowedGuildIds: { type: [String], default: [] }
   }
 });
 var GuildSettings = import_mongoose16.default.models.GuildSettings || import_mongoose16.default.model("GuildSettings", GuildSettingsSchema);
