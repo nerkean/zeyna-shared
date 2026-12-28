@@ -1256,6 +1256,7 @@ var GuildSettingsSchema = new import_mongoose16.Schema({
     linksEnabled: { type: Boolean, default: true },
     helpEnabled: { type: Boolean, default: true },
     autoRules: { type: [String], default: [] },
+    graveOnlyRules: { type: [String], default: [] },
     notes: { type: [String], default: [] },
     allowedGuildIds: { type: [String], default: [] }
   }

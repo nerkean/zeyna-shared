@@ -2107,6 +2107,7 @@ interface IAiModerationSettings {
     linksEnabled: boolean;
     helpEnabled: boolean;
     autoRules: string[];
+    graveOnlyRules: string[];
     notes: string[];
     allowedGuildIds: string[];
 }

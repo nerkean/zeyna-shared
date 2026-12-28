@@ -20,6 +20,7 @@ export interface IAiModerationSettings {
     linksEnabled: boolean;
     helpEnabled: boolean;
     autoRules: string[];
+    graveOnlyRules: string[];
     notes: string[];
     allowedGuildIds: string[];
 }
@@ -84,6 +85,7 @@ const GuildSettingsSchema = new Schema<IGuildSettings>({
         linksEnabled: { type: Boolean, default: true },
         helpEnabled: { type: Boolean, default: true },
         autoRules: { type: [String], default: [] },
+        graveOnlyRules: { type: [String], default: [] },
         notes: { type: [String], default: [] },
         allowedGuildIds: { type: [String], default: [] }
     }
