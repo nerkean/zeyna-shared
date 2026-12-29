@@ -1254,7 +1254,6 @@ var GuildSettingsSchema = new import_mongoose16.Schema({
     reportChannelId: { type: String, default: null },
     coverage: { type: String, enum: ["suspicious", "all"], default: "suspicious" },
     linksEnabled: { type: Boolean, default: true },
-    helpEnabled: { type: Boolean, default: true },
     autoRules: { type: [String], default: [] },
     graveOnlyRules: { type: [String], default: [] },
     noCheatTalkIds: { type: [String], default: ["1170384824121426001"] },

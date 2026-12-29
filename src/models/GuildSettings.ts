@@ -18,7 +18,6 @@ export interface IAiModerationSettings {
     reportChannelId?: string | null;
     coverage: 'suspicious' | 'all';
     linksEnabled: boolean;
-    helpEnabled: boolean;
     autoRules: string[];
     graveOnlyRules: string[];
     noCheatTalkIds: string[];
@@ -84,7 +83,6 @@ const GuildSettingsSchema = new Schema<IGuildSettings>({
         reportChannelId: { type: String, default: null },
         coverage: { type: String, enum: ['suspicious', 'all'], default: 'suspicious' },
         linksEnabled: { type: Boolean, default: true },
-        helpEnabled: { type: Boolean, default: true },
         autoRules: { type: [String], default: [] },
         graveOnlyRules: { type: [String], default: [] },
         noCheatTalkIds: { type: [String], default: ['1170384824121426001'] },

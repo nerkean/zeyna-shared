@@ -2105,7 +2105,6 @@ interface IAiModerationSettings {
     reportChannelId?: string | null;
     coverage: 'suspicious' | 'all';
     linksEnabled: boolean;
-    helpEnabled: boolean;
     autoRules: string[];
     graveOnlyRules: string[];
     noCheatTalkIds: string[];
